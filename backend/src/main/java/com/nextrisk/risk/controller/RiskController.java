@@ -39,7 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "bearerAuth")
 public class RiskController {
 
-    static final String READ = "hasAnyRole('ADMIN', 'CISO', 'GRC_ANALYST', 'SOC_ANALYST')";
+    static final String READ = "hasAnyRole('ADMIN', 'CISO', 'GRC_ANALYST', 'SOC_ANALYST', 'EXEC_MGMT')";
     static final String WRITE = "hasAnyRole('CISO', 'GRC_ANALYST')";
 
     private final RiskService risks;

@@ -21,15 +21,16 @@ class DatabaseAndConfigIntegrationTest extends AbstractIntegrationTest {
     @Test
     void allRequiredRolesAreSeededExactlyOnce() {
         List<String> names = jdbc.queryForList("SELECT name FROM roles ORDER BY name", String.class);
-        assertThat(names).containsExactlyInAnyOrder(Role.ADMIN, Role.CISO, Role.GRC_ANALYST, Role.SOC_ANALYST, Role.PENTESTER);
+        assertThat(names).containsExactlyInAnyOrder(Role.ADMIN, Role.CISO, Role.GRC_ANALYST, Role.SOC_ANALYST, Role.PENTESTER,
+                Role.IT_MANAGER, Role.EXEC_MGMT);
     }
 
     @Test
     void rerunningMigrationsIsANoOpAndDoesNotDuplicateSeeds() {
         var result = flyway.migrate();
         assertThat(result.migrationsExecuted).isZero();
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM roles", Integer.class)).isEqualTo(5);
-        assertThat(flyway.info().applied()).hasSize(5);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM roles", Integer.class)).isEqualTo(7);
+        assertThat(flyway.info().applied()).hasSize(6);
     }
 
     @Test

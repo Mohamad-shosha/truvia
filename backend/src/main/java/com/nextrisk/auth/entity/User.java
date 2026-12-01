@@ -47,6 +47,17 @@ public class User {
     @Column(name = "last_login_at")
     private Instant lastLoginAt;
 
+    @Column(length = 40)
+    private String phone;
+
+    @Column(length = 80)
+    private String country;
+
+    private java.time.LocalDate birthday;
+
+    @Column(length = 20)
+    private String gender;
+
     /** NULL while the account still uses a password chosen by an administrator. */
     @Column(name = "password_changed_at")
     private Instant passwordChangedAt;
@@ -104,6 +115,21 @@ public class User {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public Instant getUpdatedAt() { return updatedAt; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
+    public java.time.LocalDate getBirthday() { return birthday; }
+    public void setBirthday(java.time.LocalDate birthday) { this.birthday = birthday; }
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
+
+    /** The single role of the account (the platform assigns one role per user). */
+    public String primaryRole() {
+        return roles.stream().map(Role::getName).sorted().findFirst().orElse(null);
     }
 
     public Instant getLastLoginAt() {

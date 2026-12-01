@@ -4,6 +4,8 @@ export const ROLE_LABELS = {
   ROLE_GRC_ANALYST: 'GRC Analyst',
   ROLE_SOC_ANALYST: 'SOC Analyst',
   ROLE_PENTESTER: 'Penetration Tester',
+  ROLE_IT_MANAGER: 'IT Manager',
+  ROLE_EXEC_MGMT: 'Executive Management',
 };
 
 export const roleLabel = (role) => ROLE_LABELS[role] || role;
