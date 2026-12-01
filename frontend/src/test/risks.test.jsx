@@ -72,7 +72,8 @@ describe('risk dashboard', () => {
     await screen.findByText(/come from/i);
     expect(getRiskOverview).toHaveBeenLastCalledWith(30);
 
-    await userEvent.selectOptions(screen.getByLabelText('Period'), '90');
+    await userEvent.click(screen.getByRole('button', { name: /period: last 30 days/i }));
+    await userEvent.click(screen.getByRole('menuitemradio', { name: /last 90 days/i }));
     expect(getRiskOverview).toHaveBeenLastCalledWith(90);
 
     await userEvent.click(screen.getByRole('button', { name: /^export$/i }));
@@ -159,7 +160,7 @@ describe('risk register page', () => {
   it('top-bar search opens the register filtered by the query', async () => {
     renderAs(grc);
     await screen.findByText(/welcome back, gina/i);
-    const search = within(document.querySelector('.topsearch')).getByRole('searchbox');
+    const search = screen.getByRole('searchbox', { name: 'Search risks' });
     await userEvent.type(search, 'ransomware{Enter}');
     expect(await screen.findByRole('heading', { name: /risk register/i })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Filter risks' })).toHaveValue('ransomware');

@@ -8,6 +8,8 @@ import Spinner from '../components/Spinner';
 import TrendChart from '../components/dashboard/TrendChart';
 import SessionsPanel from '../components/dashboard/SessionsPanel';
 import RiskOverview from '../components/dashboard/RiskOverview';
+import { DateRange } from '../admin/ui';
+import { ExportIcon, RefreshIcon } from '../admin/icons';
 import { RISK_READ_ROLES, downloadRiskCsv } from '../services/riskService';
 import {
   ModuleGrid,
@@ -189,8 +191,6 @@ function TeamView({ showTeam }) {
 
 /* ---------------- Page ---------------- */
 
-const PERIODS = [7, 30, 90];
-
 export default function DashboardPage() {
   const { user, hasRole } = useAuth();
   const [me, reloadMe] = useResource(getMyDashboard);
@@ -234,24 +234,15 @@ export default function DashboardPage() {
         <div className="dash-actions">
           {canReadRisks && (
             <>
-              <label className="sr-only" htmlFor="period">
-                Period
-              </label>
-              <select id="period" className="select-input select-input--sm" value={days} onChange={(e) => setDays(Number(e.target.value))}>
-                {PERIODS.map((p) => (
-                  <option key={p} value={p}>
-                    Last {p} days
-                  </option>
-                ))}
-              </select>
-              <Button variant="secondary" className="btn btn--secondary btn--sm" onClick={exportCsv} loading={exporting}>
-                Export
-              </Button>
+              <DateRange value={days} onChange={setDays} id="period" />
+              <button type="button" className="a-btn" onClick={exportCsv} disabled={exporting}>
+                <ExportIcon /> Export
+              </button>
             </>
           )}
-          <Button id="refresh-dashboard" className="btn btn--primary btn--sm" onClick={refreshAll}>
-            Refresh
-          </Button>
+          <button type="button" id="refresh-dashboard" className="a-btn a-btn--primary" onClick={refreshAll}>
+            <RefreshIcon /> Refresh
+          </button>
         </div>
       </header>
 

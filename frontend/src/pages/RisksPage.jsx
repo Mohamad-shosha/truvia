@@ -6,6 +6,7 @@ import Alert from '../components/Alert';
 import Button from '../components/Button';
 import Spinner from '../components/Spinner';
 import RiskFormModal from '../components/risk/RiskFormModal';
+import { ExportIcon, PlusIcon } from '../admin/icons';
 import { LevelBadge, SampleTag, StatusText, TreatmentTag } from '../components/risk/RiskBits';
 import { LEVELS, LEVEL_LABELS, STATUSES, STATUS_LABELS } from '../utils/risk';
 
@@ -106,13 +107,13 @@ export default function RisksPage() {
           <p className="muted">Every identified risk with its inherent and residual exposure, treatment and owner.</p>
         </div>
         <div className="dash-actions">
-          <Button variant="secondary" className="btn btn--secondary btn--sm" onClick={exportCsv} loading={exporting}>
-            Export CSV
-          </Button>
+          <button type="button" className="a-btn" onClick={exportCsv} disabled={exporting}>
+            <ExportIcon /> Export CSV
+          </button>
           {canEdit && (
-            <Button id="new-risk" className="btn btn--primary btn--sm" onClick={() => setEditing('new')}>
-              New risk
-            </Button>
+            <button type="button" id="new-risk" className="a-btn a-btn--primary" onClick={() => setEditing('new')}>
+              <PlusIcon /> New risk
+            </button>
           )}
         </div>
       </header>
