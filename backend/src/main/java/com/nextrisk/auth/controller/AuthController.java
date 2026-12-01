@@ -51,8 +51,13 @@ public class AuthController {
     @ApiResponse(responseCode = "200", description = "Authenticated")
     @ApiResponse(responseCode = "400", description = "Validation failed", content = @Content(schema = @Schema(implementation = ApiError.class)))
     @ApiResponse(responseCode = "401", description = "Invalid credentials or disabled account (same message)", content = @Content(schema = @Schema(implementation = ApiError.class)))
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-        return withCookie(authService.login(request));
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
+        String forwarded = http.getHeader("X-Real-IP");
+        String ip = forwarded != null && !forwarded.isBlank() ? forwarded.trim() : http.getRemoteAddr();
+        if ("0:0:0:0:0:0:0:1".equals(ip)) {
+            ip = "::1";
+        }
+        return withCookie(authService.login(request, ip, http.getHeader("User-Agent")));
     }
 
     @PostMapping("/refresh")
