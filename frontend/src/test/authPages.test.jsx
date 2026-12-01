@@ -157,35 +157,3 @@ describe('ProfilePage Password Change', () => {
   });
 });
 
-describe('Admin User Provisioning', () => {
-  it('allows admin to create user and view company directory', async () => {
-    adminListUsers.mockResolvedValue([
-      { id: 1, fullName: 'Jane Doe', email: 'jane@example.com', roles: ['ROLE_GRC_ANALYST'], enabled: true },
-    ]);
-    adminCreateUser.mockResolvedValue({
-      id: 2,
-      fullName: 'Bob Smith',
-      email: 'bob@example.com',
-      roles: ['ROLE_SOC_ANALYST'],
-      enabled: true,
-    });
-
-    renderAuthenticated('/admin', admin);
-
-    expect(await screen.findByRole('heading', { name: /administration & user provisioning/i })).toBeInTheDocument();
-    expect(screen.getByText('Jane Doe')).toBeInTheDocument();
-
-    await userEvent.type(screen.getByLabelText('Full Name'), 'Bob Smith');
-    await userEvent.type(screen.getByLabelText('Email Address'), 'bob@example.com');
-    await userEvent.type(screen.getByLabelText('Initial Password'), 'Initial-Pass-123');
-
-    await userEvent.click(screen.getByRole('button', { name: /create account/i }));
-
-    expect(adminCreateUser).toHaveBeenCalledWith({
-      fullName: 'Bob Smith',
-      email: 'bob@example.com',
-      password: 'Initial-Pass-123',
-      role: 'ROLE_GRC_ANALYST',
-    });
-  });
-});

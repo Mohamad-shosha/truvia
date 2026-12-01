@@ -243,6 +243,23 @@ All requests and responses use `application/json`. Detailed interactive OpenAPI 
 | `GET` | `/api/admin/dashboard` | `ROLE_ADMIN` | Account totals, users per role, live sessions, 14-day sign-in activity (UTC days), accounts never signed in / still on an admin-set password, newest accounts |
 | `GET` | `/api/dashboard/team` | `ROLE_CISO`, `ROLE_ADMIN` | Enabled accounts per role |
 
+### Admin Console Endpoints (`ROLE_ADMIN`)
+
+| Method | Endpoint | Notes |
+|---|---|---|
+| `GET` | `/api/admin/overview?days=30` | Totals with value `days` ago, active/inactive, users per role (6 operational roles), RBAC drift, added today / this week / this month, 8 newest accounts |
+| `GET` | `/api/admin/console/users` | All users with profile fields (phone, country, birthday, gender) and last activity |
+| `GET` | `/api/admin/console/users/export` | Users CSV |
+| `GET` | `/api/admin/console/users/{id}` | Profile, active sessions (device, browser, IP) and working hours (from session telemetry) |
+| `PUT` | `/api/admin/console/users/{id}` | Edit profile and role (a role change signs the user out; admins cannot demote themselves) |
+| `DELETE` | `/api/admin/console/users/{id}` | Delete an account (not your own) |
+| `DELETE` | `/api/admin/console/users/{id}/sessions/{sessionId}` | Sign out one of a user's sessions |
+| `GET` | `/api/admin/roles` | Role directory: responsibilities and standard module access per role |
+| `GET`/`PUT` | `/api/admin/console/users/{id}/modules` | Per-user sidebar module visibility overrides |
+| `GET` | `/api/me/modules` | (any user) modules an administrator hid from my sidebar |
+
+Roles: `ROLE_ADMIN`, plus six operational roles — GRC Analyst, SOC Analyst, IT Manager (`ROLE_IT_MANAGER`), Penetration Tester, CISO, Executive Management (`ROLE_EXEC_MGMT`, read access to risks).
+
 ### Risk Register Endpoints
 
 | Method | Endpoint | Who | Notes |
@@ -286,7 +303,8 @@ db/migration/
 ├── V2__seed_roles.sql                   # Idempotent seeding of the 5 platform roles
 ├── V3__create_refresh_tokens.sql        # Refresh token records with family ID & hash
 ├── V4__login_tracking_and_password_age.sql # users.last_login_at / password_changed_at + login_events
-└── V5__risk_register_and_activity.sql   # risks, risk_snapshots, activity_events
+├── V5__risk_register_and_activity.sql   # risks, risk_snapshots, activity_events
+└── V6__admin_console.sql                # IT Manager / Executive roles, profile fields, session telemetry, module overrides
 ```
 
 ### Table Relationships

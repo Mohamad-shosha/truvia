@@ -1,6 +1,6 @@
 import { http } from './apiClient';
 
-export const RISK_READ_ROLES = ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST', 'ROLE_SOC_ANALYST'];
+export const RISK_READ_ROLES = ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST', 'ROLE_SOC_ANALYST', 'ROLE_EXEC_MGMT'];
 export const RISK_WRITE_ROLES = ['ROLE_CISO', 'ROLE_GRC_ANALYST'];
 
 export async function listRisks() {

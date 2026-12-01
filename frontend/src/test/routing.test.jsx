@@ -108,20 +108,6 @@ describe('role-aware navigation', () => {
     expect(adminListUsers).not.toHaveBeenCalled();
   });
 
-  it('shows the admin link and renders admin provisioning for admins', async () => {
-    signedIn(admin);
-    adminListUsers.mockResolvedValue([]);
-    renderApp('/profile');
-    await userEvent.click(await screen.findByRole('link', { name: /users & access/i }));
-    expect(await screen.findByRole('heading', { name: /administration & user provisioning/i })).toBeInTheDocument();
-  });
-
-  it('surfaces an error when admin user list fails to load', async () => {
-    signedIn(admin);
-    adminListUsers.mockRejectedValue({ status: 500, message: 'Server error loading users' });
-    renderApp('/admin');
-    expect(await screen.findByRole('alert')).toHaveTextContent(/server error loading users/i);
-  });
 });
 
 describe('logout and session expiry', () => {

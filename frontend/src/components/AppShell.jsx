@@ -6,6 +6,7 @@ import ThemeToggle from './ThemeToggle';
 import { BellIcon, ChecklistIcon, GridIcon, LogoutIcon, SearchIcon, ShieldIcon, SparkIcon, UserIcon, UsersIcon, WarningIcon, PulseIcon } from './icons';
 import { roleLabel } from '../utils/format';
 import { RISK_READ_ROLES } from '../services/riskService';
+import { http } from '../services/apiClient';
 
 const RISK_ROLES = RISK_READ_ROLES;
 
@@ -18,10 +19,10 @@ const NAV = [
     section: 'Overview',
     items: [
       { to: '/dashboard', id: 'nav-dashboard', label: 'Dashboard', icon: GridIcon },
-      { to: '/risks', id: 'nav-risks', label: 'Risks', icon: WarningIcon, roles: RISK_ROLES },
-      { id: 'nav-controls', label: 'Controls', icon: ShieldIcon, soon: 'Phase 5', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST'] },
-      { id: 'nav-compliance', label: 'Compliance', icon: ChecklistIcon, soon: 'Phase 5', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST'] },
-      { id: 'nav-incidents', label: 'Incidents', icon: PulseIcon, soon: 'Phase 6', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_SOC_ANALYST'] },
+      { to: '/risks', id: 'nav-risks', label: 'Risks', icon: WarningIcon, roles: RISK_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
+      { id: 'nav-controls', label: 'Controls', icon: ShieldIcon, soon: 'Phase 5', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST'], modules: ['control-library-annex-a'] },
+      { id: 'nav-compliance', label: 'Compliance', icon: ChecklistIcon, soon: 'Phase 5', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_GRC_ANALYST', 'ROLE_EXEC_MGMT'], modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
+      { id: 'nav-incidents', label: 'Incidents', icon: PulseIcon, soon: 'Phase 6', roles: ['ROLE_ADMIN', 'ROLE_CISO', 'ROLE_SOC_ANALYST', 'ROLE_EXEC_MGMT'], modules: ['incident-triage', 'incident-overview', 'incident-trends'] },
     ],
   },
   {
@@ -38,7 +39,20 @@ export default function AppShell() {
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const canSearch = hasRole(...RISK_ROLES);
+  const [hidden, setHidden] = useState([]);
+  const canSearch = hasRole(...RISK_ROLES) && !hidden.some((k) => ['risk-register', 'executive-risk-overview'].includes(k));
+
+  // Modules an administrator switched off for this user (Permissions page) are hidden from the sidebar.
+  useEffect(() => {
+    let alive = true;
+    http
+      .get('/api/me/modules')
+      .then((res) => alive && setHidden(res.data?.disabled || []))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -54,7 +68,8 @@ export default function AppShell() {
     navigate(q ? `/risks?q=${encodeURIComponent(q)}&status=ALL` : '/risks');
   }
 
-  const visible = (entry) => !entry.roles || hasRole(...entry.roles);
+  const visible = (entry) =>
+    (!entry.roles || hasRole(...entry.roles)) && !(entry.modules || []).some((k) => hidden.includes(k));
 
   return (
     <div className="shell">
