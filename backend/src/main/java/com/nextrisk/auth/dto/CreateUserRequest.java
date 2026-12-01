@@ -28,7 +28,18 @@ public record CreateUserRequest(
 
         @Schema(example = "ROLE_GRC_ANALYST", description = "Role to assign. Must be one of: ROLE_ADMIN, ROLE_CISO, ROLE_GRC_ANALYST, ROLE_SOC_ANALYST, ROLE_PENTESTER")
         @NotBlank(message = "Role is required")
-        String role) {
+        String role,
+
+        @Schema(example = "+1 (555) 019-2834") @Size(max = 40, message = "Phone number is too long") String phone,
+        @Schema(example = "United States") @Size(max = 80, message = "Country is too long") String country,
+        @Schema(description = "Ask the user to choose their own password at first sign-in (default true)")
+        Boolean requirePasswordReset,
+        @Schema(description = "Activate the account immediately (default true)") Boolean enabled) {
+
+    /** Backwards-compatible constructor for callers that only set the core fields. */
+    public CreateUserRequest(String fullName, String email, String password, String role) {
+        this(fullName, email, password, role, null, null, null, null);
+    }
 
     public CreateUserRequest {
         fullName = fullName != null ? fullName.trim() : null;

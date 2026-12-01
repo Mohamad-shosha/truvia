@@ -215,7 +215,7 @@ class RiskIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$[0].type").value("RISK_CREATED"))
                 .andExpect(jsonPath("$[0].actorName").value("Gina Grc"))
                 .andExpect(jsonPath("$[1].type").value("USER_CREATED"))
-                .andExpect(jsonPath("$[1].title").value("Account created for Gina Grc"));
+                .andExpect(jsonPath("$[1].title").value("Test User added a new user: Gina Grc (GRC Analyst)"));
     }
 
     @Test

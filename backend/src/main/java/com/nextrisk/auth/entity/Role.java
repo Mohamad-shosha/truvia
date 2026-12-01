@@ -17,9 +17,16 @@ public class Role {
     public static final String GRC_ANALYST = "ROLE_GRC_ANALYST";
     public static final String SOC_ANALYST = "ROLE_SOC_ANALYST";
     public static final String PENTESTER = "ROLE_PENTESTER";
+    public static final String IT_MANAGER = "ROLE_IT_MANAGER";
+    public static final String EXEC_MGMT = "ROLE_EXEC_MGMT";
 
     /** All platform roles, in display order. */
-    public static final java.util.List<String> ALL = java.util.List.of(ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER);
+    public static final java.util.List<String> ALL = java.util.List.of(ADMIN, CISO, GRC_ANALYST, SOC_ANALYST,
+            PENTESTER, IT_MANAGER, EXEC_MGMT);
+
+    /** The six operational roles shown in the admin console (everything except the platform administrator). */
+    public static final java.util.List<String> OPERATIONAL = java.util.List.of(GRC_ANALYST, SOC_ANALYST, IT_MANAGER,
+            PENTESTER, CISO, EXEC_MGMT);
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
