@@ -1,8 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, PublicOnlyRoute } from './routes/guards';
 import { useAuth } from './context/AuthContext';
-import AppShell from './components/AppShell';
-import AdminShell from './admin/AdminShell';
+import Layout from './components/Layout';
 import LoginPage from './pages/auth/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import DashboardPage from './pages/DashboardPage';
@@ -15,12 +14,6 @@ import AdminUserDetails from './admin/pages/AdminUserDetails';
 import AdminPermissions from './admin/pages/AdminPermissions';
 import AdminRoles from './admin/pages/AdminRoles';
 import { RISK_READ_ROLES } from './services/riskService';
-
-/** Administrators get the admin console layout; every other role keeps the workspace layout. */
-function Shell() {
-  const { hasRole } = useAuth();
-  return hasRole('ROLE_ADMIN') ? <AdminShell /> : <AppShell />;
-}
 
 function Dashboard() {
   const { hasRole } = useAuth();
@@ -35,7 +28,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<Shell />}>
+        <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route element={<ProtectedRoute roles={RISK_READ_ROLES} />}>

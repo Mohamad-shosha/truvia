@@ -1,0 +1,395 @@
+/* Site-wide components restyled to the TRUVIA design system (see admin.css for the tokens).
+   Loaded last so older component rules adopt the design's shapes, type and colours. */
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--a-font);
+  font-size: 14px;
+  color: var(--a-text);
+  background: var(--a-bg);
+}
+h1,
+h2,
+h3,
+.page__title,
+.card__title,
+.section-title,
+.module__title,
+.kpi__value,
+.stat__value,
+.status-code,
+.hero__title,
+.auth-card__title,
+.auth-card__welcome,
+.logo__word {
+  font-family: var(--a-font-head);
+}
+a {
+  color: var(--a-accent);
+}
+:focus-visible {
+  outline-color: var(--a-ring);
+}
+.muted,
+.text-muted {
+  color: var(--a-text-2);
+}
+
+/* ---------- Logo (design mark) ---------- */
+.logo {
+  color: var(--a-accent);
+  gap: 4px;
+}
+.logo__word {
+  margin-top: 4px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--a-text);
+}
+
+/* ---------- Page scaffolding ---------- */
+.page__title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.card {
+  padding: 24px 22px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: 12px;
+  box-shadow: var(--a-shadow);
+}
+.card__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+.panel__sub,
+.dash-head__sub {
+  font-size: 13px;
+  color: var(--a-text-2);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: var(--a-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn--primary {
+  background: var(--a-primary);
+  color: var(--a-on-primary);
+  box-shadow: none;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--a-primary-hover);
+}
+.btn--secondary {
+  background: var(--a-surface);
+  color: var(--a-text);
+  border: 1px solid var(--a-border);
+}
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--a-text-2);
+  background: var(--a-surface);
+}
+.btn--ghost {
+  color: var(--a-text);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--a-surface-2);
+}
+.btn--sm {
+  min-height: 34px;
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--a-text);
+  border-radius: 9px;
+  background: var(--a-surface);
+  color: var(--a-text);
+}
+.icon-btn:hover {
+  background: var(--a-surface-2);
+}
+.link-btn {
+  color: var(--a-accent);
+}
+
+/* ---------- Fields ---------- */
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a-text);
+}
+.field__control {
+  border: 1px solid var(--a-border);
+  border-radius: 4px;
+  background: var(--a-surface);
+}
+.field__control:focus-within {
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px var(--a-ring);
+}
+.field__input {
+  min-height: 42px;
+  font-size: 14px;
+  color: var(--a-text);
+}
+.field__input::placeholder {
+  color: var(--a-text-2);
+}
+.field__icon,
+.field__toggle {
+  color: var(--a-text-2);
+}
+.field__hint {
+  color: var(--a-muted);
+}
+.text-input,
+.select-input {
+  min-height: 40px;
+  border: 1px solid var(--a-border);
+  border-radius: 4px;
+  background-color: var(--a-surface);
+  color: var(--a-text);
+  font-size: 13px;
+}
+.text-input:focus,
+.select-input:focus {
+  border-color: var(--a-accent);
+  box-shadow: 0 0 0 3px var(--a-ring);
+}
+.check input {
+  accent-color: var(--a-primary);
+}
+
+/* ---------- Feedback ---------- */
+.alert {
+  border-radius: 8px;
+  font-size: 13px;
+}
+.alert--success {
+  color: var(--a-ok);
+  background: var(--a-ok-bg);
+  border-color: var(--a-ok-border);
+}
+.alert--error {
+  color: var(--a-bad);
+  background: var(--a-bad-bg);
+  border-color: var(--a-bad-border);
+}
+.alert--info {
+  color: var(--a-text);
+  background: var(--a-surface-2);
+  border-color: var(--a-border);
+}
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--a-ok);
+  background: var(--a-ok-bg);
+  border: 1px solid var(--a-ok-border);
+}
+.pill {
+  background: var(--a-surface-2);
+  border-color: var(--a-border);
+  color: var(--a-text-2);
+}
+.pill--ok {
+  color: var(--a-ok);
+  background: var(--a-ok-bg);
+}
+.tag {
+  border-color: var(--a-border);
+  border-radius: 4px;
+  background: var(--a-surface-2);
+}
+
+/* ---------- Tables ---------- */
+.data-table th {
+  height: 46px;
+  background: transparent;
+  color: var(--a-text-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--a-border);
+}
+.data-table td {
+  border-bottom: 1px solid var(--a-border);
+  color: var(--a-text);
+}
+.data-table tr:hover td {
+  background: transparent;
+}
+
+/* ---------- Workspace widgets on the design palette ---------- */
+.stat,
+.kpi,
+.module {
+  background: var(--a-surface);
+  border-color: var(--a-border);
+  border-radius: 12px;
+}
+.stat--planned,
+.kpi--planned,
+.module--planned,
+.panel--planned {
+  background: var(--a-surface-2);
+  border-color: var(--a-border);
+}
+.kpi__value,
+.stat__value {
+  font-weight: 600;
+}
+.kpi__label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--a-text);
+}
+.rolebars__fill,
+.trend__bar {
+  background: var(--a-bar);
+  fill: var(--a-bar);
+}
+.people__avatar {
+  background: var(--a-avatar-bg);
+  color: var(--a-text-2);
+}
+.sessions__icon {
+  background: var(--a-surface-2);
+}
+.topsearch {
+  border-color: var(--a-border);
+  border-radius: 10px;
+}
+
+/* ---------- Disabled / upcoming sidebar entries ---------- */
+.a-nav__soon {
+  margin-left: auto;
+  padding: 0 7px;
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--a-text-2);
+}
+
+/* ---------- Sign-in page ---------- */
+.auth-page {
+  background: var(--a-bg);
+}
+.auth-page::before {
+  background-image: linear-gradient(var(--a-border) 1px, transparent 1px), linear-gradient(90deg, var(--a-border) 1px, transparent 1px);
+  opacity: 0.35;
+}
+.hero__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.accent {
+  color: var(--a-accent);
+}
+.hero__sub,
+.hero__features li {
+  color: var(--a-text-2);
+}
+.hero__features li {
+  border-left-color: var(--a-border);
+}
+.hero__feature-icon,
+:root[data-theme='dark'] .hero__feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--a-accent);
+  background: var(--a-surface);
+  border: 1px solid var(--a-text-2);
+}
+.hero__art {
+  color: var(--a-accent);
+  filter: none;
+}
+.art-accent {
+  fill: var(--a-accent);
+}
+.art-accent-stroke {
+  stroke: var(--a-accent);
+}
+.art-surface {
+  fill: var(--a-surface);
+}
+.art-surface-2 {
+  fill: var(--a-surface-2);
+}
+.art-line {
+  stroke: var(--a-border);
+}
+.auth-card {
+  padding: 32px 32px 26px;
+  border: 1px solid var(--a-border);
+  border-radius: 12px;
+  background: var(--a-surface);
+  box-shadow: var(--a-shadow);
+}
+.auth-card__title {
+  font-size: 26px;
+  font-weight: 600;
+}
+.auth-card__rule {
+  background: var(--a-accent);
+}
+.auth-card__welcome {
+  font-size: 18px;
+  font-weight: 600;
+}
+.auth-card__sub {
+  font-size: 13px;
+  color: var(--a-text-2);
+}
+.auth-card__foot {
+  border-top-color: var(--a-border);
+  color: var(--a-text-2);
+}
+.auth-card .btn--primary {
+  width: 100%;
+  min-height: 42px;
+}
+
+/* ---------- Error pages ---------- */
+.status-code {
+  color: var(--a-accent);
+  font-weight: 700;
+}
+.fullpage-center {
+  background: var(--a-bg);
+}
+
+/* Workspace pages use the same page frame as the admin console (left-aligned, 1135px). */
+.admin-ui .page,
+.admin-ui .page--wide {
+  width: min(1135px, 100%);
+  margin: 0;
+}
+.admin-ui .page__title + .card,
+.admin-ui .page > .card {
+  max-width: none;
+}
+.risk-table td.muted {
+  min-width: 120px;
+  overflow-wrap: normal;
+}
