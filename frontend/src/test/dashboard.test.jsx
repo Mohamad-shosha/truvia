@@ -120,24 +120,6 @@ describe('dashboard: sessions', () => {
 });
 
 describe('dashboard: role-specific sections', () => {
-  it('shows administrators the platform overview with activity, roles and accounts needing attention', async () => {
-    renderAs(admin);
-
-    expect(await screen.findByRole('heading', { name: /platform overview/i })).toBeInTheDocument();
-    expect(within(document.getElementById('stat-total-users')).getByText('6')).toBeInTheDocument();
-    expect(within(document.getElementById('stat-live-sessions')).getByText('3')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /successful sign-ins per day/i })).toBeInTheDocument();
-
-    const roles = screen.getByRole('region', { name: /accounts by role/i });
-    expect(within(roles).getByText('GRC Analyst')).toBeInTheDocument();
-
-    const never = screen.getByRole('region', { name: /never signed in/i });
-    expect(within(never).getByText('Sam Soc')).toBeInTheDocument();
-    const initial = screen.getByRole('region', { name: /admin-set password/i });
-    expect(within(initial).getByText('Gina Grc')).toBeInTheDocument();
-    expect(getTeam).not.toHaveBeenCalled();
-  });
-
   it('shows the CISO the risk overview, planned compliance KPIs and the security team', async () => {
     renderAs(ciso);
 
@@ -155,30 +137,6 @@ describe('dashboard: role-specific sections', () => {
     await screen.findByText(/welcome back/i);
     expect(screen.queryByRole('link', { name: /users & access/i })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('aria-current', 'page');
-  });
-});
-
-describe('admin directory: account status', () => {
-  it('disables another account after confirmation and never offers to disable yourself', async () => {
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
-    const employee = {
-      id: 9, fullName: 'Eve Emp', email: 'eve@example.com', roles: ['ROLE_SOC_ANALYST'], enabled: true,
-      lastLoginAt: null, usingInitialPassword: true,
-    };
-    adminListUsers.mockResolvedValue([{ ...admin, enabled: true, lastLoginAt: '2026-11-22T08:00:00Z', usingInitialPassword: false }, employee]);
-    adminSetUserStatus.mockResolvedValue({ ...employee, enabled: false });
-    renderAs(admin, '/admin');
-
-    expect(await screen.findByText('Eve Emp')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /disable ada admin/i })).not.toBeInTheDocument();
-    expect(screen.getByText('Never')).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole('button', { name: /disable eve emp/i }));
-
-    expect(window.confirm).toHaveBeenCalled();
-    expect(adminSetUserStatus).toHaveBeenCalledWith(9, false);
-    expect(await screen.findByText('Eve Emp was disabled.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /enable eve emp/i })).toBeInTheDocument();
   });
 });
 

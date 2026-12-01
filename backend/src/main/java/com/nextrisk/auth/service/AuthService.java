@@ -94,6 +94,11 @@ public class AuthService {
 
     @Transactional
     public Session login(LoginRequest request) {
+        return login(request, null, null);
+    }
+
+    @Transactional
+    public Session login(LoginRequest request, String ipAddress, String userAgent) {
         String email = normalizeEmail(request.email());
         try {
             // Covers unknown user, wrong password and disabled accounts; all surface identically to the client.
@@ -105,7 +110,7 @@ public class AuthService {
         User user = users.findByEmail(email).orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
         RefreshTokenService.Issued refresh = refreshTokens.issue(user, request.rememberMe());
         user.setLastLoginAt(Instant.now());
-        loginEvents.save(new LoginEvent(user, request.rememberMe()));
+        loginEvents.save(new LoginEvent(user, request.rememberMe(), refresh.token().getFamilyId(), ipAddress, userAgent));
         log.info("User logged in (userId={})", user.getId());
         return new Session(buildResponse(user), refresh.rawToken(), request.rememberMe());
     }
@@ -114,6 +119,7 @@ public class AuthService {
     @Transactional(noRollbackFor = InvalidRefreshTokenException.class)
     public Session refresh(String rawRefreshToken) {
         RefreshTokenService.Issued issued = refreshTokens.rotate(rawRefreshToken);
+        loginEvents.touch(issued.token().getFamilyId(), Instant.now());
         User user = issued.token().getUser();
         return new Session(buildResponse(user), issued.rawToken(), issued.token().isRememberMe());
     }
@@ -177,6 +183,13 @@ public class AuthService {
 
         User user = new User(normalizeName(request.fullName()), email, passwordEncoder.encode(request.password()));
         user.getRoles().add(role);
+        user.setPhone(blankToNull(request.phone()));
+        user.setCountry(blankToNull(request.country()));
+        user.setEnabled(request.enabled() == null || request.enabled());
+        if (Boolean.FALSE.equals(request.requirePasswordReset())) {
+            // The administrator chose not to require a reset: treat the initial password as the user's own.
+            user.setPasswordChangedAt(Instant.now());
+        }
 
         try {
             users.saveAndFlush(user);
@@ -185,8 +198,11 @@ public class AuthService {
         }
 
         log.info("Admin created new user (userId={}, role={})", user.getId(), role.getName());
-        activity.record(actorOrNull(actorSubject), ActivityService.USER_CREATED, "Account created for " + user.getFullName(),
-                "Role " + role.getName().replace("ROLE_", "").replace('_', ' '));
+        User actor = actorOrNull(actorSubject);
+        activity.record(actor, ActivityService.USER_CREATED,
+                (actor == null ? "An administrator" : actor.getFullName()) + " added a new user: " + user.getFullName()
+                        + " (" + com.nextrisk.admin.AdminConsoleService.label(role.getName()) + ")",
+                "Account provisioned");
         return AdminUserResponse.from(user);
     }
 
@@ -205,7 +221,9 @@ public class AuthService {
         refreshTokenRepository.revokeAllForUser(user.getId(), Instant.now());
         log.info("Admin reset password for user (userId={})", user.getId());
         activity.record(actorOrNull(actorSubject), ActivityService.USER_PASSWORD_RESET,
-                "Password reset for " + user.getFullName(), "All of the user's sessions were signed out");
+                "Password reset initiated for " + user.getFullName() + " ("
+                        + com.nextrisk.admin.AdminConsoleService.label(user.primaryRole()) + ")",
+                "All of the user's sessions were signed out");
     }
 
     /**
@@ -239,6 +257,10 @@ public class AuthService {
                 .sorted(Comparator.comparing(User::getId))
                 .map(AdminUserResponse::from)
                 .toList();
+    }
+
+    static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
     }
 
     private AuthResponse buildResponse(User user) {

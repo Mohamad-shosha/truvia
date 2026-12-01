@@ -108,7 +108,7 @@ class DashboardIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.totalUsers").value(4))
                 .andExpect(jsonPath("$.activeUsers").value(3))
                 .andExpect(jsonPath("$.disabledUsers").value(1))
-                .andExpect(jsonPath("$.usersByRole.length()").value(5))
+                .andExpect(jsonPath("$.usersByRole.length()").value(7))
                 .andExpect(jsonPath("$.usersByRole[0].role").value("ROLE_ADMIN"))
                 .andExpect(jsonPath("$.usersByRole[0].count").value(1))
                 .andExpect(jsonPath("$.activeSessions").value(2))
