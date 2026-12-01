@@ -1,7 +1,7 @@
-/* Admin console — implements the "Admin Dashboard" design (light + dark). Colours sampled from the design files.
-   Everything is scoped under .admin-ui so the rest of the app keeps its own theme. */
+/* TRUVIA design system — implements the "Admin Dashboard" design (light + dark) for the whole site.
+   Colours sampled from the design files. The --a-* tokens are global; legacy tokens map onto them below. */
 
-.admin-ui {
+:root {
   --a-bg: #f3f5f3;
   --a-side: #ebf0ed;
   --a-border: #d2dcd6;
@@ -35,7 +35,7 @@
   --a-font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --a-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-:root[data-theme='dark'] .admin-ui {
+:root[data-theme='dark'] {
   --a-bg: #040c1c;
   --a-side: #030b1a;
   --a-border: #12243a;
@@ -68,9 +68,19 @@
   --a-shadow: none;
 }
 
-/* Pages shared with the workspace (e.g. Profile) pick up the admin palette inside the admin shell. */
-.admin-ui {
+/* Legacy tokens used by older components resolve to the design palette everywhere. */
+:root,
+:root[data-theme='dark'] {
   --bg: var(--a-bg);
+  --bg-grad-1: var(--a-bg);
+  --bg-grad-2: var(--a-bg);
+  --danger: var(--a-bad);
+  --danger-bg: var(--a-bad-bg);
+  --success: var(--a-ok);
+  --success-bg: var(--a-ok-bg);
+  --logo-inner: var(--a-surface);
+  --chart-grid: var(--a-border);
+  --radius: 12px;
   --surface: var(--a-surface);
   --surface-muted: var(--a-surface-2);
   --text: var(--a-text);

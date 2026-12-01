@@ -13,6 +13,7 @@ import '@fontsource/space-grotesk/700.css';
 import './styles/index.css';
 import './styles/risk.css';
 import './styles/admin.css';
+import './styles/design.css';
 
 initTheme();
 
