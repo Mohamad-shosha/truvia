@@ -23,9 +23,10 @@ The Phase 1 Authentication Core MVP demonstrates a mature, defense-in-depth secu
 | Finding ID | Severity | Category | Target Component | Status | Production Blocking? |
 |---|---|---|---|---|---|
 | **SEC-001** | MEDIUM | Resource Exhaustion / Hygiene | Refresh Token Storage | RESOLVED (daily purge job) | NO (Phase 1 MVP) / YES (Production) |
-| **SEC-002** | MEDIUM | Abuse Prevention | Auth Endpoints Rate Limiting | OPEN | NO (Phase 1 MVP) / YES (Production) |
+| **SEC-002** | MEDIUM | Abuse Prevention | Auth Endpoints Rate Limiting | RESOLVED (5 failures/account, 20/address per 15 min → 429) | NO |
 | **SEC-003** | LOW | Cryptographic Architecture | Token Signing Algorithm | ACCEPTABLE | NO |
-| **SEC-004** | LOW | Informational Leakage | Server Version Headers | OPEN | NO |
+| **SEC-004** | LOW | Informational Leakage | Server Version Headers | RESOLVED (`server_tokens off`) | NO |
+| **SEC-007** | MEDIUM | Session Management | Access token valid after disable / role change | RESOLVED (account status re-checked on every request) | NO |
 | **SEC-005** | LOW | Self-Service Recovery | Password Reset Flow | PLANNED | NO |
 | **SEC-006** | INFORMATIONAL | Secret Management | Environment Variables | VERIFIED SECURE | NO |
 
@@ -95,3 +96,12 @@ The Phase 1 Authentication Core MVP demonstrates a mature, defense-in-depth secu
   2. Git history contains zero committed production secrets or hardcoded passwords.
   3. `SecurityProperties.java` validates that `JWT_SECRET` is at least 32 characters long at startup; backend fails fast if empty or weak.
   4. Database user passwords in Docker are parameterized.
+
+---
+
+### Resolution notes (December 2026)
+- **SEC-001:** daily purge job (`TokenMaintenanceJob`).
+- **SEC-002:** `LoginAttemptLimiter` counts failed sign-ins per account (5) and per client address (20) in a 15-minute window and answers `429` with `Retry-After`; a successful sign-in clears the account counter. In-memory, i.e. per backend instance — use a shared store if the backend is scaled out.
+- **SEC-004:** nginx `server_tokens off`.
+- **SEC-007:** `AccountStatusFilter` runs after bearer authentication and rejects tokens whose account no longer exists, is disabled, or no longer holds exactly the roles in the token, so revocation is immediate instead of after the 15-minute access-token lifetime.
+

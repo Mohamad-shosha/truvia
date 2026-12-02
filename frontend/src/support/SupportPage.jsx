@@ -106,7 +106,7 @@ function TicketThread({ ticket, staffView, onChange }) {
 export default function SupportPage() {
   const { user, hasRole } = useAuth();
   const isAdmin = hasRole('ROLE_ADMIN');
-  const [info, setInfo] = useState({ email: 'support@truvia.com', phone: '+1 (800) 555-RISK', responseTime: '4-8 hours', ticketSla: '24h' });
+  const [info, setInfo] = useState({ email: 'support@truvia.com', phone: '+1 (800) 555-RISK', responseTime: '4-8 hours', ticketSla: '24h', emailDelivery: false });
   const [query, setQuery] = useState('');
   const [openFaq, setOpenFaq] = useState(FAQ[0].id);
   const [chatOpen, setChatOpen] = useState(false);
@@ -322,7 +322,11 @@ export default function SupportPage() {
           onClose={() => setEmailOpen(false)}
           onSent={(t) => {
             setEmailOpen(false);
-            setNotice(`Email logged as ticket #${t.id}. The support team will reply in Your tickets.`);
+            setNotice(
+              info.emailDelivery
+                ? `Email sent to ${info.email} and logged as ticket #${t.id}. Replies appear in Your tickets.`
+                : `Email logged as ticket #${t.id}. The support team will reply in Your tickets.`,
+            );
             loadMine();
             loadInbox();
           }}

@@ -76,3 +76,5 @@ nextrisk:
     phone: ${SUPPORT_PHONE:+1 (800) 555-RISK}
     response-time: ${SUPPORT_RESPONSE_TIME:4-8 hours}
     ticket-sla: ${SUPPORT_TICKET_SLA:24h}
+    # Optional: set SPRING_MAIL_HOST (+ SPRING_MAIL_PORT/USERNAME/PASSWORD) to also email tickets to support.
+    mail-from: ${SUPPORT_MAIL_FROM:}
