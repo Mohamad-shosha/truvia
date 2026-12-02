@@ -20,6 +20,11 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      # Support attachments: 3 files, 25MB in total
+      max-file-size: 25MB
+      max-request-size: 26MB
   jackson:
     deserialization:
       # Unknown JSON fields (e.g. a client-supplied "roles") are rejected, not silently ignored.
@@ -66,3 +71,8 @@ nextrisk:
   # Seeds clearly-labelled sample risks into an EMPTY register (for demos before real data exists).
   demo-data:
     enabled: ${DEMO_DATA_ENABLED:false}
+  support:
+    email: ${SUPPORT_EMAIL:support@truvia.com}
+    phone: ${SUPPORT_PHONE:+1 (800) 555-RISK}
+    response-time: ${SUPPORT_RESPONSE_TIME:4-8 hours}
+    ticket-sla: ${SUPPORT_TICKET_SLA:24h}

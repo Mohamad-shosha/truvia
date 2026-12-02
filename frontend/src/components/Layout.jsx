@@ -149,10 +149,10 @@ export default function Layout() {
             <SettingsIcon />
             Settings
           </NavLink>
-          <span className="a-nav__link is-disabled" aria-disabled="true" title="Support center is coming soon">
+          <NavLink to="/support" id="nav-support" className="a-nav__link">
             <SupportIcon />
             Support Center
-          </span>
+          </NavLink>
           <button type="button" id="logout-button" className="a-nav__link a-signout" onClick={signOut} disabled={signingOut}>
             <SignOutIcon />
             {signingOut ? 'Signing out…' : 'Sign Out'}

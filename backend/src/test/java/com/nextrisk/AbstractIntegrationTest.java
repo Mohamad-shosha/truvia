@@ -53,6 +53,7 @@ public abstract class AbstractIntegrationTest {
 
     @BeforeEach
     void cleanTables() {
+        jdbc.update("DELETE FROM support_tickets");
         jdbc.update("DELETE FROM risks");
         jdbc.update("DELETE FROM risk_snapshots");
         jdbc.update("DELETE FROM activity_events");
