@@ -14,6 +14,7 @@ export default function TextField({
   hint,
   autoComplete,
   disabled,
+  revealAsText = false,
   ...rest
 }) {
   const uid = useId();
@@ -49,12 +50,12 @@ export default function TextField({
         {isPassword && (
           <button
             type="button"
-            className="field__toggle"
+            className={`field__toggle${revealAsText ? ' field__toggle--text' : ''}`}
             onClick={() => setReveal((r) => !r)}
             aria-label={reveal ? 'Hide password' : 'Show password'}
             aria-pressed={reveal}
           >
-            <EyeIcon off={reveal} />
+            {revealAsText ? <span aria-hidden="true">{reveal ? 'Hide' : 'Show'}</span> : <EyeIcon off={reveal} />}
           </button>
         )}
       </div>
