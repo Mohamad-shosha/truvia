@@ -16,7 +16,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +35,8 @@ import org.springframework.web.multipart.MultipartFile;
  */
 @Service
 public class SupportService {
+
+    private static final Logger log = LoggerFactory.getLogger(SupportService.class);
 
     static final int MAX_FILES = 3;
     static final long MAX_TOTAL_BYTES = 25L * 1024 * 1024;
@@ -47,19 +56,27 @@ public class SupportService {
     private final UserRepository users;
     private final ActivityService activity;
     private final SupportInfo info;
+    private final JavaMailSender mailSender;
+    private final String mailFrom;
 
     public SupportService(SupportTicketRepository tickets, SupportMessageRepository messages,
             SupportAttachmentRepository attachments, UserRepository users, ActivityService activity,
             @Value("${nextrisk.support.email:support@truvia.com}") String email,
             @Value("${nextrisk.support.phone:+1 (800) 555-RISK}") String phone,
             @Value("${nextrisk.support.response-time:4-8 hours}") String responseTime,
-            @Value("${nextrisk.support.ticket-sla:24h}") String ticketSla) {
+            @Value("${nextrisk.support.ticket-sla:24h}") String ticketSla,
+            @Value("${spring.mail.host:}") String mailHost,
+            @Value("${nextrisk.support.mail-from:}") String mailFrom,
+            ObjectProvider<JavaMailSender> mailSenders) {
         this.tickets = tickets;
         this.messages = messages;
         this.attachments = attachments;
         this.users = users;
         this.activity = activity;
-        this.info = new SupportInfo(email, phone, responseTime, ticketSla);
+        // Outgoing email only when an SMTP host is actually configured.
+        this.mailSender = mailHost == null || mailHost.isBlank() ? null : mailSenders.getIfAvailable();
+        this.mailFrom = mailFrom == null || mailFrom.isBlank() ? email : mailFrom;
+        this.info = new SupportInfo(email, phone, responseTime, ticketSla, this.mailSender != null);
     }
 
     public SupportInfo info() {
@@ -99,6 +116,7 @@ public class SupportService {
         }
         activity.record(user, "SUPPORT_TICKET", "Support ticket #" + ticket.getId() + " opened",
                 (channel == Channel.EMAIL ? "Email: " : "Ticket: ") + s);
+        notifySupport(ticket.getId(), s, m, user, uploads.size());
         return view(ticket);
     }
 
@@ -171,6 +189,38 @@ public class SupportService {
         }
         a.getData(); // load the bytes inside the transaction
         return a;
+    }
+
+    /** Emails the support address once the ticket is committed (no-op without SMTP; failures never lose the ticket). */
+    private void notifySupport(Long id, String subject, String body, User user, int attachmentCount) {
+        if (mailSender == null) {
+            return;
+        }
+        SimpleMailMessage msg = new SimpleMailMessage();
+        msg.setTo(info.email());
+        msg.setFrom(mailFrom);
+        msg.setReplyTo(user.getEmail());
+        msg.setSubject("[TRUVIA #" + id + "] " + subject);
+        String nl = System.lineSeparator();
+        msg.setText("From: " + user.getFullName() + " <" + user.getEmail() + ">" + nl + nl + body
+                + (attachmentCount > 0 ? nl + nl + "Attachments: " + attachmentCount + " (download them from the Support inbox)" : ""));
+        Runnable send = () -> {
+            try {
+                mailSender.send(msg);
+            } catch (RuntimeException e) {
+                log.warn("Support email for ticket #{} could not be sent: {}", id, e.getMessage());
+            }
+        };
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    send.run();
+                }
+            });
+        } else {
+            send.run();
+        }
     }
 
     private TicketView view(SupportTicket t) {

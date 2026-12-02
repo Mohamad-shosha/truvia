@@ -50,9 +50,11 @@ public abstract class AbstractIntegrationTest {
     @Autowired protected UserRepository users;
     @Autowired protected RoleRepository roles;
     @Autowired protected PasswordEncoder encoder;
+    @Autowired protected com.nextrisk.auth.service.LoginAttemptLimiter loginLimiter;
 
     @BeforeEach
     void cleanTables() {
+        loginLimiter.reset();
         jdbc.update("DELETE FROM support_tickets");
         jdbc.update("DELETE FROM risks");
         jdbc.update("DELETE FROM risk_snapshots");

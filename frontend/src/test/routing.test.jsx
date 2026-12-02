@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import { AuthProvider } from '../context/AuthContext';
 import { authService } from '../services/authService';
-import { adminListUsers, adminPing } from '../services/adminService';
 import { notifySessionExpired } from '../services/apiClient';
 
 vi.mock('../services/authService', () => ({
@@ -19,13 +18,6 @@ vi.mock('../services/authService', () => ({
 }));
 vi.mock('../services/riskService', async () => (await import('./dashboardMocks')).riskServiceMock());
 vi.mock('../services/dashboardService', async () => (await import('./dashboardMocks')).dashboardServiceMock());
-vi.mock('../services/adminService', () => ({
-  adminPing: vi.fn(),
-  adminListUsers: vi.fn(),
-  adminCreateUser: vi.fn(),
-  adminResetPassword: vi.fn(),
-  adminSetUserStatus: vi.fn(),
-}));
 
 const member = { id: 1, fullName: 'Jane Doe', email: 'jane@example.com', roles: ['ROLE_GRC_ANALYST'] };
 const admin = { id: 2, fullName: 'Ada Admin', email: 'ada@example.com', roles: ['ROLE_ADMIN'] };
@@ -105,7 +97,7 @@ describe('role-aware navigation', () => {
     renderApp('/admin');
     expect(await screen.findByRole('heading', { name: /access denied/i })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /users & access/i })).not.toBeInTheDocument();
-    expect(adminListUsers).not.toHaveBeenCalled();
+    expect(screen.queryByRole('heading', { name: 'User Management' })).not.toBeInTheDocument();
   });
 
 });

@@ -182,18 +182,18 @@ At the conclusion of Sprint 3, the site delivers a searchable cyber asset invent
 
 ### Phase 4: Centralized Risk Register & Dynamic Scoring Engine (Sprint 4 (Risk Engine))
 **Milestone Goal:** Build centralized cyber risk register, implement algorithmic live risk scoring model combining assets and vulnerabilities, and construct interactive 5x5 heatmap.  
-**Sprint Status:** `PLANNED`  
+**Sprint Status:** `IN PROGRESS — register, 5x5 heat map, trends and sample-data mode delivered (Dec 2026); asset/CVSS-driven scoring and FAIR pending`  
 
 | Task ID | Title & Acceptance Criteria | Subsystem | Priority | Effort | Status | Dependencies |
 |---|---|---|---|---|---|---|
-| **DB-RISK-001** | **Flyway V6: Risk Register & Scoring Schema**<br>_Create risks table with title, category, asset FK, inherent/residual scores, live_risk_score, and FAIR exposure ($)._ | Database | P0 | M | PLANNED | DB-VULN-001 |
-| **BE-RISK-001** | **Risk Entity, Repository & CRUD APIs**<br>_REST controllers for full risk lifecycle management (Identify, Assess, Treat, Accept, Review)._ | Backend | P0 | M | PLANNED | DB-RISK-001 |
+| **DB-RISK-001** | **Flyway V6: Risk Register & Scoring Schema**<br>_Create risks table with title, category, asset FK, inherent/residual scores, live_risk_score, and FAIR exposure ($)._ | Database | P0 | M | PARTIAL | DB-VULN-001 |
+| **BE-RISK-001** | **Risk Entity, Repository & CRUD APIs**<br>_REST controllers for full risk lifecycle management (Identify, Assess, Treat, Accept, Review)._ | Backend | P0 | M | DONE | DB-RISK-001 |
 | **BE-RISK-002** | **Dynamic Algorithmic Risk Calculation Engine**<br>_Algorithmic engine: Score = [(Criticality * 0.35) + (CVSS * 0.35) + (Likelihood * 0.20)] * (1 - ControlEff * 0.70)._ | Backend | P0 | L | PLANNED | BE-RISK-001, BE-VULN-001 |
 | **BE-RISK-003** | **Financial Exposure Quantification (FAIR Model)**<br>_FAIR framework computation: Annualized Loss Expectancy (ALE) = Single Loss Expectancy (SLE) * ARO ($ USD)._ | Backend | P1 | M | PLANNED | BE-RISK-002 |
-| **BE-RISK-004** | **Risk Prioritization Matrix Engine (5x5 Heatmap)**<br>_Matrix aggregation service grouping active risks into 5x5 likelihood/impact coordinates with boundary thresholds._ | Backend | P1 | M | PLANNED | BE-RISK-002 |
-| **FE-RISK-001** | **Centralized Risk Register Data Grid & Filtering**<br>_Interactive risk register table with live risk score meter, category filters, owner tags, and status updates._ | Frontend | P0 | M | PLANNED | BE-RISK-001 |
-| **FE-RISK-002** | **Interactive 5x5 Risk Heatmap Component**<br>_Visual 5x5 colored grid component with risk count badges, click-to-filter interaction, and cell drill-down._ | Frontend | P1 | M | PLANNED | BE-RISK-004 |
-| **FE-RISK-003** | **Risk Creation Wizard with Real-Time Score Preview**<br>_Multi-step risk assessment modal calculating real-time risk score preview as the user adjusts parameters._ | Frontend | P1 | M | PLANNED | BE-RISK-002 |
+| **BE-RISK-004** | **Risk Prioritization Matrix Engine (5x5 Heatmap)**<br>_Matrix aggregation service grouping active risks into 5x5 likelihood/impact coordinates with boundary thresholds._ | Backend | P1 | M | DONE | BE-RISK-002 |
+| **FE-RISK-001** | **Centralized Risk Register Data Grid & Filtering**<br>_Interactive risk register table with live risk score meter, category filters, owner tags, and status updates._ | Frontend | P0 | M | DONE | BE-RISK-001 |
+| **FE-RISK-002** | **Interactive 5x5 Risk Heatmap Component**<br>_Visual 5x5 colored grid component with risk count badges, click-to-filter interaction, and cell drill-down._ | Frontend | P1 | M | DONE | BE-RISK-004 |
+| **FE-RISK-003** | **Risk Creation Wizard with Real-Time Score Preview**<br>_Multi-step risk assessment modal calculating real-time risk score preview as the user adjusts parameters._ | Frontend | P1 | M | PARTIAL | BE-RISK-002 |
 
 #### 🎯 Deliverables & Outputs after Phase 4 (Sprint 4 (Risk Engine))
 At the conclusion of Sprint 4, the site delivers a full GRC Risk Register with real-time algorithmic risk scoring, an interactive 5x5 heatmap, and quantified financial loss estimation ($ USD).
@@ -322,10 +322,10 @@ At the conclusion of Sprint 7, the site features an intelligent AI Copilot that 
 
 | Task ID | Title & Acceptance Criteria | Subsystem | Priority | Effort | Status | Dependencies |
 |---|---|---|---|---|---|---|
-| **BE-DASH-001** | **Executive KPI Aggregation API (Org Risk, Exposure)**<br>_REST endpoint providing aggregated metrics: Overall Score (0-100), Total Financial Exposure ($), MTTR._ | Backend | P0 | M | PLANNED | BE-RISK-003, BE-COMP-002 |
+| **BE-DASH-001** | **Executive KPI Aggregation API (Org Risk, Exposure)**<br>_REST endpoint providing aggregated metrics: Overall Score (0-100), Total Financial Exposure ($), MTTR._ | Backend | P0 | M | PARTIAL | BE-RISK-003, BE-COMP-002 |
 | **BE-DASH-002** | **SOC Operational Telemetry & Alert Stream API**<br>_Live operational stream endpoint returning active alerts, affected assets, and critical open findings._ | Backend | P1 | M | PLANNED | BE-INC-001 |
 | **BE-REP-001** | **Automated PDF / CSV Board Report Generator**<br>_Backend service compiling executive summaries, risk registers, and compliance postures into downloadable PDF/CSV._ | Backend | P1 | L | PLANNED | BE-DASH-001 |
-| **FE-DASH-001** | **Executive CISO Dashboard (Exposure, Posture, Trends)**<br>_CISO dashboard featuring financial exposure gauge, top 5 critical risks, compliance dials, and trend graphs._ | Frontend | P0 | L | PLANNED | BE-DASH-001 |
+| **FE-DASH-001** | **Executive CISO Dashboard (Exposure, Posture, Trends)**<br>_CISO dashboard featuring financial exposure gauge, top 5 critical risks, compliance dials, and trend graphs._ | Frontend | P0 | L | PARTIAL | BE-DASH-001 |
 | **FE-DASH-002** | **SOC Real-Time Operations Monitoring Feed**<br>_Real-time SOC monitoring interface with live threat alerts, asset status indicators, and incident ticker._ | Frontend | P1 | M | PLANNED | BE-DASH-002 |
 | **FE-REP-001** | **Instant Export & Board-Ready PDF Download UI**<br>_One-click export modal allowing executives to download high-resolution board reports and raw audit spreadsheets._ | Frontend | P1 | M | PLANNED | BE-REP-001 |
 
