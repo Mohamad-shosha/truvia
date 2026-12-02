@@ -4,7 +4,8 @@ import AuthLayout from '../../components/AuthLayout';
 import TextField from '../../components/TextField';
 import Button from '../../components/Button';
 import Alert from '../../components/Alert';
-import { ArrowIcon, LockIcon, MailIcon } from '../../components/icons';
+import Logo from '../../components/Logo';
+import { LockIcon, MailIcon } from '../../components/icons';
 import { useAuth } from '../../context/AuthContext';
 import { hasErrors, validateEmail, validateRequired } from '../../utils/validation';
 
@@ -17,6 +18,7 @@ export default function LoginPage() {
   const [touched, setTouched] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
 
   const errors = {
     email: validateEmail(values.email),
@@ -55,11 +57,10 @@ export default function LoginPage() {
 
   return (
     <AuthLayout>
-      <header className="auth-card__head">
-        <h1 className="auth-card__title">Log In</h1>
-        <span className="auth-card__rule" />
-        <h2 className="auth-card__welcome">Welcome Back</h2>
-        <p className="auth-card__sub">Sign in to your TRUVIA account</p>
+      <header className="login-card__head">
+        <Logo size={26} />
+        <h1 className="login-card__title">Welcome back</h1>
+        <p className="login-card__sub">Sign in to your TRUVIA employee workspace.</p>
       </header>
 
       <div className="stack">
@@ -71,15 +72,20 @@ export default function LoginPage() {
         )}
         {state.loggedOut && state.serverRevoked && <Alert variant="success">You have been signed out.</Alert>}
         {serverError && <Alert id="login-error">{serverError}</Alert>}
+        {showRecovery && (
+          <Alert variant="info" id="recovery-info">
+            Password recovery is handled by your company administrator. Ask them to reset your password, then sign in and choose a new one.
+          </Alert>
+        )}
       </div>
 
-      <form onSubmit={onSubmit} noValidate className="form" aria-label="Log in">
+      <form onSubmit={onSubmit} noValidate className="login-form" aria-label="Sign in">
         <TextField
-          label="Email Address"
+          label="Work Email"
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="Email Address"
+          placeholder="you@truvia.com"
           value={values.email}
           onChange={set('email')}
           onBlur={blur('email')}
@@ -92,32 +98,32 @@ export default function LoginPage() {
           name="password"
           type="password"
           autoComplete="current-password"
-          placeholder="Enter Password"
+          placeholder="Enter your password"
           value={values.password}
           onChange={set('password')}
           onBlur={blur('password')}
           error={visible('password')}
           icon={<LockIcon />}
           disabled={submitting}
+          revealAsText
         />
 
-        <div className="form__row">
-          <label className="check">
+        <div className="login-form__row">
+          <label className="login-check">
             <input type="checkbox" name="rememberMe" checked={values.rememberMe} onChange={set('rememberMe')} disabled={submitting} />
-            <span>Remember me</span>
+            <span>Remember Me</span>
           </label>
+          <button type="button" className="login-forgot" aria-expanded={showRecovery} aria-controls="recovery-info" onClick={() => setShowRecovery((s) => !s)}>
+            Forgot Password?
+          </button>
         </div>
 
-        <Button id="login-submit" type="submit" loading={submitting} icon={<ArrowIcon />}>
+        <Button id="login-submit" type="submit" loading={submitting} className="btn btn--primary login-submit">
           {submitting ? 'Signing in…' : 'Sign In'}
         </Button>
       </form>
 
-      <footer className="auth-card__foot">
-        <span className="text-muted" style={{ fontSize: '0.82rem' }}>
-          Account creation and password recovery are managed by your company administrator.
-        </span>
-      </footer>
+      <footer className="login-card__foot">For authorized employees only. Never share your password.</footer>
     </AuthLayout>
   );
 }
