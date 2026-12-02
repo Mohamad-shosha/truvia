@@ -6,6 +6,7 @@ import LoginPage from './pages/auth/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import DashboardPage from './pages/DashboardPage';
 import RisksPage from './pages/RisksPage';
+import SupportPage from './support/SupportPage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminDashboard from './admin/pages/AdminDashboard';
 import AdminUsers from './admin/pages/AdminUsers';
@@ -31,6 +32,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/support" element={<SupportPage />} />
           <Route element={<ProtectedRoute roles={RISK_READ_ROLES} />}>
             <Route path="/risks" element={<RisksPage />} />
           </Route>

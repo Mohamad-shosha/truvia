@@ -260,6 +260,21 @@ All requests and responses use `application/json`. Detailed interactive OpenAPI 
 
 Roles: `ROLE_ADMIN`, plus six operational roles — GRC Analyst, SOC Analyst, IT Manager (`ROLE_IT_MANAGER`), Penetration Tester, CISO, Executive Management (`ROLE_EXEC_MGMT`, read access to risks).
 
+### Support Center Endpoints
+
+| Method | Endpoint | Who | Notes |
+|---|---|---|---|
+| `GET` | `/api/support/info` | Any signed-in user | Support email, phone, response time and ticket SLA (`SUPPORT_EMAIL`, `SUPPORT_PHONE`, `SUPPORT_RESPONSE_TIME`, `SUPPORT_TICKET_SLA`) |
+| `POST` | `/api/support/tickets` | Any signed-in user | Multipart: `subject`, `message`, `channel` (`TICKET`/`EMAIL`), up to 3 `files` (25MB total; images, PDF, CSV, TXT/LOG, JSON, XML, ZIP, XLSX, DOCX) |
+| `GET` | `/api/support/tickets/mine` | Any signed-in user | My tickets with conversation and attachments |
+| `POST` | `/api/support/tickets/{id}/messages` | Requester or admin | Reply; an admin reply marks the ticket Answered |
+| `GET`/`POST` | `/api/support/chat` | Any signed-in user | Live-chat conversation with the support team (204 when none yet) |
+| `GET` | `/api/support/attachments/{id}` | Requester or admin | Download (served as an attachment with `nosniff`) |
+| `GET` | `/api/support/tickets?status=OPEN` | `ROLE_ADMIN` | Support inbox |
+| `PATCH` | `/api/support/tickets/{id}/status` | `ROLE_ADMIN` | Open / Answered / Closed |
+
+Email Support logs a ticket for the support team (no outgoing SMTP is configured). Administrators act as the support team from the inbox on the Support Center page.
+
 ### Risk Register Endpoints
 
 | Method | Endpoint | Who | Notes |
@@ -304,7 +319,8 @@ db/migration/
 ├── V3__create_refresh_tokens.sql        # Refresh token records with family ID & hash
 ├── V4__login_tracking_and_password_age.sql # users.last_login_at / password_changed_at + login_events
 ├── V5__risk_register_and_activity.sql   # risks, risk_snapshots, activity_events
-└── V6__admin_console.sql                # IT Manager / Executive roles, profile fields, session telemetry, module overrides
+├── V6__admin_console.sql                # IT Manager / Executive roles, profile fields, session telemetry, module overrides
+└── V7__support_center.sql               # support tickets, messages and attachments
 ```
 
 ### Table Relationships
