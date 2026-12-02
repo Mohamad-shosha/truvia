@@ -30,10 +30,14 @@ class LoginAndTokenIntegrationTest extends AbstractIntegrationTest {
     @Autowired SecurityProperties props;
 
     private String forge(String secret, String issuer, String audience, Instant exp, String sub) {
+        return forge(secret, issuer, audience, exp, sub, "ROLE_ADMIN");
+    }
+
+    private String forge(String secret, String issuer, String audience, Instant exp, String sub, String role) {
         NimbusJwtEncoder encoder = new NimbusJwtEncoder(new ImmutableSecret<>(
                 new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256")));
         JwtClaimsSet claims = JwtClaimsSet.builder().issuer(issuer).audience(List.of(audience)).subject(sub)
-                .issuedAt(exp.minus(Duration.ofMinutes(15))).expiresAt(exp).claim("roles", List.of("ROLE_ADMIN")).build();
+                .issuedAt(exp.minus(Duration.ofMinutes(15))).expiresAt(exp).claim("roles", List.of(role)).build();
         return encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
     }
 
@@ -139,9 +143,13 @@ class LoginAndTokenIntegrationTest extends AbstractIntegrationTest {
                 + forge(secret, "evil-issuer", "nextrisk-web", future, sub))).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/auth/me").header("Authorization", "Bearer "
                 + forge(secret, "nextrisk-api", "other-audience", future, sub))).andExpect(status().isUnauthorized());
-        // control: correctly forged-with-real-key token is accepted, proving the rejections above are meaningful
+        // roles that do not match the account (e.g. claiming ROLE_ADMIN for a GRC analyst) are rejected
         mvc.perform(get("/api/auth/me").header("Authorization", "Bearer "
-                + forge(secret, "nextrisk-api", "nextrisk-web", future, sub))).andExpect(status().isOk());
+                + forge(secret, "nextrisk-api", "nextrisk-web", future, sub, "ROLE_ADMIN"))).andExpect(status().isUnauthorized());
+        // control: correctly forged-with-real-key token with the account's real role is accepted,
+        // proving the rejections above are meaningful
+        mvc.perform(get("/api/auth/me").header("Authorization", "Bearer "
+                + forge(secret, "nextrisk-api", "nextrisk-web", future, sub, GRC))).andExpect(status().isOk());
     }
 
     @Test

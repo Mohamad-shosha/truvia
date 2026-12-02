@@ -16,13 +16,6 @@ vi.mock('../services/authService', () => ({
 }));
 vi.mock('../services/riskService', async () => (await import('./dashboardMocks')).riskServiceMock());
 vi.mock('../services/dashboardService', async () => (await import('./dashboardMocks')).dashboardServiceMock());
-vi.mock('../services/adminService', () => ({
-  adminPing: vi.fn(),
-  adminListUsers: vi.fn(),
-  adminCreateUser: vi.fn(),
-  adminResetPassword: vi.fn(),
-  adminSetUserStatus: vi.fn(),
-}));
 
 const grc = { id: 1, fullName: 'Gina Grc', email: 'gina@example.com', roles: ['ROLE_GRC_ANALYST'] };
 const soc = { id: 4, fullName: 'Sam Soc', email: 'sam@example.com', roles: ['ROLE_SOC_ANALYST'] };

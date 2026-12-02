@@ -13,7 +13,6 @@ import {
   revokeOtherSessions,
   revokeSession,
 } from '../services/dashboardService';
-import { adminListUsers, adminSetUserStatus } from '../services/adminService';
 import { currentSession, myDashboard } from './dashboardMocks';
 import { niceMax } from '../components/dashboard/TrendChart';
 
@@ -22,13 +21,6 @@ vi.mock('../services/authService', () => ({
 }));
 vi.mock('../services/riskService', async () => (await import('./dashboardMocks')).riskServiceMock());
 vi.mock('../services/dashboardService', async () => (await import('./dashboardMocks')).dashboardServiceMock());
-vi.mock('../services/adminService', () => ({
-  adminPing: vi.fn(),
-  adminListUsers: vi.fn(),
-  adminCreateUser: vi.fn(),
-  adminResetPassword: vi.fn(),
-  adminSetUserStatus: vi.fn(),
-}));
 
 const member = { id: 1, fullName: 'Jane Doe', email: 'jane@example.com', roles: ['ROLE_GRC_ANALYST'] };
 const admin = { id: 2, fullName: 'Ada Admin', email: 'ada@example.com', roles: ['ROLE_ADMIN'] };

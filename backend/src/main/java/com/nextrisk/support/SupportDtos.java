@@ -15,7 +15,8 @@ public final class SupportDtos {
     }
 
     @Schema(description = "How to reach support. Configured per deployment (nextrisk.support.*).")
-    public record SupportInfo(String email, String phone, String responseTime, String ticketSla) {
+    public record SupportInfo(String email, String phone, String responseTime, String ticketSla,
+            @Schema(description = "True when tickets are also delivered by email (SMTP configured)") boolean emailDelivery) {
     }
 
     public record AttachmentView(Long id, String filename, String contentType, long sizeBytes) {
