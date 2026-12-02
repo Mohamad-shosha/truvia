@@ -257,7 +257,8 @@
   height: 64px;
   display: grid;
   /* The design centres the search on the whole screen (sidebar included). */
-  grid-template-columns: minmax(0, 212px) minmax(0, 448px) 1fr;
+  /* 264px sidebar + 20px padding + half of the 448px search = 508px: keeps the search centred on the screen at any width. */
+  grid-template-columns: max(0px, calc(50vw - 508px)) minmax(0, 448px) 1fr;
   align-items: center;
   padding: 0 16px 0 20px;
   background: var(--a-surface);
@@ -336,7 +337,7 @@
 .a-page {
   display: grid;
   gap: 24px;
-  max-width: 1135px;
+  width: 100%;
 }
 .a-head {
   display: flex;

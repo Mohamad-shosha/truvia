@@ -20,7 +20,9 @@
   color: var(--a-text);
   font-family: var(--a-font);
   position: relative;
-  overflow-x: hidden;
+  /* clip (not hidden): the decorative bands are cut at the page edge without creating an inner scroll area,
+     while the document itself still scrolls when the content is taller than the screen. */
+  overflow: clip;
 }
 :root[data-theme='dark'] .login-page {
   --l-bg:

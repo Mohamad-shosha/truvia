@@ -379,10 +379,10 @@ a {
   background: var(--a-bg);
 }
 
-/* Workspace pages use the same page frame as the admin console (left-aligned, 1135px). */
+/* Workspace pages use the same page frame as the admin console: the full width of the content area. */
 .admin-ui .page,
 .admin-ui .page--wide {
-  width: min(1135px, 100%);
+  width: 100%;
   margin: 0;
 }
 .admin-ui .page__title + .card,
