@@ -49,9 +49,17 @@ services:
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
       BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-Platform Administrator}
       # Sample risks (flagged sample=1) until real data is loaded. Set DEMO_DATA_ENABLED=false in .env to turn off.
-      DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-true}
+      DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-false}
       SUPPORT_EMAIL: ${SUPPORT_EMAIL:-support@truvia.com}
       SUPPORT_PHONE: ${SUPPORT_PHONE:-+1 (800) 555-RISK}
+      # Optional SMTP for Support Center emails (leave SPRING_MAIL_HOST empty to only log tickets)
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: ${SPRING_MAIL_SMTP_AUTH:-true}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: ${SPRING_MAIL_STARTTLS:-true}
+      SUPPORT_MAIL_FROM: ${SUPPORT_MAIL_FROM:-}
     ports:
       - "127.0.0.1:8080:8080"
     healthcheck:

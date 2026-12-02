@@ -55,11 +55,12 @@ public class AuthService {
     private final RefreshTokenService refreshTokens;
     private final LoginEventRepository loginEvents;
     private final ActivityService activity;
+    private final LoginAttemptLimiter loginLimiter;
 
     public AuthService(UserRepository users, RoleRepository roles, RefreshTokenRepository refreshTokenRepository,
             PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager,
             JwtService jwtService, RefreshTokenService refreshTokens, LoginEventRepository loginEvents,
-            ActivityService activity) {
+            ActivityService activity, LoginAttemptLimiter loginLimiter) {
         this.users = users;
         this.roles = roles;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -69,6 +70,7 @@ public class AuthService {
         this.refreshTokens = refreshTokens;
         this.loginEvents = loginEvents;
         this.activity = activity;
+        this.loginLimiter = loginLimiter;
     }
 
     private User actorOrNull(String subject) {
@@ -100,13 +102,16 @@ public class AuthService {
     @Transactional
     public Session login(LoginRequest request, String ipAddress, String userAgent) {
         String email = normalizeEmail(request.email());
+        loginLimiter.check(email, ipAddress);
         try {
             // Covers unknown user, wrong password and disabled accounts; all surface identically to the client.
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, request.password()));
         } catch (AuthenticationException e) {
+            loginLimiter.recordFailure(email, ipAddress);
             log.info("Failed login attempt");
             throw new BadCredentialsException("Invalid email or password");
         }
+        loginLimiter.recordSuccess(email);
         User user = users.findByEmail(email).orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
         RefreshTokenService.Issued refresh = refreshTokens.issue(user, request.rememberMe());
         user.setLastLoginAt(Instant.now());

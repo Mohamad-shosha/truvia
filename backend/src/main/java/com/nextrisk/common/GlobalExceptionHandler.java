@@ -38,6 +38,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return build(ex.getStatus(), ex.getMessage(), req.getRequestURI(), null, null);
     }
 
+    @ExceptionHandler(com.nextrisk.auth.service.LoginAttemptLimiter.TooManyAttemptsException.class)
+    ResponseEntity<Object> handleTooManyAttempts(com.nextrisk.auth.service.LoginAttemptLimiter.TooManyAttemptsException ex,
+            HttpServletRequest req) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()));
+        return build(ex.getStatus(), ex.getMessage(), req.getRequestURI(), null, headers);
+    }
+
     @ExceptionHandler(InvalidRefreshTokenException.class)
     ResponseEntity<Object> handleInvalidRefresh(InvalidRefreshTokenException ex, HttpServletRequest req) {
         HttpHeaders headers = new HttpHeaders();

@@ -9,7 +9,8 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF.svg?logo=vite)](https://vitejs.dev/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1.svg?logo=mysql)](https://www.mysql.com/)
 [![Docker](https://img.shields.io/badge/Docker_Compose-Ready-2496ED.svg?logo=docker)](https://www.docker.com/)
-[![Vitest](https://img.shields.io/badge/Tests-99_Passing-success.svg?logo=vitest)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Tests-158_Passing-success.svg?logo=vitest)](https://vitest.dev/)
+[![CI](https://github.com/Mohamad-shosha/truvia/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamad-shosha/truvia/actions/workflows/ci.yml)
 
 ---
 
@@ -50,7 +51,7 @@ Modern cybersecurity teams often suffer from disjointed tooling: GRC analysts tr
 4. **Security Operations & Incident Triage**: Correlating live incidents directly to affected risk entries.
 5. **AI-Driven Remediation**: Predictive guidance and actionable playbooks generated to mitigate critical exposures.
 
-> ℹ️ **Current Status:** Foundation + **Phase 1: Authentication Core & RBAC MVP** is fully implemented and tested. See the [Master Roadmap PDF](docs/NextRisk_AI_Master_Roadmap_Mohamed_Shosha.pdf) and [Task Backlog](docs/TASK_BACKLOG.md) for the 96-task development plan.
+> ℹ️ **Current Status:** Authentication & RBAC, the role-based dashboards, the **risk register** (with sample-data mode), the **admin console** (users, roles, per-user module access, sessions), the **Support Center** and the unified TRUVIA design system are implemented and tested. Assets, vulnerabilities, compliance, incidents and AI are on the roadmap and appear in the UI as upcoming modules. See the [Master Roadmap PDF](docs/NextRisk_AI_Master_Roadmap_Mohamed_Shosha.pdf) and [Task Backlog](docs/TASK_BACKLOG.md) for the 96-task development plan.
 
 ---
 
@@ -290,7 +291,7 @@ Email Support logs a ticket for the support team (no outgoing SMTP is configured
 
 Scoring: likelihood × impact (1–25) → **Low** 1–4 · **Medium** 5–9 · **High** 10–15 · **Critical** 16–25. The organisational risk score is the average residual score of active risks, normalised to 0–100, snapshotted daily for the trend.
 
-**Sample data:** with `DEMO_DATA_ENABLED=true` (the Docker Compose default) an *empty* register is filled with 24 sample risks and 90 days of history, all flagged `sample = 1` and labelled “Sample” in the UI. Turn it off with `DEMO_DATA_ENABLED=false` in `.env`, and remove existing sample rows with:
+**Sample data:** with `DEMO_DATA_ENABLED=true` (off by default) an *empty* register is filled with 24 sample risks and 90 days of history, all flagged `sample = 1` and labelled “Sample” in the UI. Turn it off with `DEMO_DATA_ENABLED=false` in `.env`, and remove existing sample rows with:
 ```sql
 DELETE FROM risks WHERE sample = 1; DELETE FROM risk_snapshots WHERE sample = 1; DELETE FROM activity_events WHERE sample = 1;
 ```
@@ -459,12 +460,14 @@ Self-registration defaults to `ROLE_GRC_ANALYST`. To safely bootstrap the primar
 
 ### Frontend Test Suite
 
-The frontend includes 43 unit and integration tests powered by **Vitest** and **React Testing Library**:
-- Form validation rules (password complexity, confirmation matching, email formats)
-- Axios `apiClient` token interceptors, single-flight refresh queueing, and error normalization
-- AuthContext state lifecycle and session restoration
-- Protected route redirection and role-based access gating
-- Login, registration, profile views, and logout flow
+The frontend includes 70 unit and integration tests powered by **Vitest** and **React Testing Library**:
+- Form validation, the API client (token interceptors, single-flight refresh, error normalisation) and session restoration
+- Protected routes and role-based navigation (including per-user module overrides)
+- Sign-in page (lockout message, password recovery notice, colour mode), dashboards, risk register, admin console and Support Center
+
+The backend has 88 integration tests (JUnit 5 + MockMvc against MySQL), covering authentication, token rotation, sign-in rate limiting, immediate revocation of disabled accounts and changed roles, RBAC, dashboards, risks, the admin console and Support Center.
+
+**CI:** every pull request and push to `main` runs the backend suite (with a MySQL service), the frontend tests and build, and builds both Docker images (`.github/workflows/ci.yml`).
 
 ```bash
 cd frontend
@@ -558,8 +561,9 @@ gitGraph
 |---|---|---|
 | **Phase 0** | Project Scaffolding, Docker Compose & Flyway Setup | ✅ Complete |
 | **Phase 1** | Security Core, Authentication & RBAC MVP | ✅ Complete |
+| **Phase 1+** | Role-based dashboards, admin console, Support Center, unified design system | ✅ Complete |
 | **Phase 2** | Asset Inventory & Vulnerability Ingestion Engine | ⏳ Next |
-| **Phase 3** | Centralized Risk Register & Dynamic Algorithmic Scoring Engine | 📅 Planned |
+| **Phase 3** | Centralized Risk Register & Dynamic Algorithmic Scoring Engine | 🟡 Register, scoring, heat map and trends done; asset/vulnerability links pending |
 | **Phase 4** | Compliance Frameworks (ISO 27001, NIST CSF) & Policy Manager | 📅 Planned |
 | **Phase 5** | Security Incident Triage & Live Alerting Notifications | 📅 Planned |
 | **Phase 6** | AI-Powered Risk Predictions & Automated Remediation Playbooks | 📅 Planned |

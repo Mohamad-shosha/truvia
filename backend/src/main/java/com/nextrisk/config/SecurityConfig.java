@@ -54,7 +54,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http, ObjectMapper mapper,
             @org.springframework.beans.factory.annotation.Qualifier("corsConfigurationSource") CorsConfigurationSource cors,
-            JwtAuthenticationConverter jwtConverter) throws Exception {
+            JwtAuthenticationConverter jwtConverter,
+            com.nextrisk.auth.repository.UserRepository users) throws Exception {
         http
                 .cors(c -> c.configurationSource(cors))
                 // Stateless bearer API: CSRF tokens do not apply to Authorization-header auth. The only
@@ -84,6 +85,9 @@ public class SecurityConfig {
                         .accessDeniedHandler((req, res, ex) -> GlobalExceptionHandler.write(res, mapper,
                                 HttpStatus.FORBIDDEN, "You do not have permission to perform this action",
                                 req.getRequestURI())));
+        // After the bearer token is authenticated, make sure the account is still enabled and unchanged.
+        http.addFilterAfter(new com.nextrisk.security.AccountStatusFilter(users, mapper),
+                org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter.class);
         return http.build();
     }
 
