@@ -3,7 +3,7 @@ import { ProtectedRoute, PublicOnlyRoute } from './routes/guards';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import LoginPage from './pages/auth/LoginPage';
-import ProfilePage from './pages/ProfilePage';
+import SettingsPage from './settings/SettingsPage';
 import DashboardPage from './pages/DashboardPage';
 import RisksPage from './pages/RisksPage';
 import SupportPage from './support/SupportPage';
@@ -31,7 +31,8 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/profile" element={<Navigate to="/settings" replace />} />
           <Route path="/support" element={<SupportPage />} />
           <Route element={<ProtectedRoute roles={RISK_READ_ROLES} />}>
             <Route path="/risks" element={<RisksPage />} />

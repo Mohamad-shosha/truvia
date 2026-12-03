@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import { AuthProvider } from '../context/AuthContext';
 import { authService } from '../services/authService';
 import { notifySessionExpired } from '../services/apiClient';
+import { accountService } from '../services/accountService';
+import { accountFor } from './accountMocks';
 
 vi.mock('../services/authService', () => ({
   authService: {
@@ -36,6 +38,7 @@ const signedOut = () => authService.refresh.mockRejectedValue({ status: 401, mes
 const signedIn = (user) => {
   authService.refresh.mockResolvedValue({ accessToken: 't', user });
   authService.getMe.mockResolvedValue(user);
+  accountService.getAccount.mockResolvedValue(accountFor(user));
 };
 
 describe('auth initialization and protected routes', () => {
@@ -53,13 +56,14 @@ describe('auth initialization and protected routes', () => {
     expect(authService.getMe).not.toHaveBeenCalled();
   });
 
-  it('restores an existing session and shows the profile from /api/auth/me', async () => {
+  it('restores an existing session and opens Settings (old /profile links redirect there)', async () => {
     signedIn(member);
     renderApp('/profile');
     expect(await screen.findByText('Jane Doe', { selector: '#profile-name' })).toBeInTheDocument();
     expect(screen.getByText('jane@example.com', { selector: '#profile-email' })).toBeInTheDocument();
-    expect(screen.getByText('GRC Analyst', { selector: '#profile-roles .badge' })).toBeInTheDocument();
-    expect(authService.getMe).toHaveBeenCalled();
+    expect(screen.getByText('GRC Analyst', { selector: '#profile-roles' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
+    expect(accountService.getAccount).toHaveBeenCalled();
   });
 
   it('redirects signed-in users away from login to the dashboard (no redirect loop)', async () => {
@@ -82,9 +86,9 @@ describe('auth initialization and protected routes', () => {
 
   it('shows a retryable error state when the profile cannot be loaded', async () => {
     authService.refresh.mockResolvedValue({ accessToken: 't', user: member });
-    authService.getMe.mockRejectedValueOnce({ status: 500, message: 'boom' });
-    authService.getMe.mockResolvedValueOnce(member);
-    renderApp('/profile');
+    accountService.getAccount.mockRejectedValueOnce({ status: 500, message: 'boom' });
+    accountService.getAccount.mockResolvedValueOnce(accountFor(member));
+    renderApp('/settings');
     expect(await screen.findByRole('alert')).toHaveTextContent('boom');
     await userEvent.click(screen.getByRole('button', { name: /try again/i }));
     expect(await screen.findByText('Jane Doe', { selector: '#profile-name' })).toBeInTheDocument();
@@ -106,8 +110,11 @@ describe('logout and session expiry', () => {
   it('logout clears the session and tells the user it was revoked on the server', async () => {
     signedIn(member);
     authService.logout.mockResolvedValue({ serverRevoked: true });
-    renderApp('/profile');
+    renderApp('/settings');
     await userEvent.click(await screen.findByRole('button', { name: /sign out/i }));
+    const dialog = await screen.findByRole('alertdialog', { name: 'Confirm Sign Out' });
+    expect(authService.logout).not.toHaveBeenCalled();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Sign Out' }));
     expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
     expect(screen.getByText(/you have been signed out/i)).toBeInTheDocument();
   });
@@ -115,14 +122,17 @@ describe('logout and session expiry', () => {
   it('logout is honest when the server could not be reached', async () => {
     signedIn(member);
     authService.logout.mockResolvedValue({ serverRevoked: false });
-    renderApp('/profile');
+    renderApp('/settings');
     await userEvent.click(await screen.findByRole('button', { name: /sign out/i }));
+    const dialog = await screen.findByRole('alertdialog', { name: 'Confirm Sign Out' });
+    expect(authService.logout).not.toHaveBeenCalled();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Sign Out' }));
     expect(await screen.findByText(/could not confirm the server session was revoked/i)).toBeInTheDocument();
   });
 
   it('redirects to login with an expiry notice when the API client reports session expiry', async () => {
     signedIn(member);
-    renderApp('/profile');
+    renderApp('/settings');
     await screen.findByText('Jane Doe', { selector: '#profile-name' });
 
     // Exactly what the API client calls after a refresh is rejected while signed in.
@@ -131,5 +141,52 @@ describe('logout and session expiry', () => {
     expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
     expect(screen.getByText(/your session has expired/i)).toBeInTheDocument();
     expect(screen.queryByText('Jane Doe', { selector: '#profile-name' })).not.toBeInTheDocument();
+  });
+});
+
+describe('top-bar menus', () => {
+  it('signing out can be cancelled from the confirmation dialog', async () => {
+    signedIn(member);
+    renderApp('/dashboard');
+    await userEvent.click(await screen.findByRole('button', { name: /sign out/i }));
+    const dialog = await screen.findByRole('alertdialog', { name: 'Confirm Sign Out' });
+    expect(within(dialog).getByText('jane@example.com')).toBeInTheDocument();
+    expect(within(dialog).getByText('GRC')).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(authService.logout).not.toHaveBeenCalled();
+  });
+
+  it('shows the notification inbox with an unread count and marks everything read', async () => {
+    signedIn(member);
+    accountService.getNotifications.mockResolvedValue({
+      unread: 1,
+      items: [
+        { id: 7, category: 'CRITICAL_RISK', title: 'RSK-002 registered as Critical', body: 'Ransomware on backups.', tag: 'RSK-002', link: '/risks?q=RSK-002&status=ALL', createdAt: new Date().toISOString(), read: false },
+        { id: 6, category: 'SUPPORT', title: 'Support replied to ticket #3', body: 'Heat map empty', tag: '#3', link: '/support', createdAt: new Date().toISOString(), read: true },
+      ],
+    });
+    renderApp('/dashboard');
+    await userEvent.click(await screen.findByRole('button', { name: 'Notifications, 1 unread' }));
+    const panel = screen.getByRole('dialog', { name: 'Notifications' });
+    expect(within(panel).getByText('1 New')).toBeInTheDocument();
+    expect(within(panel).getByText('RSK-002 registered as Critical')).toBeInTheDocument();
+    expect(within(panel).getByText('RSK-002')).toHaveClass('mx-tag--bad');
+
+    accountService.markAllRead.mockResolvedValue({ unread: 0, items: [] });
+    await userEvent.click(within(panel).getByRole('button', { name: 'Mark all as read' }));
+    expect(accountService.markAllRead).toHaveBeenCalled();
+    expect(await within(panel).findByText(/all caught up/i)).toBeInTheDocument();
+  });
+
+  it('shows the account card with the session length and a link to the profile', async () => {
+    signedIn(member);
+    renderApp('/dashboard');
+    await userEvent.click(await screen.findByRole('button', { name: 'Your account' }));
+    const card = screen.getByRole('dialog', { name: 'Your account' });
+    expect(within(card).getByText('Jane Doe')).toBeInTheDocument();
+    expect(await within(card).findByText('Session: 4h 12m')).toBeInTheDocument();
+    await userEvent.click(within(card).getByRole('link', { name: 'View my profile' }));
+    expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument();
   });
 });

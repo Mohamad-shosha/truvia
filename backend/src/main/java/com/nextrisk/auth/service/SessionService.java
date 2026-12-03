@@ -25,8 +25,11 @@ public class SessionService {
 
     private final RefreshTokenRepository repository;
     private final RefreshTokenService refreshTokens;
+    private final com.nextrisk.auth.repository.LoginEventRepository loginEvents;
 
-    public SessionService(RefreshTokenRepository repository, RefreshTokenService refreshTokens) {
+    public SessionService(RefreshTokenRepository repository, RefreshTokenService refreshTokens,
+            com.nextrisk.auth.repository.LoginEventRepository loginEvents) {
+        this.loginEvents = loginEvents;
         this.repository = repository;
         this.refreshTokens = refreshTokens;
     }
@@ -44,13 +47,20 @@ public class SessionService {
         }
         String currentFamily = refreshTokens.familyOf(currentRefreshToken).orElse(null);
         return heads.stream()
-                .map(t -> new SessionResponse(
-                        t.getFamilyId(),
-                        startedAt.getOrDefault(t.getFamilyId(), t.getCreatedAt()),
-                        t.getCreatedAt(),
-                        t.getExpiresAt(),
-                        t.isRememberMe(),
-                        t.getFamilyId().equals(currentFamily)))
+                .map(t -> {
+                    var event = loginEvents.findFirstByFamilyId(t.getFamilyId()).orElse(null);
+                    var client = com.nextrisk.admin.UserAgents.describe(event == null ? null : event.getUserAgent());
+                    return new SessionResponse(
+                            t.getFamilyId(),
+                            startedAt.getOrDefault(t.getFamilyId(), t.getCreatedAt()),
+                            t.getCreatedAt(),
+                            t.getExpiresAt(),
+                            t.isRememberMe(),
+                            t.getFamilyId().equals(currentFamily),
+                            client.device(),
+                            client.browser(),
+                            event == null ? null : event.getIpAddress());
+                })
                 .toList();
     }
 

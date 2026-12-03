@@ -8,8 +8,8 @@ export default function ForbiddenPage() {
         Access denied
       </h1>
       <p className="muted">Your account does not have permission to view this page.</p>
-      <Link to="/profile" className="btn btn--secondary">
-        Back to profile
+      <Link to="/dashboard" className="btn btn--secondary">
+        Back to dashboard
       </Link>
     </section>
   );

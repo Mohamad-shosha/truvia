@@ -57,6 +57,9 @@ export function AuthProvider({ children }) {
     return result;
   }, []);
 
+  /** Keeps the signed-in user's display fields in step after they edit their own profile. */
+  const updateUser = useCallback((patch) => setUser((u) => (u ? { ...u, ...patch } : u)), []);
+
   const value = useMemo(
     () => ({
       user,
@@ -66,9 +69,10 @@ export function AuthProvider({ children }) {
       sessionExpired,
       login,
       logout,
+      updateUser,
       hasRole: (...roles) => !!user && roles.some((r) => user.roles.includes(r)),
     }),
-    [user, status, sessionExpired, login, logout],
+    [user, status, sessionExpired, login, logout, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -10,5 +10,8 @@ public record SessionResponse(
         @Schema(description = "Last time the session refreshed its access token") Instant lastActiveAt,
         @Schema(description = "When the session expires unless refreshed") Instant expiresAt,
         boolean rememberMe,
-        @Schema(description = "True for the session making this request") boolean current) {
+        @Schema(description = "True for the session making this request") boolean current,
+        @Schema(description = "Device family from the sign-in user agent", example = "Windows PC") String device,
+        @Schema(description = "Browser from the sign-in user agent", example = "Chrome 124.0") String browser,
+        @Schema(description = "Address the session signed in from") String ipAddress) {
 }
