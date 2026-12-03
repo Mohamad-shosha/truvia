@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF.svg?logo=vite)](https://vitejs.dev/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1.svg?logo=mysql)](https://www.mysql.com/)
 [![Docker](https://img.shields.io/badge/Docker_Compose-Ready-2496ED.svg?logo=docker)](https://www.docker.com/)
-[![Vitest](https://img.shields.io/badge/Tests-158_Passing-success.svg?logo=vitest)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Tests-183_Passing-success.svg?logo=vitest)](https://vitest.dev/)
 [![CI](https://github.com/Mohamad-shosha/truvia/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamad-shosha/truvia/actions/workflows/ci.yml)
 
 ---
@@ -51,7 +51,7 @@ Modern cybersecurity teams often suffer from disjointed tooling: GRC analysts tr
 4. **Security Operations & Incident Triage**: Correlating live incidents directly to affected risk entries.
 5. **AI-Driven Remediation**: Predictive guidance and actionable playbooks generated to mitigate critical exposures.
 
-> ℹ️ **Current Status:** Authentication & RBAC, the role-based dashboards, the **risk register** (with sample-data mode), the **admin console** (users, roles, per-user module access, sessions), the **Support Center** and the unified TRUVIA design system are implemented and tested. Assets, vulnerabilities, compliance, incidents and AI are on the roadmap and appear in the UI as upcoming modules. See the [Master Roadmap PDF](docs/NextRisk_AI_Master_Roadmap_Mohamed_Shosha.pdf) and [Task Backlog](docs/TASK_BACKLOG.md) for the 96-task development plan.
+> ℹ️ **Current Status:** Authentication & RBAC, the role-based dashboards, the **risk register** (with sample-data mode), the **admin console** (users, roles, per-user module access, sessions), the **Support Center**, **Settings** (profile and photo, password and sessions, preferences, notification and AI-assistant switches), the in-app **notification inbox** and the unified TRUVIA design system are implemented and tested. Assets, vulnerabilities, compliance, incidents and AI are on the roadmap and appear in the UI as upcoming modules. See the [Master Roadmap PDF](docs/NextRisk_AI_Master_Roadmap_Mohamed_Shosha.pdf) and [Task Backlog](docs/TASK_BACKLOG.md) for the 96-task development plan.
 
 ---
 
@@ -274,7 +274,22 @@ Roles: `ROLE_ADMIN`, plus six operational roles — GRC Analyst, SOC Analyst, IT
 | `GET` | `/api/support/tickets?status=OPEN` | `ROLE_ADMIN` | Support inbox |
 | `PATCH` | `/api/support/tickets/{id}/status` | `ROLE_ADMIN` | Open / Answered / Closed |
 
-Email Support logs a ticket for the support team (no outgoing SMTP is configured). Administrators act as the support team from the inbox on the Support Center page.
+Email Support logs a ticket for the support team and, when `SPRING_MAIL_HOST` is set, also emails it to the support address. Administrators act as the support team from the inbox on the Support Center page.
+
+### Settings and Notification Endpoints
+
+Every signed-in user manages only their own account here.
+
+| Method | Endpoint | Notes |
+|---|---|---|
+| `GET`/`PUT` | `/api/account` | My profile. `PUT` accepts first/last name, phone, birthday, gender and country only (email and role stay with the administrator; other fields are rejected) |
+| `GET`/`PUT`/`DELETE` | `/api/account/avatar` | Profile photo: PNG, JPEG or WebP up to 2 MB, checked by its bytes |
+| `GET`/`PUT` | `/api/account/preferences` | Language, date format, font size, theme, accessibility, notification switches, quiet hours, AI-assistant preferences (JSON; missing fields fall back to defaults) |
+| `GET` | `/api/auth/sessions` | Now includes device, browser and IP address of each session |
+| `GET` | `/api/notifications` | My inbox, newest first, with the unread count |
+| `POST` | `/api/notifications/read-all`, `/api/notifications/{id}/read` | Mark as read |
+
+Notifications are raised when a risk reaches a **Critical** residual score (to CISO, GRC, SOC and executive users, unless they switch it off), when a support ticket is opened (to administrators) or answered (to the requester), and when an administrator changes your role, sidebar access or resets your password. The top bar polls the inbox every minute; desktop pop-ups, an audio cue and the unread count on the browser tab follow the user's Notifications settings and quiet hours (critical alerts bypass quiet hours).
 
 ### Risk Register Endpoints
 
@@ -460,12 +475,13 @@ Self-registration defaults to `ROLE_GRC_ANALYST`. To safely bootstrap the primar
 
 ### Frontend Test Suite
 
-The frontend includes 70 unit and integration tests powered by **Vitest** and **React Testing Library**:
+The frontend includes 84 unit and integration tests powered by **Vitest** and **React Testing Library**:
 - Form validation, the API client (token interceptors, single-flight refresh, error normalisation) and session restoration
 - Protected routes and role-based navigation (including per-user module overrides)
 - Sign-in page (lockout message, password recovery notice, colour mode), dashboards, risk register, admin console and Support Center
+- Settings (profile edits, photo upload, password change, sessions, preferences applied to the page), notification inbox, account card and sign-out confirmation
 
-The backend has 88 integration tests (JUnit 5 + MockMvc against MySQL), covering authentication, token rotation, sign-in rate limiting, immediate revocation of disabled accounts and changed roles, RBAC, dashboards, risks, the admin console and Support Center.
+The backend has 95 integration tests (JUnit 5 + MockMvc against MySQL), covering authentication, token rotation, sign-in rate limiting, immediate revocation of disabled accounts and changed roles, RBAC, dashboards, risks, the admin console, Support Center, account settings and notifications.
 
 **CI:** every pull request and push to `main` runs the backend suite (with a MySQL service), the frontend tests and build, and builds both Docker images (`.github/workflows/ci.yml`).
 

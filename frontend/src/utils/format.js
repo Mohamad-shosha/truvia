@@ -31,16 +31,49 @@ export function formatRelative(iso, { now = Date.now(), fallback = '—' } = {})
   return rtf.format(Math.round(seconds / 60), 'minute');
 }
 
-/** "22 Nov 2026, 14:05" in the viewer's locale and time zone. */
-export function formatDateTime(iso, fallback = '—') {
-  if (!iso) return fallback;
-  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+/** Date format chosen in Settings → Preferences; null keeps the viewer's locale format. */
+let dateFormat = null;
+export const DATE_FORMATS = ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'MMM D, YYYY'];
+export function setDateFormat(fmt) {
+  dateFormat = DATE_FORMATS.includes(fmt) ? fmt : null;
 }
 
-/** "22 Nov 2026". */
+const pad = (n) => String(n).padStart(2, '0');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Formats a Date's local calendar day with one of DATE_FORMATS. */
+export function formatDay(date, fmt) {
+  const y = date.getFullYear();
+  const m = date.getMonth() + 1;
+  const d = date.getDate();
+  switch (fmt) {
+    case 'DD/MM/YYYY':
+      return `${pad(d)}/${pad(m)}/${y}`;
+    case 'MM/DD/YYYY':
+      return `${pad(m)}/${pad(d)}/${y}`;
+    case 'MMM D, YYYY':
+      return `${MONTHS[m - 1]} ${d}, ${y}`;
+    default:
+      return `${y}-${pad(m)}-${pad(d)}`;
+  }
+}
+
+/** "22 Nov 2026, 14:05" in the viewer's locale and time zone (or the chosen date format). */
+export function formatDateTime(iso, fallback = '—') {
+  if (!iso) return fallback;
+  const date = new Date(iso);
+  if (dateFormat) {
+    return `${formatDay(date, dateFormat)}, ${new Intl.DateTimeFormat(undefined, { timeStyle: 'short' }).format(date)}`;
+  }
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+/** "22 Nov 2026" (or the chosen date format). */
 export function formatDate(iso, fallback = '—') {
   if (!iso) return fallback;
-  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(iso));
+  const date = new Date(iso);
+  if (dateFormat) return formatDay(date, dateFormat);
+  return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
 }
 
 /** "Nov 22" for a YYYY-MM-DD calendar date (UTC day from the API, shown as that same day). */

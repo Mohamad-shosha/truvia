@@ -62,7 +62,7 @@ describe('dashboard: shared workspace', () => {
     renderAs(member, '/dashboard', myDashboard(member, { mustChangePassword: true, passwordChangedAt: null }));
 
     const reminder = await screen.findByText(/still using the password your administrator set/i);
-    expect(within(reminder).getByRole('link', { name: /choose your own password/i })).toHaveAttribute('href', '/profile');
+    expect(within(reminder).getByRole('link', { name: /choose your own password/i })).toHaveAttribute('href', '/settings?tab=security');
     expect(within(document.getElementById('stat-password')).getByText('Set by admin')).toBeInTheDocument();
   });
 
