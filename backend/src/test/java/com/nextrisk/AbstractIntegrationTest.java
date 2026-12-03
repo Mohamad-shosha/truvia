@@ -55,6 +55,9 @@ public abstract class AbstractIntegrationTest {
     @BeforeEach
     void cleanTables() {
         loginLimiter.reset();
+        jdbc.update("DELETE FROM notifications");
+        jdbc.update("DELETE FROM user_preferences");
+        jdbc.update("DELETE FROM user_avatars");
         jdbc.update("DELETE FROM support_tickets");
         jdbc.update("DELETE FROM risks");
         jdbc.update("DELETE FROM risk_snapshots");

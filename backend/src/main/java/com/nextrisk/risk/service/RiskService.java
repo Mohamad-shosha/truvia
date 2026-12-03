@@ -1,5 +1,7 @@
 package com.nextrisk.risk.service;
 
+import com.nextrisk.account.Notification;
+import com.nextrisk.account.NotificationService;
 import com.nextrisk.activity.ActivityService;
 import com.nextrisk.auth.entity.User;
 import com.nextrisk.auth.repository.UserRepository;
@@ -42,14 +44,16 @@ public class RiskService {
     private final RiskSnapshotService snapshotService;
     private final UserRepository users;
     private final ActivityService activity;
+    private final NotificationService notifications;
 
     public RiskService(RiskRepository risks, RiskSnapshotRepository snapshots, RiskSnapshotService snapshotService,
-            UserRepository users, ActivityService activity) {
+            UserRepository users, ActivityService activity, NotificationService notifications) {
         this.risks = risks;
         this.snapshots = snapshots;
         this.snapshotService = snapshotService;
         this.users = users;
         this.activity = activity;
+        this.notifications = notifications;
     }
 
     @Transactional(readOnly = true)
@@ -74,6 +78,9 @@ public class RiskService {
         risk.setCode(String.format("RSK-%03d", risk.getId()));
         activity.record(actor, ActivityService.RISK_CREATED, risk.getCode() + " created",
                 risk.getTitle() + " · " + risk.residualLevel() + " residual risk, owner " + risk.getOwner());
+        if (risk.residualLevel() == Level.CRITICAL) {
+            notifyCritical(risk, actor, risk.getCode() + " registered as Critical");
+        }
         snapshotService.recordToday();
         return RiskResponse.from(risk);
     }
@@ -84,6 +91,7 @@ public class RiskService {
         User actor = actor(actorSubject);
         Risk risk = find(id);
         Status before = risk.getStatus();
+        Level levelBefore = risk.residualLevel();
         Instant now = Instant.now();
         apply(risk, req, now);
         risk.setUpdatedAt(now);
@@ -94,9 +102,23 @@ public class RiskService {
             activity.record(actor, ActivityService.RISK_UPDATED, risk.getCode() + " updated",
                     risk.getTitle() + " · residual " + risk.residualScore() + " (" + risk.residualLevel() + ")");
         }
+        if (levelBefore != Level.CRITICAL && risk.residualLevel() == Level.CRITICAL && risk.getStatus() != Status.CLOSED) {
+            notifyCritical(risk, actor, risk.getCode() + " escalated to Critical");
+        }
         snapshotService.recordToday();
         return RiskResponse.from(risk);
     }
+
+    /** Everyone who can read the register hears about a critical residual risk (Settings can switch it off). */
+    private void notifyCritical(Risk risk, User actor, String title) {
+        notifications.notifyRoles(CRITICAL_ALERT_ROLES, actor == null ? null : actor.getId(), Notification.CRITICAL_RISK,
+                title, risk.getTitle() + ". Residual score " + risk.residualScore() + " (Critical), owner " + risk.getOwner() + ".",
+                risk.getCode(), "/risks?q=" + risk.getCode() + "&status=ALL");
+    }
+
+    private static final java.util.List<String> CRITICAL_ALERT_ROLES = java.util.List.of(
+            com.nextrisk.auth.entity.Role.CISO, com.nextrisk.auth.entity.Role.GRC_ANALYST,
+            com.nextrisk.auth.entity.Role.SOC_ANALYST, com.nextrisk.auth.entity.Role.EXEC_MGMT);
 
     @Transactional
     public void delete(String actorSubject, long id) {

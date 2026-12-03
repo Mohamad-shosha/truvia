@@ -1,5 +1,7 @@
 package com.nextrisk.auth.service;
 
+import com.nextrisk.account.Notification;
+import com.nextrisk.account.NotificationService;
 import com.nextrisk.activity.ActivityService;
 import com.nextrisk.auth.dto.AdminUserResponse;
 import com.nextrisk.auth.dto.AuthResponse;
@@ -55,12 +57,13 @@ public class AuthService {
     private final RefreshTokenService refreshTokens;
     private final LoginEventRepository loginEvents;
     private final ActivityService activity;
+    private final NotificationService notifications;
     private final LoginAttemptLimiter loginLimiter;
 
     public AuthService(UserRepository users, RoleRepository roles, RefreshTokenRepository refreshTokenRepository,
             PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager,
             JwtService jwtService, RefreshTokenService refreshTokens, LoginEventRepository loginEvents,
-            ActivityService activity, LoginAttemptLimiter loginLimiter) {
+            ActivityService activity, LoginAttemptLimiter loginLimiter, NotificationService notifications) {
         this.users = users;
         this.roles = roles;
         this.refreshTokenRepository = refreshTokenRepository;
@@ -70,6 +73,7 @@ public class AuthService {
         this.refreshTokens = refreshTokens;
         this.loginEvents = loginEvents;
         this.activity = activity;
+        this.notifications = notifications;
         this.loginLimiter = loginLimiter;
     }
 
@@ -229,6 +233,8 @@ public class AuthService {
                 "Password reset initiated for " + user.getFullName() + " ("
                         + com.nextrisk.admin.AdminConsoleService.label(user.primaryRole()) + ")",
                 "All of the user's sessions were signed out");
+        notifications.notifyUser(user.getId(), Notification.ACCOUNT, "Your password was reset by an administrator",
+                "Choose a new private password in Settings, Security tab.", null, "/settings?tab=security");
     }
 
     /**

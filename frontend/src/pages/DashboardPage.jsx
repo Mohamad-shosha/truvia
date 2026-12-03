@@ -251,7 +251,7 @@ export default function DashboardPage() {
       {me.status === 'ready' && me.data.mustChangePassword && (
         <Alert variant="warning" id="change-password-reminder">
           You are still using the password your administrator set.{' '}
-          <Link to="/profile">Choose your own password</Link> to keep your account secure.
+          <Link to="/settings?tab=security">Choose your own password</Link> to keep your account secure.
         </Alert>
       )}
 
