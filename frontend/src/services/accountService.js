@@ -23,7 +23,8 @@ export const accountService = {
   async uploadAvatar(file) {
     const form = new FormData();
     form.append('file', file);
-    return (await http.put('/api/account/avatar', form)).data;
+    // The client defaults to JSON; the photo must go as multipart (axios adds the boundary).
+    return (await http.put('/api/account/avatar', form, { headers: { 'Content-Type': 'multipart/form-data' } })).data;
   },
 
   async removeAvatar() {
