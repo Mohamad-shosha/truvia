@@ -1,5 +1,7 @@
 package com.nextrisk.admin;
 
+import com.nextrisk.account.Notification;
+import com.nextrisk.account.NotificationService;
 import com.nextrisk.activity.ActivityService;
 import com.nextrisk.admin.AdminDtos.AdminOverview;
 import com.nextrisk.admin.AdminDtos.AdminSession;
@@ -58,10 +60,11 @@ public class AdminConsoleService {
     private final SessionService sessions;
     private final ModuleOverrideRepository overrides;
     private final ActivityService activity;
+    private final NotificationService notifications;
 
     public AdminConsoleService(UserRepository users, RoleRepository roles, LoginEventRepository loginEvents,
             RefreshTokenRepository refreshTokens, SessionService sessions, ModuleOverrideRepository overrides,
-            ActivityService activity) {
+            ActivityService activity, NotificationService notifications) {
         this.users = users;
         this.roles = roles;
         this.loginEvents = loginEvents;
@@ -69,6 +72,7 @@ public class AdminConsoleService {
         this.sessions = sessions;
         this.overrides = overrides;
         this.activity = activity;
+        this.notifications = notifications;
     }
 
     // ---------------------------------------------------------------- dashboard
@@ -176,6 +180,10 @@ public class AdminConsoleService {
         users.saveAndFlush(u);
         activity.record(actor(actorSubject), "USER_UPDATED", "Profile updated for " + u.getFullName(),
                 roleChanged ? "Role changed to " + label(roleName) : "Personal information edited");
+        if (roleChanged) {
+            notifications.notifyUser(u.getId(), Notification.ACCOUNT, "Your role is now " + label(roleName),
+                    "An administrator changed your role. Your workspace shows the modules of the new role.", null, "/dashboard");
+        }
         return AdminUser.from(u, lastActivity().get(id));
     }
 
@@ -244,6 +252,8 @@ public class AdminConsoleService {
         ModuleAccess result = buildAccess(u, overrides.findByIdUserId(userId));
         activity.record(actor, "USER_MODULES", "Sidebar access updated for " + u.getFullName(),
                 result.enabledCount() + " of " + result.total() + " modules enabled");
+        notifications.notifyUser(u.getId(), Notification.ACCOUNT, "Your workspace access was updated",
+                result.enabledCount() + " of " + result.total() + " modules are now available to you.", null, "/dashboard");
         return result;
     }
 

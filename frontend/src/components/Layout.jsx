@@ -6,11 +6,9 @@ import { http } from '../services/apiClient';
 import { RISK_READ_ROLES } from '../services/riskService';
 import {
   AddUserIcon,
-  BellIcon,
   DashboardIcon,
   GlobeIcon,
   MoonIcon,
-  PersonIcon,
   RoleIcon,
   SearchIcon,
   SettingsIcon,
@@ -22,7 +20,8 @@ import {
   UsersIcon,
 } from '../admin/icons';
 import { ChecklistIcon, PulseIcon, WarningIcon } from './icons';
-import { roleLabel } from '../utils/format';
+import { PreferencesProvider, usePreferences } from '../context/PreferencesContext';
+import { AccountMenu, NotificationsMenu, SignOutDialog } from './TopbarMenus';
 
 /** Administrator navigation (Admin Dashboard design). */
 const ADMIN_NAV = [
@@ -45,34 +44,32 @@ const WORKSPACE_NAV = [
   { id: 'nav-incidents', label: 'Incidents', icon: PulseIcon, soon: 'Phase 6', roles: ['ROLE_CISO', 'ROLE_SOC_ANALYST', 'ROLE_EXEC_MGMT'], modules: ['incident-triage', 'incident-overview', 'incident-trends'] },
 ];
 
-const THEME_KEY = 'truvia-theme';
-
-function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme]);
-  return [theme, () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))];
-}
-
 /** The one application layout: design sidebar, AI card and top bar, with navigation chosen by role. */
 export default function Layout() {
-  const { user, logout, hasRole } = useAuth();
+  return (
+    <PreferencesProvider>
+      <Shell />
+    </PreferencesProvider>
+  );
+}
+
+function Shell() {
+  const { logout, hasRole } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [theme, toggleTheme] = useTheme();
+  const { theme, toggleTheme } = usePreferences();
   const [signingOut, setSigningOut] = useState(false);
+  const [confirmOut, setConfirmOut] = useState(false);
+  const [menu, setMenu] = useState(null);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [hidden, setHidden] = useState([]);
   const isAdmin = hasRole('ROLE_ADMIN');
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setMenu(null);
+  }, [location.pathname]);
 
   // Modules an administrator switched off for this user are hidden from the sidebar.
   useEffect(() => {
@@ -145,7 +142,7 @@ export default function Layout() {
           <p>I'm Ai assistant for this project. I work to answer questions and help you to find what you need quickly and easily.</p>
         </div>
         <div className="a-side__bottom">
-          <NavLink to="/profile" id="nav-profile" className="a-nav__link">
+          <NavLink to="/settings" id="nav-profile" className="a-nav__link">
             <SettingsIcon />
             Settings
           </NavLink>
@@ -153,7 +150,7 @@ export default function Layout() {
             <SupportIcon />
             Support Center
           </NavLink>
-          <button type="button" id="logout-button" className="a-nav__link a-signout" onClick={signOut} disabled={signingOut}>
+          <button type="button" id="logout-button" className="a-nav__link a-signout" onClick={() => setConfirmOut(true)} disabled={signingOut}>
             <SignOutIcon />
             {signingOut ? 'Signing out…' : 'Sign Out'}
           </button>
@@ -186,25 +183,19 @@ export default function Layout() {
             <span className="a-iconbtn a-iconbtn--opt" role="img" aria-disabled="true" aria-label="Language: English (more languages coming)" title="English (more languages coming)">
               <GlobeIcon />
             </span>
-            <span className="a-iconbtn a-iconbtn--opt" role="img" aria-disabled="true" aria-label="Notifications arrive with Phase 6" title="Notifications arrive with Phase 6">
-              <BellIcon />
-            </span>
-            <button type="button" className="a-iconbtn a-iconbtn--opt" aria-label="Settings" onClick={() => navigate('/profile')}>
+            <NotificationsMenu open={menu === 'notifications'} setOpen={(v) => setMenu(v ? 'notifications' : null)} />
+            <button type="button" className="a-iconbtn a-iconbtn--opt" aria-label="Settings" onClick={() => navigate('/settings')}>
               <SettingsIcon />
             </button>
             <span className="a-tools__sep" aria-hidden="true" />
-            <NavLink to="/profile" className="a-avatar-btn" title={`${user.fullName} · ${user.roles.map(roleLabel).join(', ')}`}>
-              <span className="a-avatar" style={{ width: 30, height: 30, boxShadow: 'none' }}>
-                <PersonIcon />
-              </span>
-              <span className="sr-only">Your profile</span>
-            </NavLink>
+            <AccountMenu open={menu === 'account'} setOpen={(v) => setMenu(v ? 'account' : null)} />
           </div>
         </header>
         <main className="a-main">
           <Outlet />
         </main>
       </div>
+      <SignOutDialog open={confirmOut} busy={signingOut} onCancel={() => setConfirmOut(false)} onConfirm={signOut} />
     </div>
   );
 }

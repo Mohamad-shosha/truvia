@@ -1,5 +1,7 @@
 package com.nextrisk.support;
 
+import com.nextrisk.account.Notification;
+import com.nextrisk.account.NotificationService;
 import com.nextrisk.activity.ActivityService;
 import com.nextrisk.auth.entity.Role;
 import com.nextrisk.auth.entity.User;
@@ -55,6 +57,7 @@ public class SupportService {
     private final SupportAttachmentRepository attachments;
     private final UserRepository users;
     private final ActivityService activity;
+    private final NotificationService notifications;
     private final SupportInfo info;
     private final JavaMailSender mailSender;
     private final String mailFrom;
@@ -67,12 +70,13 @@ public class SupportService {
             @Value("${nextrisk.support.ticket-sla:24h}") String ticketSla,
             @Value("${spring.mail.host:}") String mailHost,
             @Value("${nextrisk.support.mail-from:}") String mailFrom,
-            ObjectProvider<JavaMailSender> mailSenders) {
+            ObjectProvider<JavaMailSender> mailSenders, NotificationService notifications) {
         this.tickets = tickets;
         this.messages = messages;
         this.attachments = attachments;
         this.users = users;
         this.activity = activity;
+        this.notifications = notifications;
         // Outgoing email only when an SMTP host is actually configured.
         this.mailSender = mailHost == null || mailHost.isBlank() ? null : mailSenders.getIfAvailable();
         this.mailFrom = mailFrom == null || mailFrom.isBlank() ? email : mailFrom;
@@ -117,6 +121,8 @@ public class SupportService {
         activity.record(user, "SUPPORT_TICKET", "Support ticket #" + ticket.getId() + " opened",
                 (channel == Channel.EMAIL ? "Email: " : "Ticket: ") + s);
         notifySupport(ticket.getId(), s, m, user, uploads.size());
+        notifications.notifyRoles(java.util.List.of(Role.ADMIN), user.getId(), Notification.SUPPORT,
+                "New support ticket #" + ticket.getId(), user.getFullName() + ": " + s, "#" + ticket.getId(), "/support");
         return view(ticket);
     }
 
@@ -146,6 +152,10 @@ public class SupportService {
         Instant now = Instant.now();
         messages.save(new SupportMessage(t, user.getId(), user.getFullName(), staff, clean(body, "Message", 1, 5000), now));
         t.touch(staff ? Status.ANSWERED : Status.OPEN, now);
+        if (staff) {
+            notifications.notifyUser(t.getUser().getId(), Notification.SUPPORT, "Support replied to ticket #" + t.getId(),
+                    t.getSubject(), "#" + t.getId(), "/support");
+        }
         return view(t);
     }
 

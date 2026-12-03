@@ -33,18 +33,6 @@ function renderAt(path) {
   );
 }
 
-function renderAuthenticated(path, user = member) {
-  authService.refresh.mockResolvedValue({ accessToken: 'valid-token', user });
-  authService.getMe.mockResolvedValue(user);
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </MemoryRouter>,
-  );
-}
-
 describe('LoginPage', () => {
   it('validates fields client-side and does not call the API', async () => {
     renderAt('/login');
@@ -149,26 +137,3 @@ describe('LoginPage', () => {
     document.documentElement.dataset.theme = 'light';
   });
 });
-
-describe('ProfilePage Password Change', () => {
-  it('allows users to change their own password with validation', async () => {
-    authService.changePassword.mockResolvedValue({ message: 'Password changed successfully' });
-    renderAuthenticated('/profile', member);
-
-    expect(await screen.findByRole('heading', { name: /your profile/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /security & password/i })).toBeInTheDocument();
-
-    await userEvent.type(screen.getByLabelText('Current Password'), 'Old-Password-1');
-    await userEvent.type(screen.getByLabelText('New Password'), 'New-Secret-Pass-2');
-    await userEvent.type(screen.getByLabelText('Confirm New Password'), 'New-Secret-Pass-2');
-
-    await userEvent.click(screen.getByRole('button', { name: /update password/i }));
-
-    expect(authService.changePassword).toHaveBeenCalledWith({
-      currentPassword: 'Old-Password-1',
-      newPassword: 'New-Secret-Pass-2',
-    });
-    expect(await screen.findByText(/your password has been changed successfully/i)).toBeInTheDocument();
-  });
-});
-
