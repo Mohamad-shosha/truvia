@@ -68,6 +68,7 @@
 
   /* Accent */
   --accent-primary: #257966;
+  --accent-primary-cta: #257966;
   --accent-primary-hover: #1e6958;
   --accent-primary-pressed: #185747;
   --accent-focus-ring: #176d5b;
@@ -201,6 +202,7 @@
   --text-disabled: #5b6e86;
 
   --accent-primary: #0f7b69;
+  --accent-primary-cta: #257966;
   --accent-primary-hover: #139483;
   --accent-primary-pressed: #0b6657;
   --accent-focus-ring: #2fe3c3;
