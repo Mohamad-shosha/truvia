@@ -15,6 +15,7 @@ import AdminUserDetails from './admin/pages/AdminUserDetails';
 import AdminPermissions from './admin/pages/AdminPermissions';
 import AdminRoles from './admin/pages/AdminRoles';
 import { RISK_READ_ROLES } from './services/riskService';
+import LandingPage from './pages/LandingPage';
 
 function Dashboard() {
   const { hasRole } = useAuth();
@@ -24,6 +25,8 @@ function Dashboard() {
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
+
       <Route element={<PublicOnlyRoute />}>
         <Route path="/login" element={<LoginPage />} />
       </Route>
@@ -48,7 +51,6 @@ export default function App() {
         </Route>
       </Route>
 
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

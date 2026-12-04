@@ -72,10 +72,29 @@ describe('auth initialization and protected routes', () => {
     expect(await screen.findByText(/welcome back, jane/i)).toBeInTheDocument();
   });
 
-  it('sends the root path to the dashboard', async () => {
+  it('renders the public landing page at the root path', async () => {
     signedIn(member);
     renderApp('/');
-    expect(await screen.findByText(/welcome back, jane/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /see the risk\. know your next move\./i })).toBeInTheDocument();
+  });
+
+  it('keeps FAQ answers closed until selected and lets each question toggle independently', async () => {
+    signedIn(member);
+    renderApp('/');
+
+    const firstQuestion = await screen.findByText('Who is TRUVIA for?');
+    const firstAnswer = firstQuestion.closest('details');
+    const secondAnswer = screen.getByText('Does TRUVIA perform active security scans?').closest('details');
+
+    expect(firstAnswer).not.toHaveAttribute('open');
+    expect(secondAnswer).not.toHaveAttribute('open');
+
+    await userEvent.click(firstQuestion);
+    expect(firstAnswer).toHaveAttribute('open');
+    expect(secondAnswer).not.toHaveAttribute('open');
+
+    await userEvent.click(firstQuestion);
+    expect(firstAnswer).not.toHaveAttribute('open');
   });
 
   it('unknown routes render 404', async () => {
