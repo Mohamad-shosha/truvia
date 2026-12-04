@@ -1,32 +1,18 @@
 /* Support Center — implements the Support Center / Chat Support / Email Support designs (light + dark). */
 
 :root {
-  --s-chat-bg: #dff7ea;
-  --s-chat-fg: #14703f;
-  --s-email-bg: #fff1d1;
-  --s-email-fg: #8a5200;
-  --s-email-border: #c9952f;
-  --s-phone-bg: #e3ecfb;
-  --s-phone-fg: #1b3fa8;
-  --s-faq-bg: #fde7ea;
-  --s-faq-fg: #a91b2e;
-  --s-ticket-bg: #ffebdd;
-  --s-ticket-fg: #a04210;
-  --s-shadow: 0 24px 48px -16px rgba(32, 51, 47, 0.25);
-}
-:root[data-theme='dark'] {
-  --s-chat-bg: #0f3324;
-  --s-chat-fg: #5be39a;
-  --s-email-bg: #3a2c0c;
-  --s-email-fg: #ffc85a;
-  --s-email-border: #b88a2c;
-  --s-phone-bg: #14264a;
-  --s-phone-fg: #8db2ff;
-  --s-faq-bg: #3b1219;
-  --s-faq-fg: #ff8e98;
-  --s-ticket-bg: #3c2210;
-  --s-ticket-fg: #ffa45c;
-  --s-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  --s-chat-bg: var(--status-low-bg);
+  --s-chat-fg: var(--status-low-fg);
+  --s-email-bg: var(--status-medium-bg);
+  --s-email-fg: var(--status-medium-fg);
+  --s-email-border: var(--status-medium-fg);
+  --s-phone-bg: var(--status-info-bg);
+  --s-phone-fg: var(--status-info-fg);
+  --s-faq-bg: var(--status-critical-bg);
+  --s-faq-fg: var(--status-critical-fg);
+  --s-ticket-bg: var(--status-high-bg);
+  --s-ticket-fg: var(--status-high-fg);
+  --s-shadow: var(--shadow-dialog);
 }
 
 /* ---------- Shared bits ---------- */
@@ -649,7 +635,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(3, 11, 26, 0.45);
+  background: var(--bg-overlay);
   backdrop-filter: blur(3px);
 }
 .s-email {

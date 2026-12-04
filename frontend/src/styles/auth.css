@@ -1,18 +1,24 @@
 /* Sign-in page — implements the authentication design (Login Light / Login Dark). Measured at 1440px. */
 
 .login-page {
-  --l-bg: linear-gradient(135deg, #e2efea 0%, #ebf3ef 40%, #f2f5f2 100%);
-  --l-line: #dce5e2;
-  --l-card: #fafaf8;
-  --l-card-border: #d6e0db;
-  --l-input-border: #9fb0a9;
-  --l-tile: #dff1eb;
-  --l-mode-bg: #fafbf9;
-  --l-mode-border: #dce5e2;
-  --l-btn: #1b6b59;
-  --l-btn-hover: #155746;
-  --l-btn-text: #ffffff;
-  --l-foot: #6f7571;
+  --l-bg:
+    linear-gradient(
+      135deg,
+      var(--bg-accent-subtle) 0%,
+      var(--bg-surface-raised) 40%,
+      var(--bg-page) 100%
+    );
+  --l-line: var(--border-default);
+  --l-card: var(--bg-surface);
+  --l-card-border: var(--border-default);
+  --l-input-border: var(--border-input);
+  --l-tile: var(--bg-accent-subtle);
+  --l-mode-bg: var(--bg-surface);
+  --l-mode-border: var(--border-default);
+  --l-btn: var(--accent-primary);
+  --l-btn-hover: var(--accent-primary-hover);
+  --l-btn-text: var(--text-on-accent);
+  --l-foot: var(--text-muted);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -26,20 +32,33 @@
 }
 :root[data-theme='dark'] .login-page {
   --l-bg:
-    radial-gradient(1100px 520px at 18% -8%, rgba(18, 118, 128, 0.32), transparent 62%),
-    radial-gradient(900px 600px at 105% 110%, rgba(18, 118, 128, 0.22), transparent 60%),
-    linear-gradient(162deg, #03182a 0%, #031022 55%, #020a19 100%);
-  --l-line: #102338;
-  --l-card: #07162a;
-  --l-card-border: #3a4a5e;
-  --l-input-border: #4a596c;
-  --l-tile: #03202e;
-  --l-mode-bg: #000115;
-  --l-mode-border: #4a596c;
-  --l-btn: linear-gradient(90deg, #22e0bd 0%, #139785 100%);
-  --l-btn-hover: linear-gradient(90deg, #3ae8c8 0%, #17a892 100%);
-  --l-btn-text: #00000f;
-  --l-foot: #8190a3;
+    radial-gradient(
+      1100px 520px at 18% -8%,
+      color-mix(in srgb, var(--bg-accent-subtle) 32%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 600px at 105% 110%,
+      color-mix(in srgb, var(--bg-accent-subtle) 22%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+      162deg,
+      var(--bg-page) 0%,
+      var(--bg-surface) 55%,
+      var(--bg-page) 100%
+    );
+  --l-line: var(--border-default);
+  --l-card: var(--bg-surface);
+  --l-card-border: var(--border-strong);
+  --l-input-border: var(--border-input);
+  --l-tile: var(--bg-accent-subtle);
+  --l-mode-bg: var(--bg-surface);
+  --l-mode-border: var(--border-strong);
+  --l-btn: var(--accent-primary);
+  --l-btn-hover: var(--accent-primary-hover);
+  --l-btn-text: var(--text-on-accent);
+  --l-foot: var(--text-muted);
 }
 /* Soft diagonal light bands of the dark design. */
 :root[data-theme='dark'] .login-page::before,
@@ -48,8 +67,8 @@
   position: absolute;
   pointer-events: none;
   border-radius: 50%;
-  border: 1px solid rgba(34, 226, 190, 0.07);
-  box-shadow: 0 0 140px 18px rgba(34, 226, 190, 0.05);
+  border: 1px solid color-mix(in srgb, var(--text-accent) 7%, transparent);
+  box-shadow: 0 0 140px 18px color-mix(in srgb, var(--text-accent) 5%, transparent);
 }
 :root[data-theme='dark'] .login-page::before {
   width: 1900px;
@@ -194,7 +213,7 @@
   background: var(--l-card);
   border: 1px solid var(--l-card-border);
   border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(32, 51, 47, 0.05);
+  box-shadow: var(--shadow-raised);
 }
 .login-card__head {
   display: grid;
