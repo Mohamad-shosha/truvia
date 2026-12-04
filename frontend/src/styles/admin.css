@@ -2,98 +2,38 @@
    Colours sampled from the design files. The --a-* tokens are global; legacy tokens map onto them below. */
 
 :root {
-  --a-bg: #f3f5f3;
-  --a-side: #ebf0ed;
-  --a-border: #d2dcd6;
-  --a-surface: #fafbf9;
-  --a-surface-2: #eaeeeb;
-  --a-tile: #e0e5e1;
-  --a-text: #20332f;
-  --a-text-2: #465b55;
-  --a-muted: #73837e;
-  --a-primary: #257966;
-  --a-primary-hover: #1e6555;
-  --a-on-primary: #fafcfa;
-  --a-accent: #176d5b;
-  --a-nav-active: #e0f0ea;
-  --a-ok: #14703f;
-  --a-ok-bg: #dff7ea;
-  --a-ok-border: #4f9b73;
-  --a-bad: #a91b2e;
-  --a-bad-bg: #fbecee;
-  --a-bad-border: #d3818c;
-  --a-danger-btn: #d6334a;
-  --a-signout: #c0394b;
-  --a-bar: #14703f;
-  --a-blue: #2b4fd8;
-  --a-orange: #d9692b;
-  --a-toggle-off: #6f7d78;
-  --a-avatar-bg: #e3e7e4;
-  --a-avatar-fg: #9aa39f;
-  --a-ring: rgba(37, 121, 102, 0.25);
-  --a-shadow: 0 1px 2px rgba(32, 51, 47, 0.06);
-  --a-font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --a-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-:root[data-theme='dark'] {
-  --a-bg: #040c1c;
-  --a-side: #030b1a;
-  --a-border: #12243a;
-  --a-surface: #061427;
-  --a-surface-2: #0a1b31;
-  --a-tile: #14253b;
-  --a-text: #f4fafb;
-  --a-text-2: #b5c0d0;
-  --a-muted: #8796aa;
-  --a-primary: #0f7b69;
-  --a-primary-hover: #12917c;
-  --a-on-primary: #ffffff;
-  --a-accent: #22e2be;
-  --a-nav-active: #03202e;
-  --a-ok: #5be39a;
-  --a-ok-bg: #0f3324;
-  --a-ok-border: #2c8a5a;
-  --a-bad: #ff8e98;
-  --a-bad-bg: #2a1119;
-  --a-bad-border: #9d5058;
-  --a-danger-btn: #d6334a;
-  --a-signout: #e0707f;
-  --a-bar: #5be39a;
-  --a-blue: #5b7cff;
-  --a-orange: #f08a4b;
-  --a-toggle-off: #3a4558;
-  --a-avatar-bg: #f4f6f8;
-  --a-avatar-fg: #a7afb9;
-  --a-ring: rgba(34, 226, 190, 0.25);
-  --a-shadow: none;
-}
-
-/* Legacy tokens used by older components resolve to the design palette everywhere. */
-:root,
-:root[data-theme='dark'] {
-  --bg: var(--a-bg);
-  --bg-grad-1: var(--a-bg);
-  --bg-grad-2: var(--a-bg);
-  --danger: var(--a-bad);
-  --danger-bg: var(--a-bad-bg);
-  --success: var(--a-ok);
-  --success-bg: var(--a-ok-bg);
-  --logo-inner: var(--a-surface);
-  --chart-grid: var(--a-border);
-  --radius: 12px;
-  --surface: var(--a-surface);
-  --surface-muted: var(--a-surface-2);
-  --text: var(--a-text);
-  --text-muted: var(--a-text-2);
-  --border: var(--a-border);
-  --border-strong: var(--a-border);
-  --primary: var(--a-primary);
-  --primary-hover: var(--a-primary-hover);
-  --primary-contrast: var(--a-on-primary);
-  --ring: var(--a-ring);
-  --green-50: var(--a-nav-active);
-  --green-100: var(--a-border);
-  --shadow: var(--a-shadow);
+  --a-bg: var(--bg-page);
+  --a-side: var(--bg-sidebar);
+  --a-border: var(--border-default);
+  --a-surface: var(--bg-surface);
+  --a-surface-2: var(--bg-surface-raised);
+  --a-tile: var(--bg-hover);
+  --a-text: var(--text-primary);
+  --a-text-2: var(--text-secondary);
+  --a-muted: var(--text-muted);
+  --a-primary: var(--accent-primary);
+  --a-primary-hover: var(--accent-primary-hover);
+  --a-on-primary: var(--text-on-accent);
+  --a-accent: var(--text-accent);
+  --a-nav-active: var(--bg-accent-subtle);
+  --a-ok: var(--status-low-fg);
+  --a-ok-bg: var(--status-low-bg);
+  --a-ok-border: var(--status-low-fg);
+  --a-bad: var(--status-critical-fg);
+  --a-bad-bg: var(--status-critical-bg);
+  --a-bad-border: var(--status-critical-fg);
+  --a-danger-btn: var(--danger-primary);
+  --a-signout: var(--danger-primary);
+  --a-bar: var(--chart-bar-fill);
+  --a-blue: var(--chart-series-2);
+  --a-orange: var(--chart-series-3);
+  --a-toggle-off: var(--bg-disabled);
+  --a-avatar-bg: var(--bg-surface-raised);
+  --a-avatar-fg: var(--text-muted);
+  --a-ring: var(--ring);
+  --a-shadow: var(--shadow-raised);
+  --a-font-head: var(--font-heading);
+  --a-font: var(--font-body);
 }
 
 /* ---------- Shell ---------- */
@@ -408,7 +348,7 @@
 .a-btn--danger {
   background: var(--a-danger-btn);
   border-color: var(--a-danger-btn);
-  color: #fff !important;
+  color: var(--text-on-danger) !important;
 }
 .a-btn--lg {
   height: 40px;
@@ -767,7 +707,7 @@
   content: '';
   width: 5px;
   height: 9px;
-  border: solid #fff;
+  border: solid var(--text-on-accent);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-1px, -1px);
 }
@@ -791,7 +731,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--text-on-danger);
   transition: transform 0.15s ease;
 }
 .a-toggle[aria-checked='true'] {
@@ -940,7 +880,7 @@
   border: 1px solid var(--a-border);
   border-radius: 8px;
   background: var(--a-surface);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-popover);
   list-style: none;
   margin: 0;
 }
@@ -1509,7 +1449,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(3, 11, 26, 0.45);
+  background: var(--bg-overlay);
   backdrop-filter: blur(3px);
 }
 .a-dialog {
@@ -1572,7 +1512,7 @@
   }
   .a-side.is-open {
     transform: none;
-    box-shadow: 0 0 0 100vmax rgba(3, 11, 26, 0.4);
+    box-shadow: 0 0 0 100vmax var(--bg-overlay);
   }
   .a-menu-btn {
     display: grid;
