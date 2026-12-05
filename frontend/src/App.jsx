@@ -16,6 +16,7 @@ import AdminPermissions from './admin/pages/AdminPermissions';
 import AdminRoles from './admin/pages/AdminRoles';
 import { RISK_READ_ROLES } from './services/riskService';
 import LandingPage from './pages/LandingPage';
+import BookDemoPage from './pages/BookDemoPage';
 
 function Dashboard() {
   const { hasRole } = useAuth();
@@ -26,6 +27,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/request-demo" element={<BookDemoPage />} />
 
       <Route element={<PublicOnlyRoute />}>
         <Route path="/login" element={<LoginPage />} />
