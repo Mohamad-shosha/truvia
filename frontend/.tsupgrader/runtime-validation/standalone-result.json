@@ -1,0 +1,103 @@
+{
+  "planHash": "7c97fbaf7ddb3b7a272f8b9b7cf0da8059943bc001e640759ff7f9d656b05ab8",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-05T21:53:25.9105344Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E nextrisk-frontend@0.1.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v5.4.21 \u001B[32mbuilding for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[32m\u2713\u001B[39m 167 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                                                 \u001B[39m\u001B[1m\u001B[2m  0.96 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.51 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-700-normal-CCX1ne2N.woff2  \u001B[39m\u001B[1m\u001B[2m  4.18 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-500-normal-DsSuWkZ0.woff2  \u001B[39m\u001B[1m\u001B[2m  4.29 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-600-normal-kaJl8cRq.woff2  \u001B[39m\u001B[1m\u001B[2m  4.30 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-400-normal-DMkecbls.woff2          \u001B[39m\u001B[1m\u001B[2m  4.97 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-600-normal-Cc8MFFhd.woff2          \u001B[39m\u001B[1m\u001B[2m  5.10 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-500-normal-DOriooB6.woff2          \u001B[39m\u001B[1m\u001B[2m  5.11 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-800-normal-Cm7tD1pz.woff2          \u001B[39m\u001B[1m\u001B[2m  5.18 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-700-normal-CGpBpxLq.woff2          \u001B[39m\u001B[1m\u001B[2m  5.20 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-400-normal-Bput3-QP.woff2           \u001B[39m\u001B[1m\u001B[2m  5.23 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-500-normal-B6guLgqG.woff2           \u001B[39m\u001B[1m\u001B[2m  5.40 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-700-normal-SzCdnevJ.woff2           \u001B[39m\u001B[1m\u001B[2m  5.42 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-600-normal-Cnui8OiR.woff2           \u001B[39m\u001B[1m\u001B[2m  5.43 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-800-normal-JPzvdjtt.woff2           \u001B[39m\u001B[1m\u001B[2m  5.46 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-700-normal-BWtyAlKv.woff   \u001B[39m\u001B[1m\u001B[2m  5.77 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-600-normal-BtsXhQw6.woff   \u001B[39m\u001B[1m\u001B[2m  5.89 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/space-grotesk-vietnamese-500-normal-DzztwWdx.woff   \u001B[39m\u001B[1m\u001B[2m  5.90 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-400-normal-BUNmGMP1.woff           \u001B[39m\u001B[1m\u001B[2m  6.68 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-500-normal-DQPw2Hwd.woff           \u001B[39m\u001B[1m\u001B[2m  6.77 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-700-normal-dAnkLlTo.woff           \u001B[39m\u001B[1m\u001B[2m  6.82 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-600-normal-Cm6aH8_k.woff           \u001B[39m\u001B[1m\u001B[2m  6.83 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-800-normal-BUZV_87j.woff           \u001B[39m\u001B[1m\u001B[2m  6.83 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-400-normal-DCpCPQOf.woff            \u001B[39m\u001B[1m\u001B[2m  7.14 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-500-normal-M2hEX8vc.woff            \u001B[39m\u001B[1m\u001B[2m  7.27 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-700-normal-DXvzx4Na.woff            \u001B[39m\u001B[1m\u001B[2m  7.30 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-800-normal-D4Z3eQTi.woff            \u001B[39m\u001B[1m\u001B[2m  7.30 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-600-normal-C9WLioJ8.woff            \u001B[39m\u001B[1m\u001B[2m  7.30 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-cyrillic-400-normal-BLGc9T1a.woff2            \u001B[39m\u001B[1m\u001B[2m  7.71 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-400-normal-DxZsaF_h.woff2               \u001B[39m\u001B[1m\u001B[2m  7.84 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-cyrillic-500-normal-D4Vwzodn.woff2            \u001B[39m\u001B[1m\u001B[2m  7.90 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-500-normal-CeQXL5ds.woff2               \u001B[39m\u001B[1m\u001B[2m  7.90 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-800-normal-C7uvZBs2.woff2               \u001B[39m\u001B[1m\u001B[2m  7.93 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-700-normal-Cxpycf-U.woff2               \u001B[39m\u001B[1m\u001B[2m  7.93 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/int\n\u2026[truncated]",
+        "durationMs": 3132
+      },
+      {
+        "name": "login-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022TRUVIA connects cybersecurity risk, compliance and remediation in one clear, human-led workspace.\u0022 /\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#040c1c\u0022 /\u003E\r\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\r\n    \u003Clink href=\u0022https://fonts.googleapis.com/css2?family=JetBrains\u002BMono:wght@400\u0026display=swap\u0022 rel=\u0022stylesheet\u0022 /\u003E\r\n    \u003Ctitle\u003ETRUVIA \u2014 Intelligence for a Safer Tomorrow\u003C/title\u003E\r\n    \u003Cscript type=\u0022module\u0022 crossorigin src=\u0022/assets/index-N8sRo6_6.js\u0022\u003E\u003C/script\u003E\n    \u003Clink rel=\u0022stylesheet\u0022 crossorigin href=\u0022/assets/index-C3FNQsBh.css\u0022\u003E\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n",
+        "durationMs": 52
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E nextrisk-frontend@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n\u001B[1m\u001B[7m\u001B[36m RUN \u001B[39m\u001B[27m\u001B[22m \u001B[36mv2.1.9 \u001B[39m\u001B[90mD:/Graduation Project/truvia-v3/frontend\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m src/utils/validation.test.js \u001B[2m(\u001B[22m\u001B[2m4 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[90m 10\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/services/accountService.test.js \u001B[2m(\u001B[22m\u001B[2m1 test\u001B[22m\u001B[2m)\u001B[22m\u001B[90m 11\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/services/apiClient.test.js \u001B[2m(\u001B[22m\u001B[2m8 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[90m 64\u001B[2mms\u001B[22m\u001B[39m\r\n\u001B[90mstderr\u001B[2m | src/test/dashboard.test.jsx\u001B[2m \u003E \u001B[22m\u001B[2mdashboard: shared workspace\u001B[2m \u003E \u001B[22m\u001B[2mgreets the analyst and shows their security summary and planned modules only\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\r\n\r\n\u001B[90mstderr\u001B[2m | src/test/settings.test.jsx\u001B[2m \u003E \u001B[22m\u001B[2mSettings \u2192 Profile\u001B[2m \u003E \u001B[22m\u001B[2mshows the profile and saves edited fields with Save Changes\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\r\n\r\n\u001B[90mstderr\u001B[2m | src/test/routing.test.jsx\u001B[2m \u003E \u001B[22m\u001B[2mauth initialization and protected routes\u001B[2m \u003E \u001B[22m\u001B[2mdoes not flash protected content while restoring the session, then redirects to login\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\r\n\r\n\u001B[90mstderr\u001B[2m | src/test/risks.test.jsx\u001B[2m \u003E \u001B[22m\u001B[2mrisk dashboard\u001B[2m \u003E \u001B[22m\u001B[2mshows KPIs with deltas, trend, heat map, rings, top risks and activity, labelled as sample data\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\r\n\r\n\u001B[90mstderr\u001B[2m | src/test/admin.test.jsx\u001B[2m \u003E \u001B[22m\u001B[2madmin console shell\u001B[2m \u003E \u001B[22m\u001B[2mgives administrators the admin sidebar instead of the workspace one\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativ\n\u2026[truncated]",
+        "durationMs": 12721,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 91,
+          "testsPassed": 91,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\Graduation Project\\truvia-v3\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "login-route-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5173",
+          "--strictPort"
+        ],
+        "cwd": "D:\\Graduation Project\\truvia-v3\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\Graduation Project\\truvia-v3\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
