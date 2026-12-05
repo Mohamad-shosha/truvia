@@ -229,7 +229,7 @@ function LandingHeader() {
           <span className="hidden h-11 w-[105px] min-h-11 items-center justify-center rounded-lg border border-border-input bg-bg-surface px-4 py-2.5 font-ui text-[13px] font-semibold leading-4 text-text-secondary xl:inline-flex" title="Pitch Mode is a future feature" aria-label="Pitch Mode, coming soon">
             Pitch Mode
           </span>
-          <a className={`${ui.button} ${ui.primaryButton} h-11 w-[130px] whitespace-nowrap px-6 py-3 font-ui leading-4 !text-[var(--text-on-accent)]`} href="#demo">Book a demo</a>
+          <Link className={`${ui.button} ${ui.primaryButton} h-11 w-[130px] whitespace-nowrap px-6 py-3 font-ui leading-4 !text-[var(--text-on-accent)] hover:no-underline`} to="/request-demo">Book a demo</Link>
         </div>
         </div>
       </div>
@@ -633,7 +633,7 @@ function LandingFooter() {
             <strong className="text-[11px] font-medium leading-[15px] text-text-muted">EXPLORE</strong>
             <a className={ui.footerLink} href="#how-it-works">How it works</a>
             <a className={ui.footerLink} href="#faqs">FAQs</a>
-            <a className={ui.footerLink} href="#demo">Book a demo</a>
+            <Link className={ui.footerLink} to="/request-demo">Book a demo</Link>
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-[var(--border-sidebar)] pt-6 text-xs leading-[17px] text-text-muted sm:flex-row sm:justify-between sm:gap-6">
@@ -657,7 +657,7 @@ export default function LandingPage() {
               <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.12] tracking-[-0.04em] text-text-primary" id="landing-title">See the risk.<br /><span className="text-text-accent">Know your next move.</span></h1>
               <p className="text-base leading-6 text-text-secondary md:text-[17px] md:leading-7">Bring assets, vulnerabilities and compliance into one clear view.<br className="hidden sm:block" />Turn security complexity into focused, human-led action.</p>
               <div className="flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
-                <a className={`${ui.button} ${ui.primaryButton}`} href="#demo">Book a demo</a>
+                <Link className={`${ui.button} ${ui.primaryButton} hover:no-underline`} to="/request-demo">Book a demo</Link>
                 <a className={`${ui.button} ${ui.outlineButton}`} href="#platform">Explore the platform</a>
               </div>
               <span className="text-[11px] font-medium leading-[14px] text-text-muted">FOR SECURITY TEAMS, GRC ANALYSTS &amp; DECISION-MAKERS</span>
@@ -745,7 +745,7 @@ export default function LandingPage() {
               <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-text-primary sm:text-4xl md:text-[2.75rem]" id="demo-title">Your next security decision<br className="hidden sm:block" />starts with a clearer view.</h2>
               <p className="text-base leading-6 text-text-secondary md:text-[17px]">See how TRUVIA brings risk, compliance and your team together.</p>
               <div className="flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
-                <a className={`${ui.button} ${ui.primaryButton}`} href="#demo">Book a demo</a>
+                <Link className={`${ui.button} ${ui.primaryButton} hover:no-underline`} to="/request-demo">Book a demo</Link>
                 <a className={`${ui.button} ${ui.outlineButton}`} href="#platform">Explore the platform</a>
               </div>
             </div>
