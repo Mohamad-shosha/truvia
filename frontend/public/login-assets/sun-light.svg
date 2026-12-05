@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sun / light appearance" clip-path="url(#clip0_0_50)">
+<circle id="Sun center" cx="10" cy="10" r="3.25" stroke-width="1.5" stroke="#B5C0D0"/>
+<path id="Sun rays" d="M17 10H19M14.9497 14.9497L16.364 16.364M10 17V19M5.05025 14.9497L3.63604 16.364M3 10H1M5.05025 5.05025L3.63604 3.63604M10 3V1M14.9497 5.05025L16.364 3.63604" stroke-width="1.5" stroke-linecap="round" stroke="#B5C0D0"/>
+</g>
+<defs>
+<clipPath id="clip0_0_50">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
