@@ -22,10 +22,10 @@ vi.mock('../services/dashboardService', async () => (await import('./dashboardMo
 const member = { id: 1, fullName: 'Jane Doe', email: 'jane@example.com', roles: ['ROLE_GRC_ANALYST'] };
 const admin = { id: 2, fullName: 'Ada Admin', email: 'ada@example.com', roles: ['ROLE_ADMIN'] };
 
-function renderAt(path) {
+function renderAt(path, state) {
   authService.refresh.mockRejectedValue({ status: 401 });
   return render(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter initialEntries={[state ? { pathname: path, state } : path]}>
       <AuthProvider>
         <App />
       </AuthProvider>
@@ -34,6 +34,13 @@ function renderAt(path) {
 }
 
 describe('LoginPage', () => {
+  it('links back to the home page from the header', async () => {
+    renderAt('/login');
+    const backToHome = await screen.findByRole('link', { name: 'Back to home' });
+    expect(backToHome).toHaveAttribute('href', '/');
+    expect(backToHome).toHaveClass('login-home');
+  });
+
   it('validates fields client-side and does not call the API', async () => {
     renderAt('/login');
     await userEvent.click(await screen.findByRole('button', { name: /sign in/i }));
@@ -87,6 +94,12 @@ describe('LoginPage', () => {
     expect(screen.getByRole('button', { name: /sign in/i })).toBeEnabled();
   });
 
+  it('shows the signed-out confirmation with the Login-specific alert style', async () => {
+    renderAt('/login', { loggedOut: true, serverRevoked: true });
+    const notice = await screen.findByText('You have been signed out.');
+    expect(notice.closest('.alert--signed-out')).toBeInTheDocument();
+  });
+
   it('shows the lockout message when too many attempts failed', async () => {
     authService.login.mockRejectedValue({ status: 429, message: 'Too many failed sign-in attempts. Try again in 15 minute(s).' });
     renderAt('/login');
@@ -131,9 +144,12 @@ describe('LoginPage', () => {
   it('switches the colour mode from the top bar', async () => {
     document.documentElement.dataset.theme = 'light';
     renderAt('/login');
-    await userEvent.click(await screen.findByRole('button', { name: /light mode on/i }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Switch to dark mode' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(screen.getByRole('button', { name: /dark mode on/i })).toHaveTextContent('Dark mode');
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toHaveTextContent('Light mode');
+    await userEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(document.documentElement.dataset.theme).toBe('light');
     document.documentElement.dataset.theme = 'light';
   });
+
 });

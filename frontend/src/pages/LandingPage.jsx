@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
@@ -524,7 +524,31 @@ function AiAdvisorSpotlight() {
 
 function RolePreviews() {
   const [role, setRole] = useState('SOC Analyst');
+  const tabListRef = useRef(null);
+  const tabRefs = useRef({});
+  const [underline, setUnderline] = useState(null);
   const details = roles[role];
+
+  useLayoutEffect(() => {
+    const updateUnderline = () => {
+      const tabList = tabListRef.current;
+      const activeTab = tabRefs.current[role];
+      if (!tabList || !activeTab) return;
+
+      const tabListRect = tabList.getBoundingClientRect();
+      const activeTabRect = activeTab.getBoundingClientRect();
+      const left = activeTabRect.left - tabListRect.left + tabList.scrollLeft + 8;
+      const top = activeTabRect.top - tabListRect.top + activeTabRect.height - 3;
+      setUnderline({
+        width: Math.max(0, activeTabRect.width - 16),
+        transform: `translate(${left}px, ${top}px)`,
+      });
+    };
+
+    updateUnderline();
+    window.addEventListener('resize', updateUnderline);
+    return () => window.removeEventListener('resize', updateUnderline);
+  }, [role]);
 
   return (
     <section className={`${ui.section} bg-bg-page`} aria-labelledby="roles-title">
@@ -535,21 +559,29 @@ function RolePreviews() {
           <p className="text-lg leading-7 text-text-secondary">Enterprise role-based access control (RBAC) gives each team visibility into the work that matters to their role.</p>
         </div>
         <div className={`${ui.card} min-w-0 overflow-hidden`}>
-          <div className="flex min-h-9 flex-wrap items-center gap-2 bg-bg-surface-raised px-2 py-1 sm:px-4" role="tablist" aria-label="Preview product views by role">
+          <div ref={tabListRef} className="relative flex min-h-9 flex-wrap items-center gap-2 bg-bg-surface-raised px-2 py-1 sm:px-4" role="tablist" aria-label="Preview product views by role">
             {Object.keys(roles).map((item) => (
               <button
+                ref={(element) => { tabRefs.current[item] = element; }}
                 id={`role-tab-${item.toLowerCase().replace(/\s+/g, '-')}`}
                 type="button"
                 role="tab"
                 aria-selected={role === item}
                 aria-controls="role-panel"
                 key={item}
-                className={`relative min-h-9 px-2 py-2 text-xs text-text-secondary after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded after:bg-transparent sm:px-3.5 ${role === item ? 'font-semibold text-text-primary after:bg-accent-primary' : ''}`}
+                className={`relative min-h-9 px-2 py-2 text-xs text-text-secondary sm:px-3.5 ${role === item ? 'font-semibold text-text-primary' : ''}`}
                 onClick={() => setRole(item)}
               >
                 {item}
               </button>
             ))}
+            {underline && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 h-[3px] rounded-[2px] bg-accent-primary transition-[transform,width] duration-300 ease-out"
+                style={{ width: underline.width, transform: underline.transform }}
+              />
+            )}
           </div>
           <div className="grid gap-4 p-4 sm:p-6" id="role-panel" role="tabpanel" aria-labelledby={`role-tab-${role.toLowerCase().replace(/\s+/g, '-')}`}>
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
