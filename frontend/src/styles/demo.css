@@ -510,11 +510,16 @@
 
 :root[data-theme="light"] .demo-page {
   background: linear-gradient(
-    120.18731015980492deg,
-    var(--bg-page) 4.3478%,
-    var(--bg-accent-subtle) 44.348%,
-    var(--bg-page) 91.304%
+    125.1614deg,
+    var(--bg-page) 6.4%,
+    var(--bg-accent-subtle) 64%,
+    var(--bg-page) 86.4%
   );
+}
+:root[data-theme="dark"] .demo-page {
+  background:
+    url("/login-assets/login-background.png") center / cover no-repeat,
+    var(--bg-page);
 }
 :root[data-theme="dark"] .demo-header__back {
   border-color: var(--accent-primary);
