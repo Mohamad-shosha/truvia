@@ -18,6 +18,7 @@ import './styles/admin.css';
 import './styles/design.css';
 import './styles/auth.css';
 import './styles/support.css';
+import './styles/demo.css';
 
 initTheme();
 

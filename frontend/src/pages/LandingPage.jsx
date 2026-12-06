@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import Logo from "../components/Logo";
-import ThemeToggle from "../components/ThemeToggle";
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Logo from '../components/Logo';
+import ThemeToggle from '../components/ThemeToggle';
 
 const capabilities = [
   {
@@ -224,120 +224,40 @@ function LandingHeader() {
     <header className="sticky top-0 z-20 border-b border-border-default bg-bg-page">
       <div className="flex flex-col items-center px-4 py-3 sm:px-8 sm:py-5">
         <div className="relative flex min-h-11 w-full max-w-[1152px] flex-wrap items-center justify-between gap-2 lg:h-11 lg:flex-nowrap lg:gap-6">
-          <a
-            className="inline-flex h-9 shrink-0 items-center text-text-accent"
-            href="#top"
-            aria-label="TRUVIA home"
-            onClick={closeMenu}
-          >
-            <Logo
-              size={32.90338897705078}
-              markWidth={36}
-              gap={12}
-              wordmarkClassName="!mt-0 !font-ui !text-2xl !font-bold !leading-[30px] !tracking-normal"
-            />
-          </a>
-          <button
-            className="order-2 flex h-11 w-11 flex-col items-center justify-center gap-1 rounded-md border border-border-default bg-bg-surface lg:hidden"
-            type="button"
-            aria-label={
-              menuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={menuOpen}
-            aria-controls="landing-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span className="h-0.5 w-[18px] rounded bg-text-primary" />
-            <span className="h-0.5 w-[18px] rounded bg-text-primary" />
-            <span className="h-0.5 w-[18px] rounded bg-text-primary" />
-          </button>
-          <nav
-            id="landing-navigation"
-            className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full z-30 flex-col border-b border-border-default bg-bg-page px-5 py-2 text-sm font-semibold text-text-primary lg:static lg:flex lg:w-[335px] lg:shrink-0 lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
-            aria-label="Main navigation"
-          >
-            <a
-              className={navLinkClassName(
-                "platform",
-                "lg:w-[58px] lg:shrink-0",
-              )}
-              href="#platform"
-              aria-current={
-                activeSection === "platform" ? "location" : undefined
-              }
-              onClick={() => {
-                setActiveSection("platform");
-                closeMenu();
-              }}
-            >
-              Platform
-            </a>
-            <a
-              className={navLinkClassName(
-                "how-it-works",
-                "lg:w-[88px] lg:shrink-0",
-              )}
-              href="#how-it-works"
-              aria-current={
-                activeSection === "how-it-works" ? "location" : undefined
-              }
-              onClick={() => {
-                setActiveSection("how-it-works");
-                closeMenu();
-              }}
-            >
-              How it works
-            </a>
-            <a
-              className={navLinkClassName(
-                "compliance",
-                "lg:w-[81px] lg:shrink-0",
-              )}
-              href="#compliance"
-              aria-current={
-                activeSection === "compliance" ? "location" : undefined
-              }
-              onClick={() => {
-                setActiveSection("compliance");
-                closeMenu();
-              }}
-            >
-              Compliance
-            </a>
-            <a
-              className={navLinkClassName("faqs", "lg:w-9 lg:shrink-0")}
-              href="#faqs"
-              aria-current={activeSection === "faqs" ? "location" : undefined}
-              onClick={() => {
-                setActiveSection("faqs");
-                closeMenu();
-              }}
-            >
-              FAQs
-            </a>
-          </nav>
-          <div className="order-3 flex w-full shrink-0 items-center justify-end gap-3 lg:order-none lg:w-auto lg:border-l lg:border-border-default lg:pl-6">
-            <ThemeToggle className="!h-11 !w-11 !rounded-md !border !border-[var(--border-strong)] !bg-bg-surface !text-text-primary [&_svg]:!h-5 [&_svg]:!w-5" />
-            <Link
-              className="flex h-11 w-[70px] min-h-11 items-center justify-center whitespace-nowrap rounded-lg px-4 py-3 font-ui text-[13px] font-semibold leading-4 !text-text-secondary hover:!no-underline"
-              to="/login"
-            >
-              Log in
-            </Link>
-            <span
-              className="hidden h-11 w-[105px] min-h-11 items-center justify-center rounded-lg border border-border-input bg-bg-surface px-4 py-2.5 font-ui text-[13px] font-semibold leading-4 text-text-secondary xl:inline-flex"
-              title="Pitch Mode is a future feature"
-              aria-label="Pitch Mode, coming soon"
-            >
-              Pitch Mode
-            </span>
-            <a
-              className={`${ui.button} ${ui.primaryButton} h-11 w-[130px] whitespace-nowrap px-6 py-3 font-ui leading-4 !text-[var(--text-on-accent)]`}
-              href="#demo"
-            >
-              Book a demo
-            </a>{" "}
-          </div>
+        <a className="inline-flex h-9 shrink-0 items-center text-text-accent" href="#top" aria-label="TRUVIA home" onClick={closeMenu}>
+          <Logo
+            size={32.90338897705078}
+            markWidth={36}
+            gap={12}
+            wordmarkClassName="!mt-0 !font-ui !text-2xl !font-bold !leading-[30px] !tracking-normal"
+          />
+        </a>
+        <button
+          className="order-2 flex h-11 w-11 flex-col items-center justify-center gap-1 rounded-md border border-border-default bg-bg-surface lg:hidden"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="landing-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="h-0.5 w-[18px] rounded bg-text-primary" />
+          <span className="h-0.5 w-[18px] rounded bg-text-primary" />
+          <span className="h-0.5 w-[18px] rounded bg-text-primary" />
+        </button>
+        <nav id="landing-navigation" className={`${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full z-30 flex-col border-b border-border-default bg-bg-page px-5 py-2 text-sm font-semibold text-text-primary lg:static lg:flex lg:w-[335px] lg:shrink-0 lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`} aria-label="Main navigation">
+          <a className={navLinkClassName('platform', 'lg:w-[58px] lg:shrink-0')} href="#platform" aria-current={activeSection === 'platform' ? 'location' : undefined} onClick={() => { setActiveSection('platform'); closeMenu(); }}>Platform</a>
+          <a className={navLinkClassName('how-it-works', 'lg:w-[88px] lg:shrink-0')} href="#how-it-works" aria-current={activeSection === 'how-it-works' ? 'location' : undefined} onClick={() => { setActiveSection('how-it-works'); closeMenu(); }}>How it works</a>
+          <a className={navLinkClassName('compliance', 'lg:w-[81px] lg:shrink-0')} href="#compliance" aria-current={activeSection === 'compliance' ? 'location' : undefined} onClick={() => { setActiveSection('compliance'); closeMenu(); }}>Compliance</a>
+          <a className={navLinkClassName('faqs', 'lg:w-9 lg:shrink-0')} href="#faqs" aria-current={activeSection === 'faqs' ? 'location' : undefined} onClick={() => { setActiveSection('faqs'); closeMenu(); }}>FAQs</a>
+        </nav>
+        <div className="order-3 flex w-full shrink-0 items-center justify-end gap-3 lg:order-none lg:w-auto lg:border-l lg:border-border-default lg:pl-6">
+          <ThemeToggle className="!h-11 !w-11 !rounded-md !border !border-[var(--border-strong)] !bg-bg-surface !text-text-primary [&_svg]:!h-5 [&_svg]:!w-5" />
+          <Link className="flex h-11 w-[70px] min-h-11 items-center justify-center whitespace-nowrap rounded-lg px-4 py-3 font-ui text-[13px] font-semibold leading-4 !text-text-secondary" to="/login">Log in</Link>
+          <span className="hidden h-11 w-[105px] min-h-11 items-center justify-center rounded-lg border border-border-input bg-bg-surface px-4 py-2.5 font-ui text-[13px] font-semibold leading-4 text-text-secondary xl:inline-flex" title="Pitch Mode is a future feature" aria-label="Pitch Mode, coming soon">
+            Pitch Mode
+          </span>
+          <Link className={`${ui.button} ${ui.primaryButton} h-11 w-[130px] whitespace-nowrap px-6 py-3 font-ui leading-4 !text-[var(--text-on-accent)] hover:no-underline`} to="/request-demo">Book a demo</Link>
+        </div>
         </div>
       </div>
     </header>
@@ -808,8 +728,32 @@ function AiAdvisorSpotlight() {
 }
 
 function RolePreviews() {
-  const [role, setRole] = useState("SOC Analyst");
+  const [role, setRole] = useState('SOC Analyst');
+  const tabListRef = useRef(null);
+  const tabRefs = useRef({});
+  const [underline, setUnderline] = useState(null);
   const details = roles[role];
+
+  useLayoutEffect(() => {
+    const updateUnderline = () => {
+      const tabList = tabListRef.current;
+      const activeTab = tabRefs.current[role];
+      if (!tabList || !activeTab) return;
+
+      const tabListRect = tabList.getBoundingClientRect();
+      const activeTabRect = activeTab.getBoundingClientRect();
+      const left = activeTabRect.left - tabListRect.left + tabList.scrollLeft + 8;
+      const top = activeTabRect.top - tabListRect.top + activeTabRect.height - 3;
+      setUnderline({
+        width: Math.max(0, activeTabRect.width - 16),
+        transform: `translate(${left}px, ${top}px)`,
+      });
+    };
+
+    updateUnderline();
+    window.addEventListener('resize', updateUnderline);
+    return () => window.removeEventListener('resize', updateUnderline);
+  }, [role]);
 
   return (
     <section
@@ -832,25 +776,29 @@ function RolePreviews() {
           </p>
         </div>
         <div className={`${ui.card} min-w-0 overflow-hidden`}>
-          <div
-            className="flex min-h-9 flex-wrap items-center gap-2 bg-bg-surface-raised px-2 py-1 sm:px-4"
-            role="tablist"
-            aria-label="Preview product views by role"
-          >
+          <div ref={tabListRef} className="relative flex min-h-9 flex-wrap items-center gap-2 bg-bg-surface-raised px-2 py-1 sm:px-4" role="tablist" aria-label="Preview product views by role">
             {Object.keys(roles).map((item) => (
               <button
-                id={`role-tab-${item.toLowerCase().replace(/\s+/g, "-")}`}
+                ref={(element) => { tabRefs.current[item] = element; }}
+                id={`role-tab-${item.toLowerCase().replace(/\s+/g, '-')}`}
                 type="button"
                 role="tab"
                 aria-selected={role === item}
                 aria-controls="role-panel"
                 key={item}
-                className={`relative min-h-9 px-2 py-2 text-xs text-text-secondary after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded after:bg-transparent sm:px-3.5 ${role === item ? "font-semibold text-text-primary after:bg-accent-primary" : ""}`}
+                className={`relative min-h-9 px-2 py-2 text-xs text-text-secondary sm:px-3.5 ${role === item ? 'font-semibold text-text-primary' : ''}`}
                 onClick={() => setRole(item)}
               >
                 {item}
               </button>
             ))}
+            {underline && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 h-[3px] rounded-[2px] bg-accent-primary transition-[transform,width] duration-300 ease-out"
+                style={{ width: underline.width, transform: underline.transform }}
+              />
+            )}
           </div>
           <div
             className="grid gap-4 p-4 sm:p-6"
@@ -1004,18 +952,10 @@ function LandingFooter() {
             </a>
           </div>
           <div className="flex min-w-0 flex-col items-start gap-4">
-            <strong className="text-[11px] font-medium leading-[15px] text-text-muted">
-              EXPLORE
-            </strong>
-            <a className={ui.footerLink} href="#how-it-works">
-              How it works
-            </a>
-            <a className={ui.footerLink} href="#faqs">
-              FAQs
-            </a>
-            <a className={ui.footerLink} href="#demo">
-              Book a demo
-            </a>
+            <strong className="text-[11px] font-medium leading-[15px] text-text-muted">EXPLORE</strong>
+            <a className={ui.footerLink} href="#how-it-works">How it works</a>
+            <a className={ui.footerLink} href="#faqs">FAQs</a>
+            <Link className={ui.footerLink} to="/request-demo">Book a demo</Link>
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-[var(--border-sidebar)] pt-6 text-xs leading-[17px] text-text-muted sm:flex-row sm:justify-between sm:gap-6">
@@ -1059,15 +999,8 @@ export default function LandingPage() {
                 Turn security complexity into focused, human-led action.
               </p>
               <div className="flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
-                <a className={`${ui.button} ${ui.primaryButton}`} href="#demo">
-                  Book a demo
-                </a>
-                <a
-                  className={`${ui.button} ${ui.outlineButton}`}
-                  href="#platform"
-                >
-                  Explore the platform
-                </a>
+                <Link className={`${ui.button} ${ui.primaryButton} hover:no-underline`} to="/request-demo">Book a demo</Link>
+                <a className={`${ui.button} ${ui.outlineButton}`} href="#platform">Explore the platform</a>
               </div>
               <span className="text-[11px] font-medium leading-[14px] text-text-muted">
                 FOR SECURITY TEAMS, GRC ANALYSTS &amp; DECISION-MAKERS
@@ -1246,15 +1179,8 @@ export default function LandingPage() {
                 See how TRUVIA brings risk, compliance and your team together.
               </p>
               <div className="flex w-full flex-col justify-center gap-2.5 sm:w-auto sm:flex-row sm:gap-4">
-                <a className={`${ui.button} ${ui.primaryButton}`} href="#demo">
-                  Book a demo
-                </a>
-                <a
-                  className={`${ui.button} ${ui.outlineButton}`}
-                  href="#platform"
-                >
-                  Explore the platform
-                </a>
+                <Link className={`${ui.button} ${ui.primaryButton} hover:no-underline`} to="/request-demo">Book a demo</Link>
+                <a className={`${ui.button} ${ui.outlineButton}`} href="#platform">Explore the platform</a>
               </div>
             </div>
           </div>
