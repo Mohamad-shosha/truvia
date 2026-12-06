@@ -5,7 +5,7 @@ import TextField from '../../components/TextField';
 import Button from '../../components/Button';
 import Alert from '../../components/Alert';
 import Logo from '../../components/Logo';
-import { LockIcon, MailIcon } from '../../components/icons';
+import ThemeAsset from '../../components/ThemeAsset';
 import { useAuth } from '../../context/AuthContext';
 import { hasErrors, validateEmail, validateRequired } from '../../utils/validation';
 
@@ -58,7 +58,12 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <header className="login-card__head">
-        <Logo size={26} />
+        <Logo
+          size={26}
+          markWidth={30}
+          markSrc={{ dark: '/login-assets/brand-card.svg', light: '/login-assets/light/brand.svg' }}
+          gap={9}
+        />
         <h1 className="login-card__title">Welcome back</h1>
         <p className="login-card__sub">Sign in to your TRUVIA employee workspace.</p>
       </header>
@@ -70,7 +75,11 @@ export default function LoginPage() {
             You were signed out on this device, but we could not confirm the server session was revoked.
           </Alert>
         )}
-        {state.loggedOut && state.serverRevoked && <Alert variant="success">You have been signed out.</Alert>}
+        {state.loggedOut && state.serverRevoked && (
+          <Alert variant="success" className="alert--signed-out">
+            You have been signed out.
+          </Alert>
+        )}
         {serverError && <Alert id="login-error">{serverError}</Alert>}
         {showRecovery && (
           <Alert variant="info" id="recovery-info">
@@ -90,7 +99,13 @@ export default function LoginPage() {
           onChange={set('email')}
           onBlur={blur('email')}
           error={visible('email')}
-          icon={<MailIcon />}
+          icon={
+            <ThemeAsset
+              darkSrc="/login-assets/mail.svg"
+              lightSrc="/login-assets/light/mail.svg"
+              alt=""
+            />
+          }
           disabled={submitting}
         />
         <TextField
@@ -103,7 +118,13 @@ export default function LoginPage() {
           onChange={set('password')}
           onBlur={blur('password')}
           error={visible('password')}
-          icon={<LockIcon />}
+          icon={
+            <ThemeAsset
+              darkSrc="/login-assets/lock.svg"
+              lightSrc="/login-assets/light/lock.svg"
+              alt=""
+            />
+          }
           disabled={submitting}
           revealAsText
         />
