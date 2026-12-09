@@ -1,7 +1,7 @@
 """
 TRUVIA (NextRisk AI) — Clean Frontend API Integration PDF Generator
-Reads docs/api-docs/grc_api_spec.json, renders a simple, scannable HTML guide
-(Screen-to-API Cheat Sheet + side-by-side Request/Response JSON), and compiles
+Reads docs/api-docs/grc_api_spec.json, renders a spacious, easy-to-read HTML guide
+for frontend developers (no backend paths or internal filenames), and compiles
 docs/TRUVIA_GRC_API_Documentation.pdf via Headless Chrome.
 """
 
@@ -48,17 +48,18 @@ def render_params(params: list) -> str:
         return ""
     rows = []
     for p in params:
-        badge = '<span class="req">req</span>' if p.get("required") else '<span class="opt">opt</span>'
+        badge = '<span class="req">Required</span>' if p.get("required") else '<span class="opt">Optional</span>'
         rows.append(
-            f"<tr><td><code>{esc(p['name'])}</code> {badge}</td>"
+            f"<tr><td><code>{esc(p['name'])}</code></td>"
             f"<td>{esc(p['in'])}</td>"
             f"<td><code>{esc(p['type'])}</code></td>"
+            f"<td>{badge}</td>"
             f"<td>{esc(p['desc'])}</td></tr>"
         )
     return (
         '<table class="mini-table"><thead><tr>'
-        '<th style="width:28%">Param</th><th style="width:10%">In</th>'
-        '<th style="width:18%">Type</th><th>Notes</th>'
+        '<th style="width:24%">Parameter</th><th style="width:9%">In</th>'
+        '<th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th>'
         f'</tr></thead><tbody>{"".join(rows)}</tbody></table>'
     )
 
@@ -71,7 +72,7 @@ def render_endpoint(ep: dict) -> str:
     if has_req:
         blocks.append(
             '<div class="code-box">'
-            '<div class="code-title">Request JSON</div>'
+            '<div class="code-title">Request Body (JSON)</div>'
             f'<pre><code>{fmt_json(ep["requestBody"])}</code></pre>'
             '</div>'
         )
@@ -103,6 +104,9 @@ def render_endpoint(ep: dict) -> str:
 
 
 def render_module(mod: dict) -> str:
+    ep_count = sum(len(g.get("endpoints", [])) for g in mod.get("groups", []))
+    clean_name = mod["name"].split(":", 1)[-1].strip() if ":" in mod["name"] else mod["name"]
+
     ui_rows = "".join(
         f"<tr><td><strong>{esc(u['ui'])}</strong></td>"
         f"<td><code>{esc(u['method'])}</code></td>"
@@ -125,23 +129,20 @@ def render_module(mod: dict) -> str:
     <section class="module">
       <div class="mod-header">
         <div>
-          <h2>{esc(mod['name'])}</h2>
+          <h2>{esc(clean_name)}</h2>
           <p>{esc(mod['description'])}</p>
         </div>
-        <div class="mod-tags">
-          <div>Branch: <code>{esc(mod['branch'])}</code></div>
-          <div>DB: <code>{esc(mod['migration'])}</code></div>
-        </div>
+        <div class="mod-count">{ep_count} Endpoints</div>
       </div>
 
       <div class="rbac-strip">
-        <span><strong>READ:</strong> {esc(mod['rbac']['read'])}</span>
-        <span><strong>WRITE:</strong> {esc(mod['rbac']['write'])}</span>
+        <div><strong>Read Access:</strong> {esc(mod['rbac']['read'])}</div>
+        <div><strong>Write Access:</strong> {esc(mod['rbac']['write'])}</div>
       </div>
 
-      <h3 class="group-title">Quick Screen-to-API Cheat Sheet</h3>
+      <h3 class="group-title">Quick Screen-to-API Map</h3>
       <table class="mini-table">
-        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:18%">Method</th><th style="width:32%">Endpoint</th></tr></thead>
+        <thead><tr><th>UI Screen / Action</th><th style="width:18%">Method</th><th style="width:32%">Endpoint</th></tr></thead>
         <tbody>{ui_rows}</tbody>
       </table>
 
@@ -155,14 +156,13 @@ def render_module(mod: dict) -> str:
 
 def build_html(spec: dict) -> str:
     total_eps = sum(
-        len(e)
+        len(g.get("endpoints", []))
         for m in spec.get("modules", [])
         for g in m.get("groups", [])
-        for e in [g.get("endpoints", [])]
     )
     changelog_rows = "".join(
         f"<tr><td><strong>v{esc(c['version'])}</strong></td><td>{esc(c['date'])}</td>"
-        f"<td><code>{esc(c['branch'])}</code></td><td>{esc(c['module'])}</td><td>{esc(c['summary'])}</td></tr>"
+        f"<td><strong>{esc(c['module'])}</strong></td><td>{esc(c['summary'])}</td></tr>"
         for c in spec.get("changelog", [])
     )
     modules_html = "".join(render_module(m) for m in spec.get("modules", []))
@@ -173,88 +173,91 @@ def build_html(spec: dict) -> str:
 <meta charset="UTF-8" />
 <title>{esc(spec['title'])}</title>
 <style>
-  @page {{ size: A4; margin: 12mm 11mm; }}
+  @page {{ size: A4; margin: 14mm 13mm; }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-    color: #0f172a;
+    color: #1e293b;
     background: #ffffff;
     margin: 0;
-    font-size: 10.5px;
-    line-height: 1.42;
+    font-size: 11px;
+    line-height: 1.5;
   }}
   .hero {{
-    background: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
-    color: #fff;
-    padding: 20px 24px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+    background: linear-gradient(135deg, #065f46 0%, #0d9488 100%);
+    color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 12px;
+    margin-bottom: 18px;
   }}
-  .hero h1 {{ margin: 0 0 4px; font-size: 20px; }}
-  .hero p {{ margin: 0 0 12px; opacity: 0.9; font-size: 11.5px; }}
+  .hero h1 {{ margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: -0.2px; }}
+  .hero p {{ margin: 0 0 14px; opacity: 0.92; font-size: 12px; }}
   .hero-pills {{ display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }}
-  .hero-pills span {{ background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; }}
+  .hero-pills span {{ background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 999px; font-weight: 500; }}
 
-  .quickstart {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }}
-  .qs-card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }}
-  .qs-card h4 {{ margin: 0 0 5px; font-size: 11px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }}
-  .qs-card p {{ margin: 0 0 6px; color: #475569; }}
+  .quickstart {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }}
+  .qs-card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; }}
+  .qs-card h4 {{ margin: 0 0 6px; font-size: 11px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }}
+  .qs-card p {{ margin: 0 0 7px; color: #475569; font-size: 10.5px; }}
 
-  code {{ font-family: Consolas, 'Cascadia Code', monospace; font-size: 9.5px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }}
+  code {{ font-family: Consolas, 'Cascadia Code', monospace; font-size: 9.8px; background: #f1f5f9; padding: 1.5px 5px; border-radius: 4px; color: #0f172a; }}
   pre {{
-    background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 6px;
-    margin: 4px 0 0; font-size: 8.8px; line-height: 1.35; white-space: pre-wrap; word-break: break-word;
+    background: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; padding: 9px 11px; border-radius: 7px;
+    margin: 5px 0 0; font-size: 9.2px; line-height: 1.42; white-space: pre-wrap; word-break: break-word;
   }}
   pre code {{ background: transparent; color: inherit; padding: 0; font-size: inherit; }}
 
   .mod-header {{
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669;
-    padding: 10px 14px; border-radius: 8px; margin: 16px 0 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669;
+    padding: 13px 16px; border-radius: 10px; margin: 20px 0 10px;
   }}
-  .mod-header h2 {{ margin: 0 0 3px; font-size: 15px; color: #064e3b; }}
-  .mod-header p {{ margin: 0; color: #334155; }}
-  .mod-tags {{ font-size: 9.5px; text-align: right; white-space: nowrap; color: #065f46; }}
+  .mod-header h2 {{ margin: 0 0 4px; font-size: 16px; color: #064e3b; }}
+  .mod-header p {{ margin: 0; color: #334155; font-size: 10.8px; }}
+  .mod-count {{
+    background: #065f46; color: #ffffff; font-weight: 700; font-size: 10px;
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+  }}
 
   .rbac-strip {{
-    display: flex; flex-direction: column; gap: 3px; background: #f8fafc;
-    border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; font-size: 9.5px; color: #334155;
+    display: flex; flex-direction: column; gap: 4px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; font-size: 10px; color: #334155;
   }}
 
   .group-title {{
-    margin: 14px 0 6px; font-size: 12px; color: #0f172a;
-    border-bottom: 2px solid #e2e8f0; padding-bottom: 3px;
+    margin: 18px 0 8px; font-size: 13px; color: #0f172a; font-weight: 700;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;
   }}
 
-  .mini-table {{ width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 9.5px; }}
-  .mini-table th, .mini-table td {{ border: 1px solid #e2e8f0; padding: 4px 7px; text-align: left; vertical-align: top; }}
+  .mini-table {{ width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10px; }}
+  .mini-table th, .mini-table td {{ border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; vertical-align: top; }}
   .mini-table th {{ background: #f1f5f9; font-weight: 600; color: #334155; }}
-  .req {{ color: #b91c1c; font-weight: 700; font-size: 8.5px; text-transform: uppercase; }}
-  .opt {{ color: #64748b; font-size: 8.5px; text-transform: uppercase; }}
+  .req {{ color: #b91c1c; font-weight: 700; font-size: 9px; }}
+  .opt {{ color: #64748b; font-size: 9px; }}
 
   .ep-card {{
-    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px;
-    margin-bottom: 9px; background: #fff; page-break-inside: avoid;
+    border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 12px; background: #ffffff; page-break-inside: avoid;
   }}
-  .ep-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
-  .ep-route {{ display: flex; align-items: center; gap: 6px; }}
-  .method {{ font-family: Consolas, monospace; font-weight: 700; font-size: 9.5px; padding: 2px 6px; border-radius: 4px; }}
-  .ep-path {{ font-size: 10.5px; font-weight: 700; background: #f8fafc; padding: 2px 6px; }}
-  .pill {{ font-size: 8.8px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }}
+  .ep-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }}
+  .ep-route {{ display: flex; align-items: center; gap: 8px; }}
+  .method {{ font-family: Consolas, monospace; font-weight: 700; font-size: 10px; padding: 2.5px 8px; border-radius: 5px; }}
+  .ep-path {{ font-size: 11px; font-weight: 700; background: #f1f5f9; padding: 2.5px 7px; }}
+  .pill {{ font-size: 9px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }}
   .pill-read {{ background: #e0f2fe; color: #0369a1; }}
   .pill-write {{ background: #fef3c7; color: #92400e; }}
-  .ep-desc {{ color: #334155; font-weight: 500; margin-bottom: 5px; }}
+  .ep-desc {{ color: #334155; font-weight: 500; margin-bottom: 6px; font-size: 10.8px; }}
 
-  .code-grid {{ display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 5px; }}
+  .code-grid {{ display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }}
   .code-grid.two-col {{ grid-template-columns: 1fr 1fr; }}
-  .code-title {{ font-size: 9px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; }}
-  .empty-res {{ font-size: 9.5px; color: #475569; margin-top: 4px; }}
+  .code-title {{ font-size: 9.5px; font-weight: 700; color: #0f766e; text-transform: uppercase; letter-spacing: 0.3px; }}
+  .empty-res {{ font-size: 10px; color: #475569; margin-top: 5px; }}
 
-  .enum-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; page-break-inside: avoid; }}
-  .enum-card {{ border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 9px; background: #f8fafc; }}
-  .enum-name {{ font-weight: 700; font-size: 9.5px; color: #0f766e; margin-bottom: 4px; }}
-  .enum-vals {{ display: flex; flex-wrap: wrap; gap: 4px; }}
-  .chip {{ font-family: Consolas, monospace; font-size: 8.5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 4px; }}
+  .enum-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; page-break-inside: avoid; }}
+  .enum-card {{ border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 11px; background: #f8fafc; }}
+  .enum-name {{ font-weight: 700; font-size: 10px; color: #0f766e; margin-bottom: 5px; }}
+  .enum-vals {{ display: flex; flex-wrap: wrap; gap: 5px; }}
+  .chip {{ font-family: Consolas, monospace; font-size: 9px; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 6px; border-radius: 4px; }}
 </style>
 </head>
 <body>
@@ -272,21 +275,21 @@ def build_html(spec: dict) -> str:
 
   <div class="quickstart">
     <div class="qs-card">
-      <h4>1. Headers (Send on every call)</h4>
-      <p>Use the access token returned by <code>POST /api/auth/login</code>:</p>
+      <h4>1. Request Headers</h4>
+      <p>Attach the token from <code>POST /api/auth/login</code> on every request:</p>
       <pre><code>{esc(spec['authHeader'])}
 Content-Type: application/json</code></pre>
     </div>
     <div class="qs-card">
-      <h4>2. Standard Error Format</h4>
-      <p>Validation (400), Forbidden (403), Not Found (404), Conflict (409):</p>
+      <h4>2. Standard Error Response</h4>
+      <p>Returned on 400 (Validation), 403 (Forbidden), 404 (Not Found), 409 (Conflict):</p>
       <pre><code>{fmt_json(spec['errorFormat'])}</code></pre>
     </div>
   </div>
 
-  <h3 class="group-title">Updates Log</h3>
+  <h3 class="group-title">What's Included</h3>
   <table class="mini-table">
-    <thead><tr><th>Ver</th><th>Date</th><th>Branch</th><th>Module</th><th>Summary</th></tr></thead>
+    <thead><tr><th style="width:10%">Ver</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Summary</th></tr></thead>
     <tbody>{changelog_rows}</tbody>
   </table>
 
