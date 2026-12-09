@@ -30,6 +30,8 @@ public class ActivityService {
     public static final String COMPLIANCE_CONTROL_DELETED = "COMPLIANCE_CONTROL_DELETED";
     public static final String COMPLIANCE_GAP_REMEDIATED = "COMPLIANCE_GAP_REMEDIATED";
     public static final String COMPLIANCE_EVIDENCE_UPLOADED = "COMPLIANCE_EVIDENCE_UPLOADED";
+    public static final String RISK_MATRIX_UPDATED = "RISK_MATRIX_UPDATED";
+    public static final String RECOMMENDATION_APPLIED = "RECOMMENDATION_APPLIED";
 
     private final ActivityEventRepository repository;
 
