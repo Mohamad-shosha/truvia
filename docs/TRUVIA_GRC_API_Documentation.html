@@ -3,657 +3,829 @@
 <head>
 <meta charset="UTF-8" />
 <title>TRUVIA GRC — Frontend API Integration Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 <style>
   @page {
     size: A4;
-    margin: 14mm 13mm 18mm 13mm;
+    margin: 15mm 13mm 17mm 13mm;
+    @bottom-left {
+      content: "TRUVIA · GRC API Reference";
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 8pt;
+      color: #94a3b8;
+    }
     @bottom-center {
       content: "Mohamed Shosha";
-      font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: 9pt;
-      font-weight: 600;
-      color: #64748b;
-      letter-spacing: 0.4px;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.3px;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " / " counter(pages);
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 8pt;
+      color: #94a3b8;
     }
   }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
   * { box-sizing: border-box; }
   body {
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
     color: #1e293b;
     background: #ffffff;
     margin: 0;
-    font-size: 11px;
-    line-height: 1.52;
+    font-size: 10.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .hero {
-    background: linear-gradient(135deg, #064e3b 0%, #0f766e 65%, #14b8a6 100%);
+  /* ---------- Cover Page ---------- */
+  .cover-page {
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20mm 18mm 18mm 18mm;
+    background:
+      radial-gradient(600px 420px at 95% 8%, rgba(20, 184, 166, 0.22), transparent 65%),
+      radial-gradient(500px 400px at 5% 92%, rgba(16, 185, 129, 0.14), transparent 65%),
+      linear-gradient(160deg, #042f2e 0%, #064e3b 48%, #0f172a 100%);
     color: #ffffff;
-    padding: 26px 30px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    position: relative;
+    page-break-after: always;
   }
-  .hero-brand {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    opacity: 0.85;
-    margin-bottom: 6px;
+  .cover-top { display: flex; justify-content: space-between; align-items: center; }
+  .brand-lockup { display: flex; align-items: center; gap: 11px; }
+  .brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: 2.2px;
   }
-  .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
-  .hero p { margin: 0 0 16px; opacity: 0.92; font-size: 12px; }
-  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }
-  .hero-pills span {
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.22);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-weight: 500;
+  .brand-tag {
+    font-size: 9.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
   }
 
-  .quickstart { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
-  .qs-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-top: 3px solid #0d9488;
-    border-radius: 10px;
-    padding: 13px 15px;
+  .cover-main { margin: 24px 0 18px; }
+  .cover-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600; color: #5eead4; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 10px;
   }
-  .qs-card h4 { margin: 0 0 6px; font-size: 11px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.5px; }
-  .qs-card p { margin: 0 0 8px; color: #475569; font-size: 10.5px; }
+  .cover-main h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px;
+    margin: 0 0 12px;
+  }
+  .cover-main p {
+    font-size: 13px; color: #cbd5e1; max-width: 500px; margin: 0 0 24px; line-height: 1.6;
+  }
+
+  .cover-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px;
+  }
+  .cstat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .cstat-val {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 2px;
+  }
+  .cstat-lbl { font-size: 9.5px; color: #99f6e4; text-transform: uppercase; letter-spacing: 0.6px; }
+
+  .toc-box {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .toc-head {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: #5eead4; margin-bottom: 12px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 9px 10px; border-radius: 9px;
+    background: rgba(255,255,255,0.05); margin-bottom: 8px;
+  }
+  .toc-item:last-child { margin-bottom: 0; }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px;
+    color: #042f2e; background: #5eead4; padding: 4px 8px; border-radius: 6px;
+  }
+  .toc-body { flex: 1; }
+  .toc-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12px; color: #ffffff; }
+  .toc-sub { font-size: 9.5px; color: #cbd5e1; }
+  .toc-count {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+    color: #99f6e4; background: rgba(20,184,166,0.18); padding: 3px 9px; border-radius: 999px;
+  }
+
+  .cover-footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.16); padding-top: 14px;
+  }
+  .author-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #99f6e4; }
+  .author-name {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: #ffffff;
+  }
+  .cover-date { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #cbd5e1; }
+
+  /* ---------- Inner Pages ---------- */
+  .inner-wrap { padding: 0; }
+  .guide-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 19px; font-weight: 800; color: #064e3b; margin: 0 0 4px;
+  }
+  .guide-sub { color: #64748b; margin: 0 0 16px; font-size: 11px; }
+
+  .quickstart { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .qs-card {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #0d9488;
+    border-radius: 10px; padding: 13px 15px;
+  }
+  .qs-card h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0 0 6px; font-size: 11px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .qs-card p { margin: 0 0 8px; color: #475569; font-size: 10px; }
+
+  .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 18px; }
+  .st-pill {
+    border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; background: #ffffff;
+  }
+  .st-code { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10.5px; color: #0f766e; }
+  .st-code.err { color: #b91c1c; }
+  .st-desc { font-size: 9px; color: #64748b; }
 
   code {
-    font-family: Consolas, 'Cascadia Code', monospace;
-    font-size: 9.6px;
-    background: #f1f5f9;
-    padding: 1.5px 5px;
-    border-radius: 4px;
-    color: #0f172a;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 9.2px; background: #f1f5f9; padding: 1.5px 5px; border-radius: 4px; color: #0f172a;
   }
   pre {
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #e2e8f0;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin: 5px 0 0;
-    font-size: 9.2px;
-    line-height: 1.44;
-    white-space: pre-wrap;
-    word-break: break-word;
+    background: #f8fafc; color: #1e293b; border: 1px solid #e2e8f0;
+    padding: 9px 11px; border-radius: 0 0 8px 8px;
+    margin: 0; font-size: 8.6px; line-height: 1.46;
+    white-space: pre-wrap; word-break: break-word;
   }
+  .qs-card pre { border-radius: 7px; }
   pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  .jk { color: #0f766e; font-weight: 600; }
+  .js { color: #15803d; }
+  .jn { color: #b45309; font-weight: 600; }
+  .jb { color: #7e22ce; font-weight: 600; }
 
-  .mod-header {
-    display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    background: linear-gradient(90deg, #ecfdf5 0%, #f0fdfa 100%);
-    border: 1px solid #a7f3d0;
-    border-left: 5px solid #059669;
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin: 22px 0 12px;
+  /* ---------- Module Pages ---------- */
+  .module-page { page-break-before: always; }
+  .mod-banner {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: linear-gradient(120deg, #064e3b 0%, #0f766e 100%);
+    color: #ffffff; padding: 18px 22px; border-radius: 12px; margin-bottom: 12px;
     break-after: avoid;
   }
-  .mod-header h2 { margin: 0 0 4px; font-size: 16.5px; color: #064e3b; }
-  .mod-header p { margin: 0; color: #334155; font-size: 10.8px; }
-  .mod-count {
-    background: #065f46; color: #ffffff; font-weight: 700; font-size: 10px;
-    padding: 5px 13px; border-radius: 999px; white-space: nowrap;
+  .mod-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
+    color: #5eead4; letter-spacing: 1.4px; margin-bottom: 4px;
   }
-
-  .rbac-strip {
-    display: flex; flex-direction: column; gap: 4px;
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 10px 14px; font-size: 10px; color: #334155;
+  .mod-banner h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 4px; font-size: 18px; font-weight: 800;
   }
+  .mod-banner p { margin: 0; color: #ccfbf1; font-size: 10.5px; }
+  .mod-stat {
+    text-align: center; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 10px;
+    padding: 8px 16px; min-width: 82px;
+  }
+  .mod-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; line-height: 1.1; }
+  .mod-stat-lbl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #99f6e4; }
 
-  .group-title {
-    margin: 20px 0 9px; font-size: 13px; color: #0f172a; font-weight: 700;
+  .rbac-card {
+    display: flex; flex-direction: column; gap: 6px;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px;
+    padding: 10px 14px; font-size: 9.8px; color: #334155; margin-bottom: 14px;
+  }
+  .rbac-row { display: flex; align-items: center; gap: 8px; }
+  .rbac-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; min-width: 48px; text-align: center;
+  }
+  .rbac-read { background: #e0f2fe; color: #0369a1; }
+  .rbac-write { background: #fef3c7; color: #92400e; }
+
+  .section-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 20px 0 9px; font-size: 13px; font-weight: 800; color: #0f172a;
     border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;
     break-after: avoid;
   }
 
-  .mini-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 10px; }
-  .mini-table th, .mini-table td { border: 1px solid #e2e8f0; padding: 6.5px 9px; text-align: left; vertical-align: top; }
-  .mini-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
-  .mini-table tbody tr:nth-child(even) { background: #fafcff; }
-  .req { color: #b91c1c; font-weight: 700; font-size: 9px; }
-  .opt { color: #64748b; font-size: 9px; }
+  .data-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.6px; }
+  .data-table th, .data-table td { border: 1px solid #e2e8f0; padding: 6.5px 9px; text-align: left; vertical-align: top; }
+  .data-table th { background: #f1f5f9; font-weight: 700; color: #334155; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .data-table tbody tr:nth-child(even) { background: #fafcff; }
+  .in-tag { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #475569; }
+  .method-mini { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 9px; color: #0f766e; }
+  .req { color: #b91c1c; font-weight: 700; font-size: 8.8px; }
+  .opt { color: #64748b; font-size: 8.8px; }
 
   .ep-card {
-    border: 1px solid #cbd5e1;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 13px 15px;
+    padding: 12px 14px;
     margin-bottom: 13px;
     background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     break-inside: avoid;
   }
-  .ep-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .ep-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
   .ep-route { display: flex; align-items: center; gap: 8px; }
-  .method { font-family: Consolas, monospace; font-weight: 700; font-size: 10px; padding: 3px 8px; border-radius: 5px; }
-  .ep-path { font-size: 11px; font-weight: 700; background: #f1f5f9; padding: 3px 8px; }
-  .pill { font-size: 9px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .method { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 9.5px; padding: 3px 8px; border-radius: 5px; }
+  .ep-path { font-size: 10.5px; font-weight: 600; background: #f1f5f9; padding: 3px 8px; }
+  .pill { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
   .pill-read { background: #e0f2fe; color: #0369a1; }
   .pill-write { background: #fef3c7; color: #92400e; }
-  .ep-desc { color: #334155; font-weight: 500; margin-bottom: 7px; font-size: 10.8px; }
+  .ep-desc { color: #334155; font-weight: 500; margin-bottom: 7px; font-size: 10.5px; }
 
   .code-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 7px; }
   .code-grid.two-col { grid-template-columns: 1fr 1fr; }
-  .code-title { font-size: 9.2px; font-weight: 700; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }
-  .empty-res { font-size: 10px; color: #475569; margin-top: 5px; }
+  .code-bar {
+    display: flex; align-items: center; gap: 6px;
+    background: #f1f5f9; border: 1px solid #e2e8f0; border-bottom: none;
+    border-radius: 8px 8px 0 0; padding: 4.5px 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 9px; font-weight: 700;
+    color: #334155; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .dot-req { background: #3b82f6; }
+  .dot-res { background: #10b981; }
+  .empty-res { font-size: 9.8px; color: #475569; margin-top: 5px; }
 
   .enum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; break-inside: avoid; }
-  .enum-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #f8fafc; }
-  .enum-name { font-weight: 700; font-size: 10px; color: #0f766e; margin-bottom: 5px; }
+  .enum-card { border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; background: #f8fafc; }
+  .enum-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px; color: #0f766e; margin-bottom: 6px; }
   .enum-vals { display: flex; flex-wrap: wrap; gap: 5px; }
-  .chip { font-family: Consolas, monospace; font-size: 9px; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 6px; border-radius: 4px; }
-
-  .doc-signoff {
-    margin-top: 26px;
-    padding-top: 12px;
-    border-top: 1px solid #e2e8f0;
-    text-align: center;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: #64748b;
-    letter-spacing: 0.4px;
-  }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 6px; border-radius: 5px; }
 </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="hero-brand">TRUVIA · GRC PLATFORM</div>
-    <h1>TRUVIA GRC — Frontend API Integration Guide</h1>
-    <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers</p>
-    <div class="hero-pills">
-      <span>Version v1.0.0</span>
-      <span>Updated 2026-12-09</span>
-      <span>Base URL: http://localhost:8080</span>
-      <span>Modules: 1</span>
-      <span>Endpoints: 18</span>
-    </div>
-  </div>
 
-  <div class="quickstart">
-    <div class="qs-card">
-      <h4>1. Request Headers</h4>
-      <p>Attach the token from <code>POST /api/auth/login</code> on every request:</p>
-      <pre><code>Authorization: Bearer &lt;accessToken&gt;
-Content-Type: application/json</code></pre>
+  <!-- COVER PAGE -->
+  <section class="cover-page">
+    <div class="cover-top">
+      <div class="brand-lockup">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.14)"/>
+          <path d="M16 5L25 9V16.5C25 21.8 21.1 25.8 16 27.5C10.9 25.8 7 21.8 7 16.5V9L16 5Z" fill="#5eead4" fill-opacity="0.25" stroke="#5eead4" stroke-width="2"/>
+          <path d="M12.5 16.2L15 18.7L20 13.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">TRUVIA</span>
+      </div>
+      <span class="brand-tag">GRC Backend API · v1.0.0</span>
     </div>
-    <div class="qs-card">
-      <h4>2. Standard Error Response</h4>
-      <p>Returned on 400 (Validation), 403 (Forbidden), 404 (Not Found), 409 (Conflict):</p>
-      <pre><code>{
-  &quot;status&quot;: 400,
-  &quot;message&quot;: &quot;Validation failed&quot;,
-  &quot;fieldErrors&quot;: [
+
+    <div class="cover-main">
+      <div class="cover-kicker">FRONTEND INTEGRATION REFERENCE</div>
+      <h1>TRUVIA GRC — Frontend API Integration Guide</h1>
+      <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers. Living document updated automatically after every completed GRC backend module.</p>
+
+      <div class="cover-stats">
+        <div class="cstat"><div class="cstat-val">1</div><div class="cstat-lbl">Modules Ready</div></div>
+        <div class="cstat"><div class="cstat-val">18</div><div class="cstat-lbl">REST Endpoints</div></div>
+        <div class="cstat"><div class="cstat-val">JWT</div><div class="cstat-lbl">Bearer Auth</div></div>
+        <div class="cstat"><div class="cstat-val">v1.0.0</div><div class="cstat-lbl">Release</div></div>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-head">Included GRC Modules</div>
+        <div class="toc-item">
+          <span class="toc-num">01</span>
+          <div class="toc-body">
+            <div class="toc-title">Assets &amp; Business Services</div>
+            <div class="toc-sub">Everything the Assets &amp; Business Services page needs: top KPI cards, 5 tabs, Register/Edit/View modals, and CSV export.</div>
+          </div>
+          <span class="toc-count">18 APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <div class="author-label">Prepared By</div>
+        <div class="author-name">Mohamed Shosha</div>
+      </div>
+      <div class="cover-date">Updated · 2026-12-09</div>
+    </div>
+  </section>
+
+  <!-- QUICK START PAGE -->
+  <section class="inner-wrap">
+    <h2 class="guide-title">Quick Integration Guide</h2>
+    <p class="guide-sub">Everything needed to connect the frontend to the TRUVIA GRC backend at <code>http://localhost:8080</code>.</p>
+
+    <div class="quickstart">
+      <div class="qs-card">
+        <h4>1. Authentication Header</h4>
+        <p>Obtain a JWT from <code>POST /api/auth/login</code> and include it on every request:</p>
+        <pre><code>Authorization: Bearer &lt;accessToken&gt;
+Content-Type: application/json</code></pre>
+      </div>
+      <div class="qs-card">
+        <h4>2. Standard Error Format</h4>
+        <p>All 4xx/5xx responses return this predictable JSON shape:</p>
+        <pre><code>{
+  <span class="jk">&quot;status&quot;</span>: <span class="jn">400</span>,
+  <span class="jk">&quot;message&quot;</span>: <span class="js">&quot;Validation failed&quot;</span>,
+  <span class="jk">&quot;fieldErrors&quot;</span>: [
     {
-      &quot;field&quot;: &quot;name&quot;,
-      &quot;message&quot;: &quot;Asset name is required&quot;
+      <span class="jk">&quot;field&quot;</span>: <span class="js">&quot;name&quot;</span>,
+      <span class="jk">&quot;message&quot;</span>: <span class="js">&quot;Asset name is required&quot;</span>
     }
   ]
 }</code></pre>
+      </div>
     </div>
-  </div>
 
-  <h3 class="group-title">What's Included</h3>
-  <table class="mini-table">
-    <thead><tr><th style="width:10%">Ver</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Summary</th></tr></thead>
-    <tbody><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
-  </table>
+    <h3 class="section-heading">HTTP Status Codes</h3>
+    <div class="status-grid">
+      <div class="st-pill"><div class="st-code">200 / 201</div><div class="st-desc">Success / Created</div></div>
+      <div class="st-pill"><div class="st-code">204</div><div class="st-desc">Deleted (Empty body)</div></div>
+      <div class="st-pill"><div class="st-code err">400 / 409</div><div class="st-desc">Validation / Duplicate</div></div>
+      <div class="st-pill"><div class="st-code err">401 / 403 / 404</div><div class="st-desc">Auth / Role / Missing</div></div>
+    </div>
 
+    <h3 class="section-heading">Document Changelog</h3>
+    <table class="data-table">
+      <thead><tr><th style="width:10%">Version</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Highlights</th></tr></thead>
+      <tbody><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- MODULES -->
   
-    <section class="module">
-      <div class="mod-header">
-        <div>
+    <section class="module-page">
+      <div class="mod-banner">
+        <div class="mod-banner-left">
+          <div class="mod-num">MODULE 01</div>
           <h2>Assets &amp; Business Services</h2>
           <p>Everything the Assets &amp; Business Services page needs: top KPI cards, 5 tabs, Register/Edit/View modals, and CSV export.</p>
         </div>
-        <div class="mod-count">18 Endpoints</div>
+        <div class="mod-stat">
+          <div class="mod-stat-num">18</div>
+          <div class="mod-stat-lbl">Endpoints</div>
+        </div>
       </div>
 
-      <div class="rbac-strip">
-        <div><strong>Read Access:</strong> ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER, EXEC_MGMT</div>
-        <div><strong>Write Access:</strong> ADMIN, CISO, GRC_ANALYST, IT_MANAGER</div>
+      <div class="rbac-card">
+        <div class="rbac-row"><span class="rbac-tag rbac-read">READ</span><span>ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER, EXEC_MGMT</span></div>
+        <div class="rbac-row"><span class="rbac-tag rbac-write">WRITE</span><span>ADMIN, CISO, GRC_ANALYST, IT_MANAGER</span></div>
       </div>
 
-      <h3 class="group-title">Quick Screen-to-API Map</h3>
-      <table class="mini-table">
-        <thead><tr><th>UI Screen / Action</th><th style="width:18%">Method</th><th style="width:32%">Endpoint</th></tr></thead>
-        <tbody><tr><td><strong>Top 6 KPI Cards + 3 Summary Cards</strong></td><td><code>GET</code></td><td><code>/api/assets/overview</code></td></tr><tr><td><strong>Tab 1: Asset Inventory Table + Filters + Pagination</strong></td><td><code>GET</code></td><td><code>/api/assets</code></td></tr><tr><td><strong>Modal: + Add New Asset</strong></td><td><code>POST</code></td><td><code>/api/assets</code></td></tr><tr><td><strong>Modal: View Asset (Eye icon)</strong></td><td><code>GET</code></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Modal: Edit Asset</strong></td><td><code>PUT</code></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Action: Delete Asset</strong></td><td><code>DELETE</code></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Button: Export Inventory (CSV)</strong></td><td><code>GET</code></td><td><code>/api/assets/export</code></td></tr><tr><td><strong>Tab 2: Business Services Catalogue</strong></td><td><code>GET</code></td><td><code>/api/business-services</code></td></tr><tr><td><strong>Modal: + Add Business Service</strong></td><td><code>POST</code></td><td><code>/api/business-services</code></td></tr><tr><td><strong>Action: View / Edit / Delete Business Service</strong></td><td><code>GET / PUT / DELETE</code></td><td><code>/api/business-services/{id}</code></td></tr><tr><td><strong>Tab 3: Service Dependencies Register</strong></td><td><code>GET / POST / DELETE</code></td><td><code>/api/assets/dependencies</code></td></tr><tr><td><strong>Tab 4: Risk &amp; Exposure Table</strong></td><td><code>GET</code></td><td><code>/api/assets/exposure</code></td></tr><tr><td><strong>Tab 5: Lifecycle &amp; Governance Checklist</strong></td><td><code>GET</code></td><td><code>/api/assets/governance</code></td></tr><tr><td><strong>Action: Attest / Review Asset</strong></td><td><code>POST</code></td><td><code>/api/assets/{id}/attest</code></td></tr></tbody>
+      <h3 class="section-heading">Screen-to-API Cheat Sheet</h3>
+      <table class="data-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:19%">Method</th><th style="width:31%">Endpoint</th></tr></thead>
+        <tbody><tr><td><strong>Top 6 KPI Cards + 3 Summary Cards</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets/overview</code></td></tr><tr><td><strong>Tab 1: Asset Inventory Table + Filters + Pagination</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets</code></td></tr><tr><td><strong>Modal: + Add New Asset</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/assets</code></td></tr><tr><td><strong>Modal: View Asset (Eye icon)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Modal: Edit Asset</strong></td><td><span class='method-mini'>PUT</span></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Action: Delete Asset</strong></td><td><span class='method-mini'>DELETE</span></td><td><code>/api/assets/{id}</code></td></tr><tr><td><strong>Button: Export Inventory (CSV)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets/export</code></td></tr><tr><td><strong>Tab 2: Business Services Catalogue</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/business-services</code></td></tr><tr><td><strong>Modal: + Add Business Service</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/business-services</code></td></tr><tr><td><strong>Action: View / Edit / Delete Business Service</strong></td><td><span class='method-mini'>GET / PUT / DELETE</span></td><td><code>/api/business-services/{id}</code></td></tr><tr><td><strong>Tab 3: Service Dependencies Register</strong></td><td><span class='method-mini'>GET / POST / DELETE</span></td><td><code>/api/assets/dependencies</code></td></tr><tr><td><strong>Tab 4: Risk &amp; Exposure Table</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets/exposure</code></td></tr><tr><td><strong>Tab 5: Lifecycle &amp; Governance Checklist</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/assets/governance</code></td></tr><tr><td><strong>Action: Attest / Review Asset</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/assets/{id}/attest</code></td></tr></tbody>
       </table>
 
-      <h3 class="group-title">A. Overview &amp; Asset Inventory (Tab 1 + Modals)</h3>
-    <div class="ep-card">
+      <h3 class="section-heading">A. Overview &amp; Asset Inventory (Tab 1 + Modals)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/overview</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Loads the 6 top KPI cards, Type Distribution, Criticality boxes, and Governance bars.</div>
       
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>{
-  &quot;totalAssets&quot;: 248,
-  &quot;criticalAssets&quot;: 32,
-  &quot;internetFacingAssets&quot;: 46,
-  &quot;unmanagedAssets&quot;: 12,
-  &quot;businessServicesCount&quot;: 18,
-  &quot;openCveAssets&quot;: 57,
-  &quot;distributionByType&quot;: [
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;totalAssets&quot;</span>: <span class="jn">248</span>,
+  <span class="jk">&quot;criticalAssets&quot;</span>: <span class="jn">32</span>,
+  <span class="jk">&quot;internetFacingAssets&quot;</span>: <span class="jn">46</span>,
+  <span class="jk">&quot;unmanagedAssets&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;businessServicesCount&quot;</span>: <span class="jn">18</span>,
+  <span class="jk">&quot;openCveAssets&quot;</span>: <span class="jn">57</span>,
+  <span class="jk">&quot;distributionByType&quot;</span>: [
     {
-      &quot;type&quot;: &quot;SERVER_CLOUD&quot;,
-      &quot;label&quot;: &quot;Servers &amp; Cloud Hosts&quot;,
-      &quot;count&quot;: 72,
-      &quot;percentage&quot;: 29
+      <span class="jk">&quot;type&quot;</span>: <span class="js">&quot;SERVER_CLOUD&quot;</span>,
+      <span class="jk">&quot;label&quot;</span>: &quot;Servers &amp; Cloud Hosts&quot;,
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">72</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">29</span>
     }
   ],
-  &quot;byCriticality&quot;: {
-    &quot;CRITICAL&quot;: 32,
-    &quot;HIGH&quot;: 67,
-    &quot;MEDIUM&quot;: 91,
-    &quot;LOW&quot;: 58
+  <span class="jk">&quot;byCriticality&quot;</span>: {
+    <span class="jk">&quot;CRITICAL&quot;</span>: <span class="jn">32</span>,
+    <span class="jk">&quot;HIGH&quot;</span>: <span class="jn">67</span>,
+    <span class="jk">&quot;MEDIUM&quot;</span>: <span class="jn">91</span>,
+    <span class="jk">&quot;LOW&quot;</span>: <span class="jn">58</span>
   },
-  &quot;governance&quot;: {
-    &quot;ownershipAssigned&quot;: {
-      &quot;count&quot;: 236,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 95
+  <span class="jk">&quot;governance&quot;</span>: {
+    <span class="jk">&quot;ownershipAssigned&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">236</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">95</span>
     },
-    &quot;dataClassificationApplied&quot;: {
-      &quot;count&quot;: 216,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 87
+    <span class="jk">&quot;dataClassificationApplied&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">216</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">87</span>
     },
-    &quot;inventoryReviewedAttested&quot;: {
-      &quot;count&quot;: 188,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 76
+    <span class="jk">&quot;inventoryReviewedAttested&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">188</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">76</span>
     },
-    &quot;businessServiceMapped&quot;: {
-      &quot;count&quot;: 211,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 85
+    <span class="jk">&quot;businessServiceMapped&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">211</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">85</span>
     }
   }
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Paginated &amp; filtered list for the Asset Inventory table.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>q</code></td><td>query</td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search name, code, owner, IP, or service</td></tr><tr><td><code>type</code></td><td>query</td><td><code>AssetType</code></td><td><span class="opt">Optional</span></td><td>Filter by Asset Type dropdown</td></tr><tr><td><code>criticality</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by Criticality dropdown</td></tr><tr><td><code>environment</code></td><td>query</td><td><code>AssetEnvironment</code></td><td><span class="opt">Optional</span></td><td>Filter by Environment dropdown</td></tr><tr><td><code>status / businessServiceId / internetFacing / unmanaged</code></td><td>query</td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Extra optional filters</td></tr><tr><td><code>page / size</code></td><td>query</td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Pagination (default page=0, size=20)</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>{
-  &quot;content&quot;: [
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>q</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search name, code, owner, IP, or service</td></tr><tr><td><code>type</code></td><td><span class='in-tag'>query</span></td><td><code>AssetType</code></td><td><span class="opt">Optional</span></td><td>Filter by Asset Type dropdown</td></tr><tr><td><code>criticality</code></td><td><span class='in-tag'>query</span></td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by Criticality dropdown</td></tr><tr><td><code>environment</code></td><td><span class='in-tag'>query</span></td><td><code>AssetEnvironment</code></td><td><span class="opt">Optional</span></td><td>Filter by Environment dropdown</td></tr><tr><td><code>status / businessServiceId / internetFacing / unmanaged</code></td><td><span class='in-tag'>query</span></td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Extra optional filters</td></tr><tr><td><code>page / size</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Pagination (default page=0, size=20)</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;content&quot;</span>: [
     {
-      &quot;id&quot;: 1,
-      &quot;code&quot;: &quot;AST-1001&quot;,
-      &quot;name&quot;: &quot;Public Web Application&quot;,
-      &quot;assetType&quot;: &quot;WEB_API_APP&quot;,
-      &quot;assetTypeLabel&quot;: &quot;Web &amp; API Applications&quot;,
-      &quot;category&quot;: &quot;Application (Cloud)&quot;,
-      &quot;status&quot;: &quot;ACTIVE&quot;,
-      &quot;owner&quot;: &quot;Sarah Jenkins&quot;,
-      &quot;department&quot;: &quot;SecOps&quot;,
-      &quot;location&quot;: &quot;AWS us-east-1&quot;,
-      &quot;valuationUsd&quot;: 1200000.0,
-      &quot;criticality&quot;: &quot;CRITICAL&quot;,
-      &quot;businessServiceId&quot;: 1,
-      &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
-      &quot;dataClassification&quot;: &quot;CONFIDENTIAL&quot;,
-      &quot;environment&quot;: &quot;PRODUCTION&quot;,
-      &quot;hostnameOrIp&quot;: &quot;app.truvia.sec / 54.210.88.19&quot;,
-      &quot;internetFacing&quot;: true,
-      &quot;managed&quot;: true,
-      &quot;openCveCount&quot;: 3,
-      &quot;highestCveSeverity&quot;: &quot;HIGH&quot;,
-      &quot;reviewCurrent&quot;: true
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+      <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Public Web Application&quot;</span>,
+      <span class="jk">&quot;assetType&quot;</span>: <span class="js">&quot;WEB_API_APP&quot;</span>,
+      <span class="jk">&quot;assetTypeLabel&quot;</span>: &quot;Web &amp; API Applications&quot;,
+      <span class="jk">&quot;category&quot;</span>: <span class="js">&quot;Application (Cloud)&quot;</span>,
+      <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
+      <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;Sarah Jenkins&quot;</span>,
+      <span class="jk">&quot;department&quot;</span>: <span class="js">&quot;SecOps&quot;</span>,
+      <span class="jk">&quot;location&quot;</span>: <span class="js">&quot;AWS us-east-1&quot;</span>,
+      <span class="jk">&quot;valuationUsd&quot;</span>: <span class="jn">1200000.0</span>,
+      <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;businessServiceId&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;businessServiceName&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+      <span class="jk">&quot;dataClassification&quot;</span>: <span class="js">&quot;CONFIDENTIAL&quot;</span>,
+      <span class="jk">&quot;environment&quot;</span>: <span class="js">&quot;PRODUCTION&quot;</span>,
+      <span class="jk">&quot;hostnameOrIp&quot;</span>: <span class="js">&quot;app.truvia.sec / 54.210.88.19&quot;</span>,
+      <span class="jk">&quot;internetFacing&quot;</span>: <span class="jb">true</span>,
+      <span class="jk">&quot;managed&quot;</span>: <span class="jb">true</span>,
+      <span class="jk">&quot;openCveCount&quot;</span>: <span class="jn">3</span>,
+      <span class="jk">&quot;highestCveSeverity&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+      <span class="jk">&quot;reviewCurrent&quot;</span>: <span class="jb">true</span>
     }
   ],
-  &quot;page&quot;: 0,
-  &quot;size&quot;: 20,
-  &quot;totalElements&quot;: 1,
-  &quot;totalPages&quot;: 1
+  <span class="jk">&quot;page&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;size&quot;</span>: <span class="jn">20</span>,
+  <span class="jk">&quot;totalElements&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;totalPages&quot;</span>: <span class="jn">1</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/{id}</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Opens the View Asset modal (full asset fields + linked service dependencies).</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK | 404</div><pre><code>{
-  &quot;asset&quot;: {
-    &quot;id&quot;: 1,
-    &quot;code&quot;: &quot;AST-1001&quot;,
-    &quot;name&quot;: &quot;Public Web Application&quot;,
-    &quot;monitoringTool&quot;: &quot;Datadog&quot;,
-    &quot;exposureSummary&quot;: &quot;CVE-2024-38112&quot;
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;asset&quot;</span>: {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+    <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Public Web Application&quot;</span>,
+    <span class="jk">&quot;monitoringTool&quot;</span>: <span class="js">&quot;Datadog&quot;</span>,
+    <span class="jk">&quot;exposureSummary&quot;</span>: <span class="js">&quot;CVE-2024-38112&quot;</span>
   },
-  &quot;dependencies&quot;: [
+  <span class="jk">&quot;dependencies&quot;</span>: [
     {
-      &quot;id&quot;: 1,
-      &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
-      &quot;relationship&quot;: &quot;Processes checkout&quot;,
-      &quot;criticality&quot;: &quot;CRITICAL&quot;
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;businessServiceName&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+      <span class="jk">&quot;relationship&quot;</span>: <span class="js">&quot;Processes checkout&quot;</span>,
+      <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>
     }
   ]
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/assets</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Register New Asset modal (auto-generates code like AST-1001). PUT /api/assets/{id} uses the exact same body.</div>
       
-      <div class="code-grid two-col"><div class="code-box"><div class="code-title">Request Body (JSON)</div><pre><code>{
-  &quot;name&quot;: &quot;Auth-Token-Broker-Prod&quot;,
-  &quot;assetType&quot;: &quot;SERVER_CLOUD&quot;,
-  &quot;category&quot;: &quot;Identity Management&quot;,
-  &quot;status&quot;: &quot;ACTIVE&quot;,
-  &quot;owner&quot;: &quot;Jane Doe&quot;,
-  &quot;department&quot;: &quot;Infrastructure&quot;,
-  &quot;location&quot;: &quot;AWS us-east-2&quot;,
-  &quot;valuationUsd&quot;: 1500000,
-  &quot;criticality&quot;: &quot;MEDIUM&quot;,
-  &quot;businessServiceId&quot;: 1,
-  &quot;dataClassification&quot;: &quot;CONFIDENTIAL&quot;,
-  &quot;environment&quot;: &quot;PRODUCTION&quot;,
-  &quot;hostnameOrIp&quot;: &quot;auth-broker.int.truvia.net&quot;,
-  &quot;internetFacing&quot;: false,
-  &quot;description&quot;: &quot;Issues internal OAuth2 tokens.&quot;
-}</code></pre></div><div class="code-box"><div class="code-title">Response · 201 Created</div><pre><code>{
-  &quot;id&quot;: 2,
-  &quot;code&quot;: &quot;AST-1002&quot;,
-  &quot;name&quot;: &quot;Auth-Token-Broker-Prod&quot;,
-  &quot;status&quot;: &quot;ACTIVE&quot;,
-  &quot;criticality&quot;: &quot;MEDIUM&quot;
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Auth-Token-Broker-Prod&quot;</span>,
+  <span class="jk">&quot;assetType&quot;</span>: <span class="js">&quot;SERVER_CLOUD&quot;</span>,
+  <span class="jk">&quot;category&quot;</span>: <span class="js">&quot;Identity Management&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;Jane Doe&quot;</span>,
+  <span class="jk">&quot;department&quot;</span>: <span class="js">&quot;Infrastructure&quot;</span>,
+  <span class="jk">&quot;location&quot;</span>: <span class="js">&quot;AWS us-east-2&quot;</span>,
+  <span class="jk">&quot;valuationUsd&quot;</span>: <span class="jn">1500000</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;MEDIUM&quot;</span>,
+  <span class="jk">&quot;businessServiceId&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;dataClassification&quot;</span>: <span class="js">&quot;CONFIDENTIAL&quot;</span>,
+  <span class="jk">&quot;environment&quot;</span>: <span class="js">&quot;PRODUCTION&quot;</span>,
+  <span class="jk">&quot;hostnameOrIp&quot;</span>: <span class="js">&quot;auth-broker.int.truvia.net&quot;</span>,
+  <span class="jk">&quot;internetFacing&quot;</span>: <span class="jb">false</span>,
+  <span class="jk">&quot;description&quot;</span>: <span class="js">&quot;Issues internal OAuth2 tokens.&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1002&quot;</span>,
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Auth-Token-Broker-Prod&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;MEDIUM&quot;</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #f59e0b;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#b45309;background:#fef3c7;">PUT</span> <code class="ep-path">/api/assets/{id}</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Edit Asset modal — sends the same JSON body as POST /api/assets.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK | 404</div><pre><code>{
-  &quot;id&quot;: 1,
-  &quot;code&quot;: &quot;AST-1001&quot;,
-  &quot;name&quot;: &quot;Updated Asset Name&quot;,
-  &quot;updatedAt&quot;: &quot;2026-12-09T15:30:00Z&quot;
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Updated Asset Name&quot;</span>,
+  <span class="jk">&quot;updatedAt&quot;</span>: <span class="js">&quot;2026-12-09T15:<span class="jn">30</span>:<span class="jn">00</span>Z&quot;</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/assets/{id}</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Deletes an asset from the inventory.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
-      <div class="empty-res">Returns <strong>204 No Content | 404</strong></div>
-    </div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/export</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Export Inventory button — downloads UTF-8 CSV file (truvia-asset-inventory-YYYY-MM-DD.csv).</div>
       
-      <div class="empty-res">Returns <strong>200 OK (text/csv)</strong></div>
-    </div>
-    <h3 class="group-title">B. Business Services Catalogue (Tab 2 + Modal)</h3>
-    <div class="ep-card">
+      <div class="empty-res">Response: <strong>200 OK (text/csv)</strong></div>
+    </article>
+    <h3 class="section-heading">B. Business Services Catalogue (Tab 2 + Modal)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/business-services</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Lists all Business Service cards with live supportingAssetsCount.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>criticality</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by Criticality dropdown</td></tr><tr><td><code>status</code></td><td>query</td><td><code>ServiceStatus</code></td><td><span class="opt">Optional</span></td><td>Filter by service status</td></tr><tr><td><code>q</code></td><td>query</td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search name, code, businessUnit, or owner</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>[
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>criticality</code></td><td><span class='in-tag'>query</span></td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by Criticality dropdown</td></tr><tr><td><code>status</code></td><td><span class='in-tag'>query</span></td><td><code>ServiceStatus</code></td><td><span class="opt">Optional</span></td><td>Filter by service status</td></tr><tr><td><code>q</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search name, code, businessUnit, or owner</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
   {
-    &quot;id&quot;: 1,
-    &quot;code&quot;: &quot;BS-001&quot;,
-    &quot;name&quot;: &quot;Online Payment&quot;,
-    &quot;businessUnit&quot;: &quot;Digital Channels&quot;,
-    &quot;owner&quot;: &quot;Head of Digital Payments&quot;,
-    &quot;criticality&quot;: &quot;CRITICAL&quot;,
-    &quot;availabilityTarget&quot;: &quot;24/7&quot;,
-    &quot;status&quot;: &quot;ACTIVE&quot;,
-    &quot;description&quot;: &quot;Processes customer payments across digital channels.&quot;,
-    &quot;supportingAssetsCount&quot;: 4
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;BS-001&quot;</span>,
+    <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+    <span class="jk">&quot;businessUnit&quot;</span>: <span class="js">&quot;Digital Channels&quot;</span>,
+    <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;Head of Digital Payments&quot;</span>,
+    <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+    <span class="jk">&quot;availabilityTarget&quot;</span>: <span class="js">&quot;24/7&quot;</span>,
+    <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
+    <span class="jk">&quot;description&quot;</span>: <span class="js">&quot;Processes customer payments across digital channels.&quot;</span>,
+    <span class="jk">&quot;supportingAssetsCount&quot;</span>: <span class="jn">4</span>
   }
 ]</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/business-services/{id}</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Gets one business service along with its supportingAssets[] and dependencies[].</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK | 404</div><pre><code>{
-  &quot;service&quot;: {
-    &quot;id&quot;: 1,
-    &quot;code&quot;: &quot;BS-001&quot;,
-    &quot;name&quot;: &quot;Online Payment&quot;,
-    &quot;supportingAssetsCount&quot;: 4
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;service&quot;</span>: {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;BS-001&quot;</span>,
+    <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+    <span class="jk">&quot;supportingAssetsCount&quot;</span>: <span class="jn">4</span>
   },
-  &quot;supportingAssets&quot;: [
+  <span class="jk">&quot;supportingAssets&quot;</span>: [
     {
-      &quot;id&quot;: 1,
-      &quot;code&quot;: &quot;AST-1001&quot;,
-      &quot;name&quot;: &quot;Public Web Application&quot;
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+      <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Public Web Application&quot;</span>
     }
   ],
-  &quot;dependencies&quot;: [
+  <span class="jk">&quot;dependencies&quot;</span>: [
     {
-      &quot;id&quot;: 1,
-      &quot;assetCode&quot;: &quot;AST-1001&quot;,
-      &quot;relationship&quot;: &quot;Processes transactions&quot;
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;assetCode&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+      <span class="jk">&quot;relationship&quot;</span>: <span class="js">&quot;Processes transactions&quot;</span>
     }
   ]
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/business-services</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Create Business Service modal (auto-generates code like BS-001). PUT /api/business-services/{id} uses the same body.</div>
       
-      <div class="code-grid two-col"><div class="code-box"><div class="code-title">Request Body (JSON)</div><pre><code>{
-  &quot;name&quot;: &quot;Automated Claims Clearing&quot;,
-  &quot;businessUnit&quot;: &quot;Merchant Settlements&quot;,
-  &quot;owner&quot;: &quot;Victoria Sterling&quot;,
-  &quot;criticality&quot;: &quot;HIGH&quot;,
-  &quot;availabilityTarget&quot;: &quot;99.99% Uptime, RTO &lt; 1h&quot;,
-  &quot;status&quot;: &quot;ACTIVE&quot;,
-  &quot;description&quot;: &quot;Automated merchant settlement clearing.&quot;
-}</code></pre></div><div class="code-box"><div class="code-title">Response · 201 Created</div><pre><code>{
-  &quot;id&quot;: 2,
-  &quot;code&quot;: &quot;BS-002&quot;,
-  &quot;name&quot;: &quot;Automated Claims Clearing&quot;,
-  &quot;criticality&quot;: &quot;HIGH&quot;,
-  &quot;supportingAssetsCount&quot;: 0
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Automated Claims Clearing&quot;</span>,
+  <span class="jk">&quot;businessUnit&quot;</span>: <span class="js">&quot;Merchant Settlements&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;Victoria Sterling&quot;</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+  <span class="jk">&quot;availabilityTarget&quot;</span>: &quot;99.99% Uptime, RTO &lt; 1h&quot;,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
+  <span class="jk">&quot;description&quot;</span>: <span class="js">&quot;Automated merchant settlement clearing.&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;BS-002&quot;</span>,
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Automated Claims Clearing&quot;</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+  <span class="jk">&quot;supportingAssetsCount&quot;</span>: <span class="jn">0</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #f59e0b;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#b45309;background:#fef3c7;">PUT</span> <code class="ep-path">/api/business-services/{id}</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Updates a business service (same JSON body as POST /api/business-services).</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK | 404</div><pre><code>{
-  &quot;id&quot;: 1,
-  &quot;code&quot;: &quot;BS-001&quot;,
-  &quot;name&quot;: &quot;Online Payment&quot;,
-  &quot;status&quot;: &quot;ACTIVE&quot;
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;BS-001&quot;</span>,
+  <span class="jk">&quot;name&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/business-services/{id}</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Deletes a business service (unmaps linked assets automatically).</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
-      <div class="empty-res">Returns <strong>204 No Content | 404</strong></div>
-    </div>
-    <h3 class="group-title">C. Dependencies, Risk &amp; Exposure, Lifecycle &amp; Governance (Tabs 3, 4 &amp; 5)</h3>
-    <div class="ep-card">
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
+    <h3 class="section-heading">C. Dependencies, Risk &amp; Exposure, Lifecycle &amp; Governance (Tabs 3, 4 &amp; 5)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/dependencies</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Tab 3 — Lists formal Business Service -&gt; Supporting Asset dependency rows.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>businessServiceId / assetId / criticality</code></td><td>query</td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Optional filters</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>[
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>businessServiceId / assetId / criticality</code></td><td><span class='in-tag'>query</span></td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Optional filters</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
   {
-    &quot;id&quot;: 1,
-    &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
-    &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
-    &quot;assetCode&quot;: &quot;AST-1002&quot;,
-    &quot;assetName&quot;: &quot;Payment API&quot;,
-    &quot;relationship&quot;: &quot;Processes transactions&quot;,
-    &quot;criticality&quot;: &quot;CRITICAL&quot;,
-    &quot;validated&quot;: true
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;businessServiceCode&quot;</span>: <span class="js">&quot;BS-001&quot;</span>,
+    <span class="jk">&quot;businessServiceName&quot;</span>: <span class="js">&quot;Online Payment&quot;</span>,
+    <span class="jk">&quot;assetCode&quot;</span>: <span class="js">&quot;AST-1002&quot;</span>,
+    <span class="jk">&quot;assetName&quot;</span>: <span class="js">&quot;Payment API&quot;</span>,
+    <span class="jk">&quot;relationship&quot;</span>: <span class="js">&quot;Processes transactions&quot;</span>,
+    <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+    <span class="jk">&quot;validated&quot;</span>: <span class="jb">true</span>
   }
 ]</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/assets/dependencies</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Tab 3 — Links a Business Service to a Supporting Asset (returns 409 if already linked).</div>
       
-      <div class="code-grid two-col"><div class="code-box"><div class="code-title">Request Body (JSON)</div><pre><code>{
-  &quot;businessServiceId&quot;: 1,
-  &quot;assetId&quot;: 2,
-  &quot;relationship&quot;: &quot;Processes transactions&quot;,
-  &quot;criticality&quot;: &quot;CRITICAL&quot;,
-  &quot;validated&quot;: true
-}</code></pre></div><div class="code-box"><div class="code-title">Response · 201 Created | 409 Conflict</div><pre><code>{
-  &quot;id&quot;: 1,
-  &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
-  &quot;assetCode&quot;: &quot;AST-1002&quot;,
-  &quot;relationship&quot;: &quot;Processes transactions&quot;,
-  &quot;criticality&quot;: &quot;CRITICAL&quot;
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;businessServiceId&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;assetId&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;relationship&quot;</span>: <span class="js">&quot;Processes transactions&quot;</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+  <span class="jk">&quot;validated&quot;</span>: <span class="jb">true</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 409 Conflict</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;businessServiceCode&quot;</span>: <span class="js">&quot;BS-001&quot;</span>,
+  <span class="jk">&quot;assetCode&quot;</span>: <span class="js">&quot;AST-1002&quot;</span>,
+  <span class="jk">&quot;relationship&quot;</span>: <span class="js">&quot;Processes transactions&quot;</span>,
+  <span class="jk">&quot;criticality&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/assets/dependencies/{id}</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Tab 3 — Removes a dependency link.</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Dependency ID</td></tr></tbody></table>
-      <div class="empty-res">Returns <strong>204 No Content | 404</strong></div>
-    </div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Dependency ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/exposure</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Tab 4 — Asset Risk &amp; Exposure table, pre-sorted by business priority (CRITICAL -&gt; LOW).</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>priority / q</code></td><td>query</td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Filter by priority or search text</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>[
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>priority / q</code></td><td><span class='in-tag'>query</span></td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Filter by priority or search text</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
   {
-    &quot;assetId&quot;: 1,
-    &quot;assetCode&quot;: &quot;AST-1001&quot;,
-    &quot;assetName&quot;: &quot;API-Payment-Srv&quot;,
-    &quot;findingHighlight&quot;: &quot;CVE-2024-3888&quot;,
-    &quot;technicalExposure&quot;: &quot;Internet-facing · Confidential · CRITICAL CVE&quot;,
-    &quot;businessContext&quot;: &quot;Online Payment · PRODUCTION&quot;,
-    &quot;priority&quot;: &quot;CRITICAL&quot;,
-    &quot;openCveCount&quot;: 3
+    <span class="jk">&quot;assetId&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;assetCode&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+    <span class="jk">&quot;assetName&quot;</span>: <span class="js">&quot;API-Payment-Srv&quot;</span>,
+    <span class="jk">&quot;findingHighlight&quot;</span>: <span class="js">&quot;CVE-2024-3888&quot;</span>,
+    <span class="jk">&quot;technicalExposure&quot;</span>: <span class="js">&quot;Internet-facing · Confidential · CRITICAL CVE&quot;</span>,
+    <span class="jk">&quot;businessContext&quot;</span>: <span class="js">&quot;Online Payment · PRODUCTION&quot;</span>,
+    <span class="jk">&quot;priority&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+    <span class="jk">&quot;openCveCount&quot;</span>: <span class="jn">3</span>
   }
 ]</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/assets/governance</code></div>
         <span class="pill pill-read">READ</span>
       </div>
       <div class="ep-desc">Tab 5 — ISO-27001-A.8.1 Lifecycle stage counts + Governance Checklist progress bars.</div>
       
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK</div><pre><code>{
-  &quot;policyReference&quot;: &quot;ISO-27001-A.8.1&quot;,
-  &quot;lifecycleStages&quot;: [
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;policyReference&quot;</span>: <span class="js">&quot;ISO-27001-A.8.1&quot;</span>,
+  <span class="jk">&quot;lifecycleStages&quot;</span>: [
     {
-      &quot;stage&quot;: &quot;IN_SERVICE&quot;,
-      &quot;label&quot;: &quot;In Service&quot;,
-      &quot;description&quot;: &quot;Classification &amp; control baseline maintained&quot;,
-      &quot;assetCount&quot;: 195
+      <span class="jk">&quot;stage&quot;</span>: <span class="js">&quot;IN_SERVICE&quot;</span>,
+      <span class="jk">&quot;label&quot;</span>: <span class="js">&quot;In Service&quot;</span>,
+      <span class="jk">&quot;description&quot;</span>: &quot;Classification &amp; control baseline maintained&quot;,
+      <span class="jk">&quot;assetCount&quot;</span>: <span class="jn">195</span>
     }
   ],
-  &quot;checklist&quot;: {
-    &quot;ownershipAssigned&quot;: {
-      &quot;count&quot;: 236,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 95
+  <span class="jk">&quot;checklist&quot;</span>: {
+    <span class="jk">&quot;ownershipAssigned&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">236</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">95</span>
     },
-    &quot;businessServiceMapped&quot;: {
-      &quot;count&quot;: 211,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 85
+    <span class="jk">&quot;businessServiceMapped&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">211</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">85</span>
     },
-    &quot;dataClassificationApplied&quot;: {
-      &quot;count&quot;: 216,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 87
+    <span class="jk">&quot;dataClassificationApplied&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">216</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">87</span>
     },
-    &quot;inventoryReviewedAttested&quot;: {
-      &quot;count&quot;: 189,
-      &quot;total&quot;: 248,
-      &quot;percentage&quot;: 76
+    <span class="jk">&quot;inventoryReviewedAttested&quot;</span>: {
+      <span class="jk">&quot;count&quot;</span>: <span class="jn">189</span>,
+      <span class="jk">&quot;total&quot;</span>: <span class="jn">248</span>,
+      <span class="jk">&quot;percentage&quot;</span>: <span class="jn">76</span>
     }
   }
 }</code></pre></div></div>
-    </div>
+    </article>
     
-    <div class="ep-card">
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
       <div class="ep-top">
         <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/assets/{id}/attest</code></div>
         <span class="pill pill-write">WRITE</span>
       </div>
       <div class="ep-desc">Tab 5 — Marks an asset as reviewed today (sets lastReviewedAt = now, reviewCurrent = true).</div>
-      <table class="mini-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
-      <div class="code-grid"><div class="code-box"><div class="code-title">Response · 200 OK | 404</div><pre><code>{
-  &quot;id&quot;: 1,
-  &quot;code&quot;: &quot;AST-1001&quot;,
-  &quot;lastReviewedAt&quot;: &quot;2026-12-09T15:35:00Z&quot;,
-  &quot;reviewCurrent&quot;: true
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+  <span class="jk">&quot;lastReviewedAt&quot;</span>: <span class="js">&quot;2026-12-09T15:<span class="jn">35</span>:<span class="jn">00</span>Z&quot;</span>,
+  <span class="jk">&quot;reviewCurrent&quot;</span>: <span class="jb">true</span>
 }</code></pre></div></div>
-    </div>
+    </article>
     
 
-      <h3 class="group-title">Dropdown &amp; Enum Values</h3>
+      <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
       <div class="enum-grid"><div class="enum-card"><div class="enum-name">AssetType (Dropdown)</div><div class="enum-vals"><span class=chip>SERVER_CLOUD</span><span class=chip>WEB_API_APP</span><span class=chip>CORPORATE_ENDPOINT</span><span class=chip>NETWORK_FIREWALL</span><span class=chip>MANAGED_DATABASE</span></div></div><div class="enum-card"><div class="enum-name">CriticalityTier (Dropdown)</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">AssetStatus (Dropdown)</div><div class="enum-vals"><span class=chip>ACTIVE</span><span class=chip>MAINTENANCE</span><span class=chip>PLANNED</span><span class=chip>UNDER_REVIEW</span><span class=chip>RETIRED</span></div></div><div class="enum-card"><div class="enum-name">AssetEnvironment (Dropdown)</div><div class="enum-vals"><span class=chip>PRODUCTION</span><span class=chip>STAGING</span><span class=chip>DEVELOPMENT</span><span class=chip>DR</span><span class=chip>CORPORATE</span></div></div><div class="enum-card"><div class="enum-name">DataClassification (Dropdown)</div><div class="enum-vals"><span class=chip>PUBLIC</span><span class=chip>INTERNAL</span><span class=chip>INTERNAL_RESTRICTED</span><span class=chip>CONFIDENTIAL</span><span class=chip>HIGHLY_CONFIDENTIAL_PII</span><span class=chip>RESTRICTED_PCI_DSS</span></div></div><div class="enum-card"><div class="enum-name">LifecycleStage</div><div class="enum-vals"><span class=chip>REQUESTED_PLANNED</span><span class=chip>ACQUIRED_PROVISIONED</span><span class=chip>IN_SERVICE</span><span class=chip>UNDER_REVIEW_MAINTENANCE</span><span class=chip>RETIRED_DISPOSED</span></div></div><div class="enum-card"><div class="enum-name">CveSeverity</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span><span class=chip>NONE</span></div></div><div class="enum-card"><div class="enum-name">ServiceStatus</div><div class="enum-vals"><span class=chip>ACTIVE</span><span class=chip>DEGRADED</span><span class=chip>PLANNED</span><span class=chip>RETIRED</span></div></div></div>
     </section>
     
 
-  <div class="doc-signoff">Mohamed Shosha</div>
 </body>
 </html>
