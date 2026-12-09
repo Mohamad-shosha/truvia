@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>TRUVIA (NextRisk AI) — GRC Backend API Integration Guide</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .cover {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #14b8a6 100%);
+    color: #ffffff;
+    padding: 28px 30px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+  }
+  .cover h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.3px; }
+  .cover p { margin: 0 0 14px; opacity: 0.92; font-size: 12.5px; }
+  .cover-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10.5px; }
+  .cover-pill { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .info-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; }
+  .info-card h3 { margin: 0 0 6px; font-size: 12px; color: #0f766e; }
+  h2 { margin: 0 0 4px; font-size: 16px; color: #064e3b; }
+  h3 { margin: 14px 0 6px; font-size: 12.5px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+  code { font-family: Consolas, 'Cascadia Code', monospace; font-size: 10px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; color: #0f172a; }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 11px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 4px 0 0;
+    font-size: 9.2px;
+    line-height: 1.38;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  .module-section { margin-top: 18px; page-break-before: auto; }
+  .module-banner {
+    display: flex; justify-content: space-between; gap: 16px;
+    background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669;
+    padding: 12px 14px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .module-desc { margin: 4px 0 0; color: #334155; }
+  .module-meta { font-size: 10px; white-space: nowrap; text-align: right; color: #065f46; }
+  .rbac-box {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+    padding: 8px 12px; font-size: 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .param-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10px; }
+  .param-table th, .param-table td { border: 1px solid #e2e8f0; padding: 5px 7px; text-align: left; vertical-align: top; }
+  .param-table th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  .req { color: #b91c1c; font-weight: 600; }
+  .opt { color: #64748b; }
+  .endpoint-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .endpoint-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .endpoint-route { display: flex; align-items: center; gap: 8px; }
+  .method { font-weight: 700; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-family: Consolas, monospace; }
+  .path { font-size: 11px; font-weight: 600; background: #f8fafc; padding: 2px 6px; }
+  .access-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .access-read { background: #e0f2fe; color: #0369a1; }
+  .access-write { background: #fef3c7; color: #92400e; }
+  .endpoint-summary { font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+  .code-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+  .code-label { font-size: 9.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; }
+  .muted { color: #64748b; margin: 4px 0; font-size: 10px; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <h1>TRUVIA (NextRisk AI) — GRC Backend API Integration Guide</h1>
+    <p>Living Frontend-to-Backend REST API Reference (Updated per GRC Feature Branch)</p>
+    <div class="cover-meta">
+      <span class="cover-pill">Version: v1.0.0</span>
+      <span class="cover-pill">Updated: 2026-12-09</span>
+      <span class="cover-pill">Base URL: http://localhost:8080</span>
+      <span class="cover-pill">Documented Modules: 1</span>
+      <span class="cover-pill">Total Endpoints: 18</span>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Authentication &amp; Headers</h3>
+      <p>Every endpoint requires a valid JWT access token obtained from <code>POST /api/auth/login</code>:</p>
+      <pre><code>Authorization: Bearer &lt;accessToken&gt;
+Content-Type: application/json</code></pre>
+    </div>
+    <div class="info-card">
+      <h3>Standard Error Envelope (4xx / 5xx)</h3>
+      <pre><code>{
+  &quot;timestamp&quot;: &quot;2026-12-09T15:30:00Z&quot;,
+  &quot;status&quot;: 400,
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Validation failed&quot;,
+  &quot;path&quot;: &quot;/api/assets&quot;,
+  &quot;fieldErrors&quot;: [
+    {
+      &quot;field&quot;: &quot;name&quot;,
+      &quot;message&quot;: &quot;Asset name is required&quot;
+    }
+  ]
+}</code></pre>
+    </div>
+  </div>
+
+  <h3>Dynamic Changelog (Per Completed Feature Branch)</h3>
+  <table class="param-table">
+    <thead><tr><th>Version</th><th>Date</th><th>Branch</th><th>Module</th><th>Changes</th></tr></thead>
+    <tbody><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><code>feature/grc-assets-business-services</code></td><td>Assets &amp; Business Services</td><td>Added 18 REST endpoints for Enterprise Asset Inventory, Business Service Catalogue, Service-Asset Dependencies, Risk &amp; Exposure Overview, Lifecycle &amp; Governance (ISO-27001-A.8.1), and CSV Export.</td></tr></tbody>
+  </table>
+
+  
+    <section class="module-section">
+      <div class="module-banner">
+        <div>
+          <h2>1. Assets &amp; Business Services</h2>
+          <p class="module-desc">Centralized enterprise asset inventory, business service catalogue, formal service-to-asset dependency mappings, risk &amp; exposure prioritization, lifecycle &amp; governance checklist (ISO-27001-A.8.1), and CSV inventory export.</p>
+        </div>
+        <div class="module-meta">
+          <div><strong>Branch:</strong> <code>feature/grc-assets-business-services</code></div>
+          <div><strong>Migration:</strong> <code>V9__assets_and_business_services.sql</code></div>
+          <div><strong>Endpoints:</strong> 18</div>
+        </div>
+      </div>
+
+      <div class="rbac-box">
+        <div><strong>READ Roles:</strong> <code>ROLE_ADMIN, ROLE_CISO, ROLE_GRC_ANALYST, ROLE_SOC_ANALYST, ROLE_PENTESTER, ROLE_IT_MANAGER, ROLE_EXEC_MGMT</code></div>
+        <div><strong>WRITE Roles:</strong> <code>ROLE_ADMIN, ROLE_CISO, ROLE_GRC_ANALYST, ROLE_IT_MANAGER</code></div>
+      </div>
+
+      <h3>Enum Values Reference</h3>
+      <table class="param-table">
+        <thead><tr><th>Enum</th><th>Allowed Values</th></tr></thead>
+        <tbody><tr><td><code>AssetType</code></td><td><code>SERVER_CLOUD, WEB_API_APP, CORPORATE_ENDPOINT, NETWORK_FIREWALL, MANAGED_DATABASE</code></td></tr><tr><td><code>AssetStatus</code></td><td><code>ACTIVE, MAINTENANCE, PLANNED, UNDER_REVIEW, RETIRED</code></td></tr><tr><td><code>LifecycleStage</code></td><td><code>REQUESTED_PLANNED, ACQUIRED_PROVISIONED, IN_SERVICE, UNDER_REVIEW_MAINTENANCE, RETIRED_DISPOSED</code></td></tr><tr><td><code>CriticalityTier</code></td><td><code>CRITICAL, HIGH, MEDIUM, LOW</code></td></tr><tr><td><code>DataClassification</code></td><td><code>PUBLIC, INTERNAL, INTERNAL_RESTRICTED, CONFIDENTIAL, HIGHLY_CONFIDENTIAL_PII, RESTRICTED_PCI_DSS</code></td></tr><tr><td><code>AssetEnvironment</code></td><td><code>PRODUCTION, STAGING, DEVELOPMENT, DR, CORPORATE</code></td></tr><tr><td><code>CveSeverity</code></td><td><code>CRITICAL, HIGH, MEDIUM, LOW, NONE</code></td></tr><tr><td><code>ServiceStatus</code></td><td><code>ACTIVE, DEGRADED, PLANNED, RETIRED</code></td></tr></tbody>
+      </table>
+
+      <h3>Endpoints</h3>
+      
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/overview</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Get Asset Inventory KPIs, Type Distribution, Criticality &amp; Governance Summary</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>{
+  &quot;totalAssets&quot;: 248,
+  &quot;criticalAssets&quot;: 32,
+  &quot;internetFacingAssets&quot;: 46,
+  &quot;unmanagedAssets&quot;: 12,
+  &quot;businessServicesCount&quot;: 18,
+  &quot;openCveAssets&quot;: 57,
+  &quot;distributionByType&quot;: [
+    {
+      &quot;type&quot;: &quot;SERVER_CLOUD&quot;,
+      &quot;label&quot;: &quot;Servers &amp; Cloud Hosts&quot;,
+      &quot;count&quot;: 72,
+      &quot;percentage&quot;: 29
+    },
+    {
+      &quot;type&quot;: &quot;WEB_API_APP&quot;,
+      &quot;label&quot;: &quot;Web &amp; API Applications&quot;,
+      &quot;count&quot;: 55,
+      &quot;percentage&quot;: 22
+    },
+    {
+      &quot;type&quot;: &quot;CORPORATE_ENDPOINT&quot;,
+      &quot;label&quot;: &quot;Corporate Endpoints&quot;,
+      &quot;count&quot;: 47,
+      &quot;percentage&quot;: 19
+    },
+    {
+      &quot;type&quot;: &quot;NETWORK_FIREWALL&quot;,
+      &quot;label&quot;: &quot;Network &amp; Firewalls&quot;,
+      &quot;count&quot;: 42,
+      &quot;percentage&quot;: 17
+    },
+    {
+      &quot;type&quot;: &quot;MANAGED_DATABASE&quot;,
+      &quot;label&quot;: &quot;Managed Databases&quot;,
+      &quot;count&quot;: 32,
+      &quot;percentage&quot;: 13
+    }
+  ],
+  &quot;byCriticality&quot;: {
+    &quot;CRITICAL&quot;: 32,
+    &quot;HIGH&quot;: 67,
+    &quot;MEDIUM&quot;: 91,
+    &quot;LOW&quot;: 58
+  },
+  &quot;governance&quot;: {
+    &quot;ownershipAssigned&quot;: {
+      &quot;count&quot;: 236,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 95
+    },
+    &quot;dataClassificationApplied&quot;: {
+      &quot;count&quot;: 216,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 87
+    },
+    &quot;inventoryReviewedAttested&quot;: {
+      &quot;count&quot;: 188,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 76
+    },
+    &quot;businessServiceMapped&quot;: {
+      &quot;count&quot;: 211,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 85
+    }
+  }
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">List Assets (Paginated &amp; Filtered for Asset Inventory Table)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>q</code></td><td>query</td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search by code, name, owner, department, hostname/IP, category, location, or service name</td></tr><tr><td><code>type</code></td><td>query</td><td><code>AssetType</code></td><td><span class="opt">Optional</span></td><td>Filter by asset type</td></tr><tr><td><code>criticality</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by business criticality tier</td></tr><tr><td><code>environment</code></td><td>query</td><td><code>AssetEnvironment</code></td><td><span class="opt">Optional</span></td><td>Filter by environment</td></tr><tr><td><code>status</code></td><td>query</td><td><code>AssetStatus</code></td><td><span class="opt">Optional</span></td><td>Filter by asset status</td></tr><tr><td><code>businessServiceId</code></td><td>query</td><td><code>long</code></td><td><span class="opt">Optional</span></td><td>Filter by mapped business service ID</td></tr><tr><td><code>internetFacing</code></td><td>query</td><td><code>boolean</code></td><td><span class="opt">Optional</span></td><td>true = Internet-facing, false = Internal Only</td></tr><tr><td><code>unmanaged</code></td><td>query</td><td><code>boolean</code></td><td><span class="opt">Optional</span></td><td>true = Unmanaged assets missing EDR/CMDB</td></tr><tr><td><code>page</code></td><td>query</td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Zero-based page index (default: 0)</td></tr><tr><td><code>size</code></td><td>query</td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Page size 1..100 (default: 20)</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>{
+  &quot;content&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;code&quot;: &quot;AST-1001&quot;,
+      &quot;name&quot;: &quot;Public Web Application&quot;,
+      &quot;assetType&quot;: &quot;WEB_API_APP&quot;,
+      &quot;assetTypeLabel&quot;: &quot;Web &amp; API Applications&quot;,
+      &quot;category&quot;: &quot;Application (Cloud)&quot;,
+      &quot;status&quot;: &quot;ACTIVE&quot;,
+      &quot;lifecycleStage&quot;: &quot;IN_SERVICE&quot;,
+      &quot;lifecycleStageLabel&quot;: &quot;In Service&quot;,
+      &quot;owner&quot;: &quot;Sarah Jenkins&quot;,
+      &quot;department&quot;: &quot;SecOps&quot;,
+      &quot;location&quot;: &quot;AWS us-east-1&quot;,
+      &quot;valuationUsd&quot;: 1200000.0,
+      &quot;criticality&quot;: &quot;CRITICAL&quot;,
+      &quot;criticalityLabel&quot;: &quot;Critical (Tier 1)&quot;,
+      &quot;businessServiceId&quot;: 1,
+      &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
+      &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
+      &quot;dataClassification&quot;: &quot;CONFIDENTIAL&quot;,
+      &quot;dataClassificationLabel&quot;: &quot;Confidential&quot;,
+      &quot;environment&quot;: &quot;PRODUCTION&quot;,
+      &quot;hostnameOrIp&quot;: &quot;app.truvia.sec / 54.210.88.19&quot;,
+      &quot;internetFacing&quot;: true,
+      &quot;managed&quot;: true,
+      &quot;monitoringTool&quot;: &quot;Datadog&quot;,
+      &quot;description&quot;: &quot;Public customer web application gateway.&quot;,
+      &quot;openCveCount&quot;: 3,
+      &quot;highestCveSeverity&quot;: &quot;HIGH&quot;,
+      &quot;exposureSummary&quot;: &quot;CVE-2024-38112&quot;,
+      &quot;lastReviewedAt&quot;: &quot;2026-12-09T15:00:00Z&quot;,
+      &quot;reviewCurrent&quot;: true,
+      &quot;sample&quot;: false,
+      &quot;createdBy&quot;: &quot;Platform Administrator&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-09T14:00:00Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-09T15:00:00Z&quot;
+    }
+  ],
+  &quot;page&quot;: 0,
+  &quot;size&quot;: 20,
+  &quot;totalElements&quot;: 1,
+  &quot;totalPages&quot;: 1
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/{id}</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Get Full Asset Details (View Asset Modal) + Linked Dependencies</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK | 404 Not Found)</div><pre><code>{
+  &quot;asset&quot;: {
+    &quot;id&quot;: 1,
+    &quot;code&quot;: &quot;AST-1001&quot;,
+    &quot;name&quot;: &quot;Public Web Application&quot;,
+    &quot;assetType&quot;: &quot;WEB_API_APP&quot;,
+    &quot;criticality&quot;: &quot;CRITICAL&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;location&quot;: &quot;AWS us-east-1&quot;,
+    &quot;valuationUsd&quot;: 1200000.0,
+    &quot;hostnameOrIp&quot;: &quot;app.truvia.sec / 54.210.88.19&quot;,
+    &quot;internetFacing&quot;: true,
+    &quot;openCveCount&quot;: 3,
+    &quot;highestCveSeverity&quot;: &quot;HIGH&quot;,
+    &quot;exposureSummary&quot;: &quot;CVE-2024-38112&quot;
+  },
+  &quot;dependencies&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;businessServiceId&quot;: 1,
+      &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
+      &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
+      &quot;assetId&quot;: 1,
+      &quot;assetCode&quot;: &quot;AST-1001&quot;,
+      &quot;assetName&quot;: &quot;Public Web Application&quot;,
+      &quot;relationship&quot;: &quot;Processes customer web checkout&quot;,
+      &quot;criticality&quot;: &quot;CRITICAL&quot;,
+      &quot;validated&quot;: true
+    }
+  ]
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span>
+          <code class="path">/api/assets</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Register New Asset (Auto-generates AST-xxxx Code)</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Request Body (application/json)</div><pre><code>{
+  &quot;name&quot;: &quot;Auth-Token-Broker-Prod&quot;,
+  &quot;assetType&quot;: &quot;SERVER_CLOUD&quot;,
+  &quot;category&quot;: &quot;Identity Management&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;lifecycleStage&quot;: &quot;IN_SERVICE&quot;,
+  &quot;owner&quot;: &quot;Jane Doe (Security Lead)&quot;,
+  &quot;department&quot;: &quot;Infrastructure &amp; Core Sec&quot;,
+  &quot;location&quot;: &quot;AWS us-east-2&quot;,
+  &quot;valuationUsd&quot;: 1500000,
+  &quot;criticality&quot;: &quot;MEDIUM&quot;,
+  &quot;businessServiceId&quot;: 1,
+  &quot;dataClassification&quot;: &quot;CONFIDENTIAL&quot;,
+  &quot;environment&quot;: &quot;PRODUCTION&quot;,
+  &quot;hostnameOrIp&quot;: &quot;auth-broker.int.truvia.net&quot;,
+  &quot;internetFacing&quot;: false,
+  &quot;managed&quot;: true,
+  &quot;monitoringTool&quot;: &quot;Datadog&quot;,
+  &quot;description&quot;: &quot;Issues and validates internal OAuth2 tokens.&quot;,
+  &quot;openCveCount&quot;: 0,
+  &quot;highestCveSeverity&quot;: &quot;NONE&quot;,
+  &quot;exposureSummary&quot;: null
+}</code></pre></div><div class="code-col"><div class="code-label">Response (201 Created | 400 Bad Request | 403 Forbidden)</div><pre><code>{
+  &quot;id&quot;: 2,
+  &quot;code&quot;: &quot;AST-1002&quot;,
+  &quot;name&quot;: &quot;Auth-Token-Broker-Prod&quot;,
+  &quot;assetType&quot;: &quot;SERVER_CLOUD&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;criticality&quot;: &quot;MEDIUM&quot;,
+  &quot;internetFacing&quot;: false,
+  &quot;reviewCurrent&quot;: false
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#b45309;background:#fef3c7;">PUT</span>
+          <code class="path">/api/assets/{id}</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Update Existing Asset (Edit Asset Modal)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Request Body (application/json)</div><pre><code>{
+  &quot;name&quot;: &quot;Public Web Application v2&quot;,
+  &quot;assetType&quot;: &quot;WEB_API_APP&quot;,
+  &quot;category&quot;: &quot;Cloud Application (Web)&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;lifecycleStage&quot;: &quot;IN_SERVICE&quot;,
+  &quot;owner&quot;: &quot;Sarah Jenkins&quot;,
+  &quot;department&quot;: &quot;SecOps &amp; Digital Channels&quot;,
+  &quot;location&quot;: &quot;AWS us-east-1 (N. Virginia)&quot;,
+  &quot;valuationUsd&quot;: 1250000,
+  &quot;criticality&quot;: &quot;CRITICAL&quot;,
+  &quot;businessServiceId&quot;: 1,
+  &quot;dataClassification&quot;: &quot;CONFIDENTIAL&quot;,
+  &quot;environment&quot;: &quot;PRODUCTION&quot;,
+  &quot;hostnameOrIp&quot;: &quot;app.truvia.sec / 54.210.88.19&quot;,
+  &quot;internetFacing&quot;: true,
+  &quot;managed&quot;: true,
+  &quot;monitoringTool&quot;: &quot;Datadog&quot;,
+  &quot;description&quot;: &quot;Updated production web portal.&quot;,
+  &quot;openCveCount&quot;: 1,
+  &quot;highestCveSeverity&quot;: &quot;MEDIUM&quot;,
+  &quot;exposureSummary&quot;: &quot;CVE-2024-38112 patched; 1 medium remaining&quot;
+}</code></pre></div><div class="code-col"><div class="code-label">Response (200 OK | 400 Bad Request | 404 Not Found)</div><pre><code>{
+  &quot;id&quot;: 1,
+  &quot;code&quot;: &quot;AST-1001&quot;,
+  &quot;name&quot;: &quot;Public Web Application v2&quot;,
+  &quot;updatedAt&quot;: &quot;2026-12-09T15:30:00Z&quot;
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span>
+          <code class="path">/api/assets/{id}/attest</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Attest Asset Inventory Review (Updates lastReviewedAt &amp; Governance Checklist)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK | 404 Not Found)</div><pre><code>{
+  &quot;id&quot;: 1,
+  &quot;code&quot;: &quot;AST-1001&quot;,
+  &quot;lastReviewedAt&quot;: &quot;2026-12-09T15:35:00Z&quot;,
+  &quot;reviewCurrent&quot;: true
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span>
+          <code class="path">/api/assets/{id}</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Delete an Asset</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Asset ID</td></tr></tbody></table>
+      <p class="muted"><strong>Response:</strong> 204 No Content | 404 Not Found (empty body)</p>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/export</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Export Asset Inventory as CSV (UTF-8 BOM, Formula-Injection Safe)</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK (text/csv attachment))</div><pre><code>Code,Name,Type,Category,Location,Business Service,Owner,Department,Status,...</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/business-services</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">List Business Service Catalogue (with supportingAssetsCount)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>criticality</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by criticality tier</td></tr><tr><td><code>status</code></td><td>query</td><td><code>ServiceStatus</code></td><td><span class="opt">Optional</span></td><td>Filter by service status</td></tr><tr><td><code>q</code></td><td>query</td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search by code, name, businessUnit, or owner</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>[
+  {
+    &quot;id&quot;: 1,
+    &quot;code&quot;: &quot;BS-001&quot;,
+    &quot;name&quot;: &quot;Online Payment&quot;,
+    &quot;businessUnit&quot;: &quot;Digital Channels&quot;,
+    &quot;owner&quot;: &quot;Head of Digital Payments&quot;,
+    &quot;criticality&quot;: &quot;CRITICAL&quot;,
+    &quot;criticalityLabel&quot;: &quot;Critical (Tier 1)&quot;,
+    &quot;availabilityTarget&quot;: &quot;24/7&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;description&quot;: &quot;Processes customer payments and transaction authorization across digital channels.&quot;,
+    &quot;supportingAssetsCount&quot;: 4,
+    &quot;sample&quot;: false,
+    &quot;createdBy&quot;: &quot;Platform Administrator&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-09T14:00:00Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-09T14:00:00Z&quot;
+  }
+]</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/business-services/{id}</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Get Single Business Service with Supporting Assets &amp; Formal Dependencies</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK | 404 Not Found)</div><pre><code>{
+  &quot;service&quot;: {
+    &quot;id&quot;: 1,
+    &quot;code&quot;: &quot;BS-001&quot;,
+    &quot;name&quot;: &quot;Online Payment&quot;,
+    &quot;supportingAssetsCount&quot;: 4
+  },
+  &quot;supportingAssets&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;code&quot;: &quot;AST-1001&quot;,
+      &quot;name&quot;: &quot;Public Web Application&quot;
+    }
+  ],
+  &quot;dependencies&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
+      &quot;assetCode&quot;: &quot;AST-1001&quot;,
+      &quot;relationship&quot;: &quot;Processes transactions&quot;
+    }
+  ]
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span>
+          <code class="path">/api/business-services</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Create Business Service (Create Business Service Modal — Auto-generates BS-xxx)</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Request Body (application/json)</div><pre><code>{
+  &quot;name&quot;: &quot;Automated Claims Clearing&quot;,
+  &quot;businessUnit&quot;: &quot;Merchant Settlements&quot;,
+  &quot;owner&quot;: &quot;Victoria Sterling (VP Product)&quot;,
+  &quot;criticality&quot;: &quot;HIGH&quot;,
+  &quot;availabilityTarget&quot;: &quot;99.99% Uptime, RTO &lt; 1h&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;description&quot;: &quot;Handles automated merchant settlement clearing and regulatory reconciliation.&quot;
+}</code></pre></div><div class="code-col"><div class="code-label">Response (201 Created | 400 Bad Request | 403 Forbidden)</div><pre><code>{
+  &quot;id&quot;: 2,
+  &quot;code&quot;: &quot;BS-002&quot;,
+  &quot;name&quot;: &quot;Automated Claims Clearing&quot;,
+  &quot;businessUnit&quot;: &quot;Merchant Settlements&quot;,
+  &quot;owner&quot;: &quot;Victoria Sterling (VP Product)&quot;,
+  &quot;criticality&quot;: &quot;HIGH&quot;,
+  &quot;availabilityTarget&quot;: &quot;99.99% Uptime, RTO &lt; 1h&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;supportingAssetsCount&quot;: 0
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#b45309;background:#fef3c7;">PUT</span>
+          <code class="path">/api/business-services/{id}</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Update Existing Business Service</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Request Body (application/json)</div><pre><code>{
+  &quot;name&quot;: &quot;Online Payment&quot;,
+  &quot;businessUnit&quot;: &quot;Digital Channels&quot;,
+  &quot;owner&quot;: &quot;VP Digital Payments&quot;,
+  &quot;criticality&quot;: &quot;CRITICAL&quot;,
+  &quot;availabilityTarget&quot;: &quot;99.99% Uptime, 24/7&quot;,
+  &quot;status&quot;: &quot;ACTIVE&quot;,
+  &quot;description&quot;: &quot;Updated scope description.&quot;
+}</code></pre></div><div class="code-col"><div class="code-label">Response (200 OK | 404 Not Found)</div><pre><code>{
+  &quot;id&quot;: 1,
+  &quot;code&quot;: &quot;BS-001&quot;,
+  &quot;name&quot;: &quot;Online Payment&quot;,
+  &quot;owner&quot;: &quot;VP Digital Payments&quot;
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span>
+          <code class="path">/api/business-services/{id}</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Delete Business Service (Unmaps linked assets &amp; removes its dependencies)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Business Service ID</td></tr></tbody></table>
+      <p class="muted"><strong>Response:</strong> 204 No Content | 404 Not Found (empty body)</p>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/dependencies</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">List Formal Service-to-Asset Dependencies (Service Dependencies Tab)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>businessServiceId</code></td><td>query</td><td><code>long</code></td><td><span class="opt">Optional</span></td><td>Filter by business service ID</td></tr><tr><td><code>assetId</code></td><td>query</td><td><code>long</code></td><td><span class="opt">Optional</span></td><td>Filter by asset ID</td></tr><tr><td><code>criticality</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by dependency criticality</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>[
+  {
+    &quot;id&quot;: 1,
+    &quot;businessServiceId&quot;: 1,
+    &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
+    &quot;businessServiceName&quot;: &quot;Online Payment&quot;,
+    &quot;assetId&quot;: 2,
+    &quot;assetCode&quot;: &quot;AST-1002&quot;,
+    &quot;assetName&quot;: &quot;Payment API&quot;,
+    &quot;assetType&quot;: &quot;WEB_API_APP&quot;,
+    &quot;assetEnvironment&quot;: &quot;PRODUCTION&quot;,
+    &quot;assetInternetFacing&quot;: true,
+    &quot;relationship&quot;: &quot;Processes transactions&quot;,
+    &quot;criticality&quot;: &quot;CRITICAL&quot;,
+    &quot;criticalityLabel&quot;: &quot;Critical (Tier 1)&quot;,
+    &quot;validated&quot;: true,
+    &quot;notes&quot;: &quot;Confirmed via CMDB &amp; architecture review&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-09T14:15:00Z&quot;
+  }
+]</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span>
+          <code class="path">/api/assets/dependencies</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Create Service-to-Asset Dependency Link</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Request Body (application/json)</div><pre><code>{
+  &quot;businessServiceId&quot;: 1,
+  &quot;assetId&quot;: 2,
+  &quot;relationship&quot;: &quot;Processes transactions&quot;,
+  &quot;criticality&quot;: &quot;CRITICAL&quot;,
+  &quot;validated&quot;: true,
+  &quot;notes&quot;: &quot;Confirmed by Payment Architecture team&quot;
+}</code></pre></div><div class="code-col"><div class="code-label">Response (201 Created | 409 Conflict (Duplicate Link))</div><pre><code>{
+  &quot;id&quot;: 1,
+  &quot;businessServiceCode&quot;: &quot;BS-001&quot;,
+  &quot;assetCode&quot;: &quot;AST-1002&quot;,
+  &quot;relationship&quot;: &quot;Processes transactions&quot;,
+  &quot;criticality&quot;: &quot;CRITICAL&quot;,
+  &quot;validated&quot;: true
+}</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span>
+          <code class="path">/api/assets/dependencies/{id}</code>
+        </div>
+        <span class="access-badge access-write">WRITE</span>
+      </div>
+      <div class="endpoint-summary">Remove Service-to-Asset Dependency Link</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td><code>long</code></td><td><span class="req">Required</span></td><td>Dependency ID</td></tr></tbody></table>
+      <p class="muted"><strong>Response:</strong> 204 No Content | 404 Not Found (empty body)</p>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/exposure</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Get Asset Risk &amp; Exposure Overview (Risk &amp; Exposure Tab — Prioritized)</div>
+      <table class="param-table"><thead><tr><th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>priority</code></td><td>query</td><td><code>CriticalityTier</code></td><td><span class="opt">Optional</span></td><td>Filter by computed exposure priority</td></tr><tr><td><code>q</code></td><td>query</td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search by asset name, code, exposure, or business context</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>[
+  {
+    &quot;assetId&quot;: 1,
+    &quot;assetCode&quot;: &quot;AST-1001&quot;,
+    &quot;assetName&quot;: &quot;API-Payment-Srv&quot;,
+    &quot;findingHighlight&quot;: &quot;CVE-2024-3888&quot;,
+    &quot;technicalExposure&quot;: &quot;Internet-facing · Confidential · CRITICAL CVE&quot;,
+    &quot;businessContext&quot;: &quot;Online Payment · PRODUCTION&quot;,
+    &quot;priority&quot;: &quot;CRITICAL&quot;,
+    &quot;internetFacing&quot;: true,
+    &quot;openCveCount&quot;: 3,
+    &quot;highestCveSeverity&quot;: &quot;CRITICAL&quot;
+  }
+]</code></pre></div></div>
+    </div>
+    
+    <div class="endpoint-card">
+      <div class="endpoint-head">
+        <div class="endpoint-route">
+          <span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span>
+          <code class="path">/api/assets/governance</code>
+        </div>
+        <span class="access-badge access-read">READ</span>
+      </div>
+      <div class="endpoint-summary">Get Asset Lifecycle Stages &amp; Governance Checklist (Lifecycle &amp; Governance Tab)</div>
+      <p class="muted">No path or query parameters.</p>
+      <div class="code-grid"><div class="code-col"><div class="code-label">Response (200 OK)</div><pre><code>{
+  &quot;policyReference&quot;: &quot;ISO-27001-A.8.1&quot;,
+  &quot;lifecycleStages&quot;: [
+    {
+      &quot;stage&quot;: &quot;REQUESTED_PLANNED&quot;,
+      &quot;label&quot;: &quot;Requested / Planned&quot;,
+      &quot;description&quot;: &quot;Business need, sponsor and budget recorded&quot;,
+      &quot;assetCount&quot;: 10
+    },
+    {
+      &quot;stage&quot;: &quot;ACQUIRED_PROVISIONED&quot;,
+      &quot;label&quot;: &quot;Acquired / Provisioned&quot;,
+      &quot;description&quot;: &quot;Asset ID, owner, configuration and supplier captured&quot;,
+      &quot;assetCount&quot;: 14
+    },
+    {
+      &quot;stage&quot;: &quot;IN_SERVICE&quot;,
+      &quot;label&quot;: &quot;In Service&quot;,
+      &quot;description&quot;: &quot;Classification, service mapping and control baseline maintained&quot;,
+      &quot;assetCount&quot;: 195
+    },
+    {
+      &quot;stage&quot;: &quot;UNDER_REVIEW_MAINTENANCE&quot;,
+      &quot;label&quot;: &quot;Under Review / Maintenance&quot;,
+      &quot;description&quot;: &quot;Periodic reassessment, patching and ownership validation&quot;,
+      &quot;assetCount&quot;: 21
+    },
+    {
+      &quot;stage&quot;: &quot;RETIRED_DISPOSED&quot;,
+      &quot;label&quot;: &quot;Retired / Disposed&quot;,
+      &quot;description&quot;: &quot;Access revoked, data securely disposed and record retained&quot;,
+      &quot;assetCount&quot;: 8
+    }
+  ],
+  &quot;checklist&quot;: {
+    &quot;ownershipAssigned&quot;: {
+      &quot;count&quot;: 236,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 95
+    },
+    &quot;businessServiceMapped&quot;: {
+      &quot;count&quot;: 211,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 85
+    },
+    &quot;dataClassificationApplied&quot;: {
+      &quot;count&quot;: 216,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 87
+    },
+    &quot;inventoryReviewedAttested&quot;: {
+      &quot;count&quot;: 189,
+      &quot;total&quot;: 248,
+      &quot;percentage&quot;: 76
+    }
+  }
+}</code></pre></div></div>
+    </div>
+    
+    </section>
+    
+</body>
+</html>

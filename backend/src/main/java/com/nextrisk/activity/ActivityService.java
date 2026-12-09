@@ -19,6 +19,12 @@ public class ActivityService {
     public static final String USER_CREATED = "USER_CREATED";
     public static final String USER_STATUS = "USER_STATUS";
     public static final String USER_PASSWORD_RESET = "USER_PASSWORD_RESET";
+    public static final String ASSET_CREATED = "ASSET_CREATED";
+    public static final String ASSET_UPDATED = "ASSET_UPDATED";
+    public static final String ASSET_DELETED = "ASSET_DELETED";
+    public static final String BUSINESS_SERVICE_CREATED = "BUSINESS_SERVICE_CREATED";
+    public static final String BUSINESS_SERVICE_UPDATED = "BUSINESS_SERVICE_UPDATED";
+    public static final String BUSINESS_SERVICE_DELETED = "BUSINESS_SERVICE_DELETED";
 
     private final ActivityEventRepository repository;
 
