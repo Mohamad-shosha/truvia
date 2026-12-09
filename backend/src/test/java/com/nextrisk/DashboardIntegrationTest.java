@@ -68,8 +68,10 @@ class DashboardIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.modules[0].status").value("AVAILABLE"))
                 .andExpect(jsonPath("$.modules[1].key").value("risks"))
                 .andExpect(jsonPath("$.modules[1].status").value("AVAILABLE"))
-                .andExpect(jsonPath("$.modules[2].status").value("PLANNED"))
-                .andExpect(jsonPath("$.modules[2].plannedFor").isNotEmpty());
+                .andExpect(jsonPath("$.modules[2].key").value("compliance"))
+                .andExpect(jsonPath("$.modules[2].status").value("AVAILABLE"))
+                .andExpect(jsonPath("$.modules[3].status").value("PLANNED"))
+                .andExpect(jsonPath("$.modules[3].plannedFor").isNotEmpty());
     }
 
     @Test

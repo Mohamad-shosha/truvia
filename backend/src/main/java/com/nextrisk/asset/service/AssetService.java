@@ -307,7 +307,7 @@ public class AssetService {
                         || e.technicalExposure().toLowerCase(Locale.ROOT).contains(needle)
                         || e.businessContext().toLowerCase(Locale.ROOT).contains(needle))
                 .sorted(Comparator.comparingInt((ExposureItemResponse e) -> e.priority().rank()).reversed()
-                        .thenComparingInt(ExposureItemResponse::openCveCount).reversed()
+                        .thenComparing(Comparator.comparingInt(ExposureItemResponse::openCveCount).reversed())
                         .thenComparing(ExposureItemResponse::assetId))
                 .toList();
     }

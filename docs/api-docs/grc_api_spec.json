@@ -1,7 +1,7 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "lastUpdated": "2026-12-09",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "branch": "feature/grc-compliance-iso-pci",
+      "module": "Compliance (ISO 27001 & PCI-DSS)",
+      "summary": "21 endpoints covering Overview KPIs, Framework & Gap Register, Evidence Upload & Verification, ISO <-> PCI Cross-Mapping Matrix, Open Gaps & Remediation CAP, Audit Readiness Checklist, AI Gap Mapper & CSV Export."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",
@@ -433,6 +440,443 @@
               "requestBody": null,
               "responseStatus": "200 OK | 404",
               "responseBody": { "id": 1, "code": "AST-1001", "lastReviewedAt": "2026-12-09T15:35:00Z", "reviewCurrent": true }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compliance-iso-pci",
+      "name": "Module 2: Compliance (ISO 27001 & PCI-DSS)",
+      "branch": "feature/grc-compliance-iso-pci",
+      "migration": "V10__compliance_iso_pci.sql",
+      "description": "Everything the Compliance (ISO 27001:2022 & PCI-DSS v4.0) page needs: top 6 KPIs, 3 readiness/AI queue cards, 4 tabs, Log Gap / Gap Details / Upload Evidence modals, AI Gap Mapper, and CSV export.",
+      "rbac": {
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, IT_MANAGER, EXEC_MGMT",
+        "write": "ADMIN, CISO, GRC_ANALYST"
+      },
+      "uiMap": [
+        { "ui": "Top 6 KPI Cards + ISO/PCI Readiness + AI Queue", "method": "GET", "path": "/api/compliance/overview" },
+        { "ui": "Button: Run AI Gap Mapper", "method": "POST", "path": "/api/compliance/ai-gap-mapper/run" },
+        { "ui": "Button: Export Report (CSV)", "method": "GET", "path": "/api/compliance/export" },
+        { "ui": "Tab 1: Framework & Gap Register Table + Filters", "method": "GET", "path": "/api/compliance/controls" },
+        { "ui": "Modal: + Log Compliance Gap", "method": "POST", "path": "/api/compliance/controls" },
+        { "ui": "Modal: Compliance Gap Details (Inspect)", "method": "GET", "path": "/api/compliance/controls/{id}" },
+        { "ui": "Modal: Save Control Assessment / Delete", "method": "PUT / DELETE", "path": "/api/compliance/controls/{id}" },
+        { "ui": "Button: + Escalate to CAP Task", "method": "POST", "path": "/api/compliance/controls/{id}/escalate-cap" },
+        { "ui": "Modal: Upload Compliance Evidence (Multipart)", "method": "POST", "path": "/api/compliance/evidence/upload" },
+        { "ui": "Modal: Quick-Add / Verify / Download / Delete Evidence", "method": "POST / PATCH / GET / DELETE", "path": "/api/compliance/controls/{id}/evidence" },
+        { "ui": "Tab 2: ISO <-> PCI Cross-Mapping Matrix", "method": "GET / POST / PUT / DELETE", "path": "/api/compliance/cross-mappings" },
+        { "ui": "Tab 3: Open Gaps & Remediation (CAP) Table", "method": "GET", "path": "/api/compliance/gaps" },
+        { "ui": "Button: Mark Remediated", "method": "POST", "path": "/api/compliance/gaps/{id}/remediate" },
+        { "ui": "Tab 4: External Audit Readiness Checklist", "method": "GET / POST / PATCH / DELETE", "path": "/api/compliance/checklist" }
+      ],
+      "enums": {
+        "ComplianceFramework (Dropdown)": ["ISO_27001_2022", "PCI_DSS_V4"],
+        "ComplianceStatus (Dropdown)": ["COMPLIANT", "PARTIAL", "NON_COMPLIANT"],
+        "GapSeverity (Dropdown)": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        "EvidenceVerificationStatus (Dropdown)": ["VERIFIED", "PENDING_REVIEW", "REJECTED"],
+        "ChecklistCategory": ["PRE_AUDIT_PREPARATION", "EVIDENCE_COMPLETENESS", "TECHNICAL_VALIDATION", "MANAGEMENT_REVIEW"],
+        "ThemeGroup (Auto-inferred)": ["ISO_A5_ORGANIZATIONAL", "ISO_A6_PEOPLE", "ISO_A7_PHYSICAL", "ISO_A8_TECHNOLOGICAL", "PCI_REQ_1_2", "PCI_REQ_3_4", "PCI_REQ_5_6", "PCI_REQ_7_8", "PCI_REQ_9_10", "PCI_REQ_11_12"],
+        "AiAlertType": ["CVE_VIOLATION", "AI_EVIDENCE_ALERT", "AUDIT_MILESTONE"]
+      },
+      "groups": [
+        {
+          "title": "A. Overview, AI Gap Mapper & CSV Export",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/compliance/overview",
+              "summary": "Loads the 6 top KPI cards, ISO 27001 themes readiness, PCI-DSS core requirements, and Audit Readiness & AI Queue.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "overallComplianceScore": 77,
+                "iso27001Score": 86,
+                "isoImplementedCount": 80,
+                "isoTotalCount": 93,
+                "pciDssScore": 68,
+                "pciOpenGapsCount": 9,
+                "openComplianceGaps": 7,
+                "openCriticalGaps": 2,
+                "openHighGaps": 3,
+                "verifiedEvidencePercentage": 88,
+                "pendingReviewEvidenceCount": 6,
+                "activeRemediationCaps": 12,
+                "overdueCapsCount": 3,
+                "onTrackCapsCount": 9,
+                "externalAuditReadinessScore": 75,
+                "isoThemesReadiness": [
+                  { "themeGroup": "ISO_A8_TECHNOLOGICAL", "label": "A.8 Technological", "totalControls": 34, "compliantControls": 25, "readinessPercentage": 74 }
+                ],
+                "pciRequirementsReadiness": [
+                  { "themeGroup": "PCI_REQ_5_6", "label": "Req 5-6 Malware & Secure Dev", "totalControls": 8, "compliantControls": 5, "readinessPercentage": 63 }
+                ],
+                "aiAlerts": [
+                  { "id": 1, "alertType": "CVE_VIOLATION", "severity": "CRITICAL", "title": "[CVE Violation] ISO-A.8.28", "message": "Impacted by CVE-2024-3888 on API-Payment-Srv.", "controlId": 1, "controlCode": "ISO-A.8.28" }
+                ]
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/ai-gap-mapper/run",
+              "summary": "Scans controls and evidence artifacts to regenerate live CVE violation, evidence, and audit milestone alerts.",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "scannedControls": 14,
+                "generatedAlerts": 3,
+                "alerts": [
+                  { "id": 4, "alertType": "CVE_VIOLATION", "severity": "CRITICAL", "title": "[CVE Violation] PCI-Req-6.2", "controlCode": "PCI-Req-6.2" }
+                ]
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/export",
+              "summary": "Downloads the full Compliance Framework & Gap Register as a UTF-8 CSV file.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK (text/csv)",
+              "responseBody": "Control ID,Framework,Title,Domain,Status,Gap Severity,Linked Risk,Linked CVE,Linked Assets,Business Service,CAP Task,Target Closure,Evidence Count,Owner"
+            }
+          ]
+        },
+        {
+          "title": "B. Framework & Gap Register (Tab 1 + Log Gap & Inspect Modals)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/compliance/controls",
+              "summary": "Paginated & filtered list of ISO 27001 and PCI-DSS controls for Tab 1.",
+              "access": "READ",
+              "params": [
+                { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search ID, title, owner, asset, risk, or CVE" },
+                { "name": "status", "in": "query", "type": "ComplianceStatus", "required": false, "desc": "Filter by status dropdown" },
+                { "name": "framework", "in": "query", "type": "ComplianceFramework", "required": false, "desc": "ISO_27001_2022 or PCI_DSS_V4" },
+                { "name": "severity", "in": "query", "type": "GapSeverity", "required": false, "desc": "Filter by priority / gap severity" },
+                { "name": "page / size", "in": "query", "type": "int", "required": false, "desc": "Pagination (default page=0, size=10)" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "content": [
+                  {
+                    "id": 1,
+                    "controlCode": "ISO-A.8.28",
+                    "framework": "ISO_27001_2022",
+                    "frameworkLabel": "ISO 27001:2022",
+                    "title": "Secure Coding Practices",
+                    "domain": "A.8 Technological",
+                    "status": "COMPLIANT",
+                    "severity": "CRITICAL",
+                    "owner": "DevOps Lead",
+                    "linkedRiskCode": "RSK-001",
+                    "linkedCveId": "CVE-2024-3888",
+                    "linkedAssets": "API-Payment-Srv",
+                    "businessServiceName": "Online Checkout & Payment",
+                    "capTaskCode": "CAP-014",
+                    "evidenceCount": 1
+                  }
+                ],
+                "page": 0,
+                "size": 10,
+                "totalElements": 14,
+                "totalPages": 2
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/controls",
+              "summary": "Log New Compliance Gap / Requirement modal (+ Save to Register).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "controlCode": "PCI-Req-11.5",
+                "framework": "PCI_DSS_V4",
+                "title": "File Integrity Monitoring on CDE Servers",
+                "domain": "Req 11: Test Security",
+                "status": "NON_COMPLIANT",
+                "severity": "CRITICAL",
+                "owner": "SecOps Lead",
+                "linkedAssets": "API-Payment-Srv",
+                "businessServiceName": "Online Checkout & Payment",
+                "gapDescription": "FIM alerting is not configured on payment gateway nodes."
+              },
+              "responseStatus": "201 Created | 409 Conflict",
+              "responseBody": {
+                "id": 15,
+                "controlCode": "PCI-Req-11.5",
+                "themeGroup": "PCI_REQ_11_12",
+                "status": "NON_COMPLIANT",
+                "severity": "CRITICAL"
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/controls/{id}",
+              "summary": "Loads Compliance Gap Details modal (control metadata, cross-module traceability, and attached evidence list).",
+              "access": "READ",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": {
+                "control": { "id": 1, "controlCode": "ISO-A.8.28", "status": "COMPLIANT", "capTaskCode": "CAP-014" },
+                "evidence": [
+                  { "id": 10, "artifactName": "SAST_Pipeline_Report_Nov2026.pdf", "verificationStatus": "PENDING_REVIEW", "hasFile": true }
+                ]
+              }
+            },
+            {
+              "method": "PUT",
+              "path": "/api/compliance/controls/{id}",
+              "summary": "Save Control Assessment button in the Compliance Gap Details modal.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": {
+                "controlCode": "ISO-A.8.28",
+                "framework": "ISO_27001_2022",
+                "title": "Secure Coding Practices",
+                "domain": "A.8 Technological",
+                "status": "COMPLIANT",
+                "severity": "CRITICAL",
+                "owner": "DevOps Lead"
+              },
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "controlCode": "ISO-A.8.28", "status": "COMPLIANT" }
+            },
+            {
+              "method": "DELETE",
+              "path": "/api/compliance/controls/{id}",
+              "summary": "Deletes a compliance control and its attached evidence.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/controls/{id}/escalate-cap",
+              "summary": "+ Escalate to CAP Task button — assigns a CAP code (auto CAP-XXX if omitted) and target closure date.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": { "capTaskCode": "CAP-014", "targetClosureDate": "2026-12-25" },
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 2, "controlCode": "PCI-Req-6.2", "capTaskCode": "CAP-014", "targetClosureDate": "2026-12-25" }
+            }
+          ]
+        },
+        {
+          "title": "C. Compliance Evidence (Upload Modal & Gap Details)",
+          "endpoints": [
+            {
+              "method": "POST",
+              "path": "/api/compliance/evidence/upload",
+              "summary": "Upload Compliance Evidence modal (multipart/form-data: PDF, PNG, JPG, CSV up to 25MB).",
+              "access": "WRITE",
+              "params": [
+                { "name": "controlId", "in": "form", "type": "long", "required": true, "desc": "Target control ID" },
+                { "name": "artifactName", "in": "form", "type": "string", "required": true, "desc": "Evidence display name" },
+                { "name": "verificationStatus", "in": "form", "type": "EvidenceVerificationStatus", "required": false, "desc": "VERIFIED | PENDING_REVIEW | REJECTED" },
+                { "name": "file", "in": "form", "type": "file", "required": false, "desc": "Binary file (max 25MB)" }
+              ],
+              "requestBody": null,
+              "responseStatus": "201 Created | 400 | 413",
+              "responseBody": { "id": 11, "controlId": 1, "artifactName": "AES256_KeyRotation_AuditLog_Q4.pdf", "hasFile": true, "verificationStatus": "VERIFIED" }
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/controls/{controlId}/evidence",
+              "summary": "Quick-attach evidence filename inside the Compliance Gap Details modal (+ Add).",
+              "access": "WRITE",
+              "params": [
+                { "name": "controlId", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": { "artifactName": "Audit_Log_Q4.pdf", "verificationStatus": "PENDING_REVIEW" },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 12, "controlId": 1, "artifactName": "Audit_Log_Q4.pdf", "verificationStatus": "PENDING_REVIEW", "hasFile": false }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/controls/{controlId}/evidence",
+              "summary": "Lists all evidence artifacts attached to a control.",
+              "access": "READ",
+              "params": [
+                { "name": "controlId", "in": "path", "type": "long", "required": true, "desc": "Control ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [
+                { "id": 11, "artifactName": "AES256_KeyRotation_AuditLog_Q4.pdf", "verificationStatus": "VERIFIED", "hasFile": true }
+              ]
+            },
+            {
+              "method": "PATCH",
+              "path": "/api/compliance/evidence/{evidenceId}/status",
+              "summary": "Updates evidence verification status (e.g. Pending Review -> Verified).",
+              "access": "WRITE",
+              "params": [
+                { "name": "evidenceId", "in": "path", "type": "long", "required": true, "desc": "Evidence ID" }
+              ],
+              "requestBody": { "verificationStatus": "VERIFIED", "notes": "Reviewed by QSA lead" },
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 12, "verificationStatus": "VERIFIED", "verifiedAt": "2026-12-09T17:10:00Z" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/evidence/{evidenceId}/download",
+              "summary": "Downloads the uploaded binary artifact file for an evidence record.",
+              "access": "READ",
+              "params": [
+                { "name": "evidenceId", "in": "path", "type": "long", "required": true, "desc": "Evidence ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK (binary) | 404",
+              "responseBody": null
+            },
+            {
+              "method": "DELETE",
+              "path": "/api/compliance/evidence/{evidenceId}",
+              "summary": "Removes an evidence artifact.",
+              "access": "WRITE",
+              "params": [
+                { "name": "evidenceId", "in": "path", "type": "long", "required": true, "desc": "Evidence ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            }
+          ]
+        },
+        {
+          "title": "D. Cross-Mapping, Open Gaps (CAP) & Audit Readiness Checklist (Tabs 2, 3 & 4)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/compliance/cross-mappings",
+              "summary": "Tab 2 — ISO 27001:2022 <-> PCI-DSS v4.0 Cross-Mapping Matrix with coverage breakdown.",
+              "access": "READ",
+              "params": [
+                { "name": "coverageStatus / q", "in": "query", "type": "optional", "required": false, "desc": "Filter by status or search text" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "totalMapped": 8,
+                "compliantCount": 3,
+                "partialCount": 4,
+                "nonCompliantCount": 1,
+                "mappingVersion": "2024.4",
+                "items": [
+                  { "id": 1, "isoControlLabel": "ISO-A.8.28 (Secure Coding)", "pciRequirementLabel": "PCI-Req-6.2 & 6.3", "controlObjective": "Prevent injection flaws & enforce secure SDLC", "sharedEvidenceArtifacts": "SAST/DAST Reports, Code Review Logs", "coverageStatus": "PARTIAL" }
+                ]
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/cross-mappings",
+              "summary": "Tab 2 — Creates a new ISO <-> PCI cross-mapping entry (PUT & DELETE also supported at /api/compliance/cross-mappings/{id}).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "isoControlCode": "ISO-A.8.28",
+                "isoControlLabel": "ISO-A.8.28 (Secure Coding)",
+                "pciRequirementLabel": "PCI-Req-6.2 & 6.3",
+                "controlObjective": "Prevent injection flaws & enforce secure SDLC",
+                "sharedEvidenceArtifacts": "SAST/DAST Reports, Code Review Logs, WAF Rules",
+                "coverageStatus": "PARTIAL"
+              },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 1, "isoControlCode": "ISO-A.8.28", "coverageStatus": "PARTIAL" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/gaps",
+              "summary": "Tab 3 — Open Compliance Gaps & Remediation (CAP) table with severity summary counts.",
+              "access": "READ",
+              "params": [
+                { "name": "severity / q / page / size", "in": "query", "type": "optional", "required": false, "desc": "Filter open gaps and paginate" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "activeTasks": 7,
+                "criticalCount": 2,
+                "highCount": 3,
+                "mediumCount": 2,
+                "lowCount": 0,
+                "overdueCount": 1,
+                "content": [
+                  { "id": 2, "controlCode": "PCI-Req-6.2", "severity": "CRITICAL", "businessServiceName": "Online Checkout & Payment", "linkedRiskCode": "RSK-001", "capTaskCode": "CAP-014", "targetClosureDate": "2026-12-10" }
+                ],
+                "page": 0,
+                "size": 10,
+                "totalElements": 7,
+                "totalPages": 1
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/compliance/gaps/{id}/remediate",
+              "summary": "Tab 3 — Mark Remediated button (sets status = COMPLIANT and records remediatedAt).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Control / Gap ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 2, "controlCode": "PCI-Req-6.2", "status": "COMPLIANT", "remediatedAt": "2026-12-09T17:15:00Z" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/compliance/checklist",
+              "summary": "Tab 4 — External Audit Readiness Checklist grouped by 4 categories with overall readiness %.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "overallReadinessPercentage": 75,
+                "completedCount": 9,
+                "totalCount": 12,
+                "categories": [
+                  {
+                    "category": "PRE_AUDIT_PREPARATION",
+                    "label": "Pre-Audit Preparation",
+                    "completedCount": 2,
+                    "totalCount": 3,
+                    "items": [
+                      { "id": 1, "title": "Statement of Applicability (SoA) v2026 signed by CISO", "completed": true, "completedBy": "Mohamed Shosha" }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "method": "PATCH",
+              "path": "/api/compliance/checklist/{id}",
+              "summary": "Tab 4 — Checks or unchecks a readiness item and returns the recalculated global Audit Readiness % (POST & DELETE also supported).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Checklist Item ID" }
+              ],
+              "requestBody": { "completed": true },
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "item": { "id": 1, "completed": true }, "overallReadinessPercentage": 83, "completedCount": 10, "totalCount": 12 }
             }
           ]
         }
