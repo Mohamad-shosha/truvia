@@ -293,7 +293,7 @@
         </svg>
         <span class="brand-name">TRUVIA</span>
       </div>
-      <span class="brand-tag">GRC Backend API · v1.0.0</span>
+      <span class="brand-tag">GRC Backend API · v1.1.0</span>
     </div>
 
     <div class="cover-main">
@@ -302,10 +302,10 @@
       <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers. Living document updated automatically after every completed GRC backend module.</p>
 
       <div class="cover-stats">
-        <div class="cstat"><div class="cstat-val">1</div><div class="cstat-lbl">Modules Ready</div></div>
-        <div class="cstat"><div class="cstat-val">18</div><div class="cstat-lbl">REST Endpoints</div></div>
+        <div class="cstat"><div class="cstat-val">2</div><div class="cstat-lbl">Modules Ready</div></div>
+        <div class="cstat"><div class="cstat-val">39</div><div class="cstat-lbl">REST Endpoints</div></div>
         <div class="cstat"><div class="cstat-val">JWT</div><div class="cstat-lbl">Bearer Auth</div></div>
-        <div class="cstat"><div class="cstat-val">v1.0.0</div><div class="cstat-lbl">Release</div></div>
+        <div class="cstat"><div class="cstat-val">v1.1.0</div><div class="cstat-lbl">Release</div></div>
       </div>
 
       <div class="toc-box">
@@ -317,6 +317,13 @@
             <div class="toc-sub">Everything the Assets &amp; Business Services page needs: top KPI cards, 5 tabs, Register/Edit/View modals, and CSV export.</div>
           </div>
           <span class="toc-count">18 APIs</span>
+        </div><div class="toc-item">
+          <span class="toc-num">02</span>
+          <div class="toc-body">
+            <div class="toc-title">Compliance (ISO 27001 &amp; PCI-DSS)</div>
+            <div class="toc-sub">Everything the Compliance (ISO 27001:2022 &amp; PCI-DSS v4.0) page needs: top 6 KPIs, 3 readiness/AI queue cards, 4 tabs, Log Gap / Gap Details / Upload Evidence modals, AI Gap Mapper, and CSV export.</div>
+          </div>
+          <span class="toc-count">21 APIs</span>
         </div>
       </div>
     </div>
@@ -369,7 +376,7 @@ Content-Type: application/json</code></pre>
     <h3 class="section-heading">Document Changelog</h3>
     <table class="data-table">
       <thead><tr><th style="width:10%">Version</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Highlights</th></tr></thead>
-      <tbody><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
+      <tbody><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
     </table>
   </section>
 
@@ -824,6 +831,492 @@ Content-Type: application/json</code></pre>
 
       <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
       <div class="enum-grid"><div class="enum-card"><div class="enum-name">AssetType (Dropdown)</div><div class="enum-vals"><span class=chip>SERVER_CLOUD</span><span class=chip>WEB_API_APP</span><span class=chip>CORPORATE_ENDPOINT</span><span class=chip>NETWORK_FIREWALL</span><span class=chip>MANAGED_DATABASE</span></div></div><div class="enum-card"><div class="enum-name">CriticalityTier (Dropdown)</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">AssetStatus (Dropdown)</div><div class="enum-vals"><span class=chip>ACTIVE</span><span class=chip>MAINTENANCE</span><span class=chip>PLANNED</span><span class=chip>UNDER_REVIEW</span><span class=chip>RETIRED</span></div></div><div class="enum-card"><div class="enum-name">AssetEnvironment (Dropdown)</div><div class="enum-vals"><span class=chip>PRODUCTION</span><span class=chip>STAGING</span><span class=chip>DEVELOPMENT</span><span class=chip>DR</span><span class=chip>CORPORATE</span></div></div><div class="enum-card"><div class="enum-name">DataClassification (Dropdown)</div><div class="enum-vals"><span class=chip>PUBLIC</span><span class=chip>INTERNAL</span><span class=chip>INTERNAL_RESTRICTED</span><span class=chip>CONFIDENTIAL</span><span class=chip>HIGHLY_CONFIDENTIAL_PII</span><span class=chip>RESTRICTED_PCI_DSS</span></div></div><div class="enum-card"><div class="enum-name">LifecycleStage</div><div class="enum-vals"><span class=chip>REQUESTED_PLANNED</span><span class=chip>ACQUIRED_PROVISIONED</span><span class=chip>IN_SERVICE</span><span class=chip>UNDER_REVIEW_MAINTENANCE</span><span class=chip>RETIRED_DISPOSED</span></div></div><div class="enum-card"><div class="enum-name">CveSeverity</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span><span class=chip>NONE</span></div></div><div class="enum-card"><div class="enum-name">ServiceStatus</div><div class="enum-vals"><span class=chip>ACTIVE</span><span class=chip>DEGRADED</span><span class=chip>PLANNED</span><span class=chip>RETIRED</span></div></div></div>
+    </section>
+    
+    <section class="module-page">
+      <div class="mod-banner">
+        <div class="mod-banner-left">
+          <div class="mod-num">MODULE 02</div>
+          <h2>Compliance (ISO 27001 &amp; PCI-DSS)</h2>
+          <p>Everything the Compliance (ISO 27001:2022 &amp; PCI-DSS v4.0) page needs: top 6 KPIs, 3 readiness/AI queue cards, 4 tabs, Log Gap / Gap Details / Upload Evidence modals, AI Gap Mapper, and CSV export.</p>
+        </div>
+        <div class="mod-stat">
+          <div class="mod-stat-num">21</div>
+          <div class="mod-stat-lbl">Endpoints</div>
+        </div>
+      </div>
+
+      <div class="rbac-card">
+        <div class="rbac-row"><span class="rbac-tag rbac-read">READ</span><span>ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, IT_MANAGER, EXEC_MGMT</span></div>
+        <div class="rbac-row"><span class="rbac-tag rbac-write">WRITE</span><span>ADMIN, CISO, GRC_ANALYST</span></div>
+      </div>
+
+      <h3 class="section-heading">Screen-to-API Cheat Sheet</h3>
+      <table class="data-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:19%">Method</th><th style="width:31%">Endpoint</th></tr></thead>
+        <tbody><tr><td><strong>Top 6 KPI Cards + ISO/PCI Readiness + AI Queue</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/compliance/overview</code></td></tr><tr><td><strong>Button: Run AI Gap Mapper</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/compliance/ai-gap-mapper/run</code></td></tr><tr><td><strong>Button: Export Report (CSV)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/compliance/export</code></td></tr><tr><td><strong>Tab 1: Framework &amp; Gap Register Table + Filters</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/compliance/controls</code></td></tr><tr><td><strong>Modal: + Log Compliance Gap</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/compliance/controls</code></td></tr><tr><td><strong>Modal: Compliance Gap Details (Inspect)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/compliance/controls/{id}</code></td></tr><tr><td><strong>Modal: Save Control Assessment / Delete</strong></td><td><span class='method-mini'>PUT / DELETE</span></td><td><code>/api/compliance/controls/{id}</code></td></tr><tr><td><strong>Button: + Escalate to CAP Task</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/compliance/controls/{id}/escalate-cap</code></td></tr><tr><td><strong>Modal: Upload Compliance Evidence (Multipart)</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/compliance/evidence/upload</code></td></tr><tr><td><strong>Modal: Quick-Add / Verify / Download / Delete Evidence</strong></td><td><span class='method-mini'>POST / PATCH / GET / DELETE</span></td><td><code>/api/compliance/controls/{id}/evidence</code></td></tr><tr><td><strong>Tab 2: ISO &lt;-&gt; PCI Cross-Mapping Matrix</strong></td><td><span class='method-mini'>GET / POST / PUT / DELETE</span></td><td><code>/api/compliance/cross-mappings</code></td></tr><tr><td><strong>Tab 3: Open Gaps &amp; Remediation (CAP) Table</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/compliance/gaps</code></td></tr><tr><td><strong>Button: Mark Remediated</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/compliance/gaps/{id}/remediate</code></td></tr><tr><td><strong>Tab 4: External Audit Readiness Checklist</strong></td><td><span class='method-mini'>GET / POST / PATCH / DELETE</span></td><td><code>/api/compliance/checklist</code></td></tr></tbody>
+      </table>
+
+      <h3 class="section-heading">A. Overview, AI Gap Mapper &amp; CSV Export</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/overview</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Loads the 6 top KPI cards, ISO 27001 themes readiness, PCI-DSS core requirements, and Audit Readiness &amp; AI Queue.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;overallComplianceScore&quot;</span>: <span class="jn">77</span>,
+  <span class="jk">&quot;iso27001Score&quot;</span>: <span class="jn">86</span>,
+  <span class="jk">&quot;isoImplementedCount&quot;</span>: <span class="jn">80</span>,
+  <span class="jk">&quot;isoTotalCount&quot;</span>: <span class="jn">93</span>,
+  <span class="jk">&quot;pciDssScore&quot;</span>: <span class="jn">68</span>,
+  <span class="jk">&quot;pciOpenGapsCount&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;openComplianceGaps&quot;</span>: <span class="jn">7</span>,
+  <span class="jk">&quot;openCriticalGaps&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;openHighGaps&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;verifiedEvidencePercentage&quot;</span>: <span class="jn">88</span>,
+  <span class="jk">&quot;pendingReviewEvidenceCount&quot;</span>: <span class="jn">6</span>,
+  <span class="jk">&quot;activeRemediationCaps&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;overdueCapsCount&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;onTrackCapsCount&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;externalAuditReadinessScore&quot;</span>: <span class="jn">75</span>,
+  <span class="jk">&quot;isoThemesReadiness&quot;</span>: [
+    {
+      <span class="jk">&quot;themeGroup&quot;</span>: <span class="js">&quot;ISO_A8_TECHNOLOGICAL&quot;</span>,
+      <span class="jk">&quot;label&quot;</span>: <span class="js">&quot;A.8 Technological&quot;</span>,
+      <span class="jk">&quot;totalControls&quot;</span>: <span class="jn">34</span>,
+      <span class="jk">&quot;compliantControls&quot;</span>: <span class="jn">25</span>,
+      <span class="jk">&quot;readinessPercentage&quot;</span>: <span class="jn">74</span>
+    }
+  ],
+  <span class="jk">&quot;pciRequirementsReadiness&quot;</span>: [
+    {
+      <span class="jk">&quot;themeGroup&quot;</span>: <span class="js">&quot;PCI_REQ_5_6&quot;</span>,
+      <span class="jk">&quot;label&quot;</span>: &quot;Req 5-6 Malware &amp; Secure Dev&quot;,
+      <span class="jk">&quot;totalControls&quot;</span>: <span class="jn">8</span>,
+      <span class="jk">&quot;compliantControls&quot;</span>: <span class="jn">5</span>,
+      <span class="jk">&quot;readinessPercentage&quot;</span>: <span class="jn">63</span>
+    }
+  ],
+  <span class="jk">&quot;aiAlerts&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;alertType&quot;</span>: <span class="js">&quot;CVE_VIOLATION&quot;</span>,
+      <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;[CVE Violation] ISO-A.8.28&quot;</span>,
+      <span class="jk">&quot;message&quot;</span>: <span class="js">&quot;Impacted by CVE-2024-3888 on API-Payment-Srv.&quot;</span>,
+      <span class="jk">&quot;controlId&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/ai-gap-mapper/run</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Scans controls and evidence artifacts to regenerate live CVE violation, evidence, and audit milestone alerts.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;scannedControls&quot;</span>: <span class="jn">14</span>,
+  <span class="jk">&quot;generatedAlerts&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;alerts&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">4</span>,
+      <span class="jk">&quot;alertType&quot;</span>: <span class="js">&quot;CVE_VIOLATION&quot;</span>,
+      <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;[CVE Violation] PCI-Req-6.2&quot;</span>,
+      <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-6.2&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/export</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Downloads the full Compliance Framework &amp; Gap Register as a UTF-8 CSV file.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK (text/csv)</div><pre><code>Control ID,Framework,Title,Domain,Status,Gap Severity,Linked Risk,Linked CVE,Linked Assets,Business Service,CAP Task,Target Closure,Evidence Count,Owner</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">B. Framework &amp; Gap Register (Tab 1 + Log Gap &amp; Inspect Modals)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/controls</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Paginated &amp; filtered list of ISO 27001 and PCI-DSS controls for Tab 1.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>q</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search ID, title, owner, asset, risk, or CVE</td></tr><tr><td><code>status</code></td><td><span class='in-tag'>query</span></td><td><code>ComplianceStatus</code></td><td><span class="opt">Optional</span></td><td>Filter by status dropdown</td></tr><tr><td><code>framework</code></td><td><span class='in-tag'>query</span></td><td><code>ComplianceFramework</code></td><td><span class="opt">Optional</span></td><td>ISO_27001_2022 or PCI_DSS_V4</td></tr><tr><td><code>severity</code></td><td><span class='in-tag'>query</span></td><td><code>GapSeverity</code></td><td><span class="opt">Optional</span></td><td>Filter by priority / gap severity</td></tr><tr><td><code>page / size</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Pagination (default page=0, size=10)</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;content&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+      <span class="jk">&quot;framework&quot;</span>: <span class="js">&quot;ISO_27001_2022&quot;</span>,
+      <span class="jk">&quot;frameworkLabel&quot;</span>: <span class="js">&quot;ISO 27001:<span class="jn">2022</span>&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Secure Coding Practices&quot;</span>,
+      <span class="jk">&quot;domain&quot;</span>: <span class="js">&quot;A.8 Technological&quot;</span>,
+      <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;COMPLIANT&quot;</span>,
+      <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;DevOps Lead&quot;</span>,
+      <span class="jk">&quot;linkedRiskCode&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+      <span class="jk">&quot;linkedCveId&quot;</span>: <span class="js">&quot;CVE-2024-3888&quot;</span>,
+      <span class="jk">&quot;linkedAssets&quot;</span>: <span class="js">&quot;API-Payment-Srv&quot;</span>,
+      <span class="jk">&quot;businessServiceName&quot;</span>: &quot;Online Checkout &amp; Payment&quot;,
+      <span class="jk">&quot;capTaskCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+      <span class="jk">&quot;evidenceCount&quot;</span>: <span class="jn">1</span>
+    }
+  ],
+  <span class="jk">&quot;page&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;size&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;totalElements&quot;</span>: <span class="jn">14</span>,
+  <span class="jk">&quot;totalPages&quot;</span>: <span class="jn">2</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/controls</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Log New Compliance Gap / Requirement modal (+ Save to Register).</div>
+      
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-11.5&quot;</span>,
+  <span class="jk">&quot;framework&quot;</span>: <span class="js">&quot;PCI_DSS_V4&quot;</span>,
+  <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;File Integrity Monitoring on CDE Servers&quot;</span>,
+  <span class="jk">&quot;domain&quot;</span>: <span class="js">&quot;Req 11: Test Security&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;NON_COMPLIANT&quot;</span>,
+  <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;SecOps Lead&quot;</span>,
+  <span class="jk">&quot;linkedAssets&quot;</span>: <span class="js">&quot;API-Payment-Srv&quot;</span>,
+  <span class="jk">&quot;businessServiceName&quot;</span>: &quot;Online Checkout &amp; Payment&quot;,
+  <span class="jk">&quot;gapDescription&quot;</span>: <span class="js">&quot;FIM alerting is not configured on payment gateway nodes.&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 409 Conflict</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">15</span>,
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-11.5&quot;</span>,
+  <span class="jk">&quot;themeGroup&quot;</span>: <span class="js">&quot;PCI_REQ_11_12&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;NON_COMPLIANT&quot;</span>,
+  <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/controls/{id}</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Loads Compliance Gap Details modal (control metadata, cross-module traceability, and attached evidence list).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;control&quot;</span>: {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+    <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;COMPLIANT&quot;</span>,
+    <span class="jk">&quot;capTaskCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>
+  },
+  <span class="jk">&quot;evidence&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">10</span>,
+      <span class="jk">&quot;artifactName&quot;</span>: <span class="js">&quot;SAST_Pipeline_Report_Nov2026.pdf&quot;</span>,
+      <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;PENDING_REVIEW&quot;</span>,
+      <span class="jk">&quot;hasFile&quot;</span>: <span class="jb">true</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #f59e0b;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b45309;background:#fef3c7;">PUT</span> <code class="ep-path">/api/compliance/controls/{id}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Save Control Assessment button in the Compliance Gap Details modal.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+  <span class="jk">&quot;framework&quot;</span>: <span class="js">&quot;ISO_27001_2022&quot;</span>,
+  <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Secure Coding Practices&quot;</span>,
+  <span class="jk">&quot;domain&quot;</span>: <span class="js">&quot;A.8 Technological&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;COMPLIANT&quot;</span>,
+  <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;DevOps Lead&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;COMPLIANT&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/compliance/controls/{id}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Deletes a compliance control and its attached evidence.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/controls/{id}/escalate-cap</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">+ Escalate to CAP Task button — assigns a CAP code (auto CAP-XXX if omitted) and target closure date.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;capTaskCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+  <span class="jk">&quot;targetClosureDate&quot;</span>: <span class="js">&quot;2026-12-25&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-6.2&quot;</span>,
+  <span class="jk">&quot;capTaskCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+  <span class="jk">&quot;targetClosureDate&quot;</span>: <span class="js">&quot;2026-12-25&quot;</span>
+}</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">C. Compliance Evidence (Upload Modal &amp; Gap Details)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/evidence/upload</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Upload Compliance Evidence modal (multipart/form-data: PDF, PNG, JPG, CSV up to 25MB).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>controlId</code></td><td><span class='in-tag'>form</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Target control ID</td></tr><tr><td><code>artifactName</code></td><td><span class='in-tag'>form</span></td><td><code>string</code></td><td><span class="req">Required</span></td><td>Evidence display name</td></tr><tr><td><code>verificationStatus</code></td><td><span class='in-tag'>form</span></td><td><code>EvidenceVerificationStatus</code></td><td><span class="opt">Optional</span></td><td>VERIFIED | PENDING_REVIEW | REJECTED</td></tr><tr><td><code>file</code></td><td><span class='in-tag'>form</span></td><td><code>file</code></td><td><span class="opt">Optional</span></td><td>Binary file (max 25MB)</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 400 | 413</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">11</span>,
+  <span class="jk">&quot;controlId&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;artifactName&quot;</span>: <span class="js">&quot;AES256_KeyRotation_AuditLog_Q4.pdf&quot;</span>,
+  <span class="jk">&quot;hasFile&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;VERIFIED&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/controls/{controlId}/evidence</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Quick-attach evidence filename inside the Compliance Gap Details modal (+ Add).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>controlId</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;artifactName&quot;</span>: <span class="js">&quot;Audit_Log_Q4.pdf&quot;</span>,
+  <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;PENDING_REVIEW&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;controlId&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;artifactName&quot;</span>: <span class="js">&quot;Audit_Log_Q4.pdf&quot;</span>,
+  <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;PENDING_REVIEW&quot;</span>,
+  <span class="jk">&quot;hasFile&quot;</span>: <span class="jb">false</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/controls/{controlId}/evidence</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Lists all evidence artifacts attached to a control.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>controlId</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">11</span>,
+    <span class="jk">&quot;artifactName&quot;</span>: <span class="js">&quot;AES256_KeyRotation_AuditLog_Q4.pdf&quot;</span>,
+    <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;VERIFIED&quot;</span>,
+    <span class="jk">&quot;hasFile&quot;</span>: <span class="jb">true</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #a855f7;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#7e22ce;background:#f3e8ff;">PATCH</span> <code class="ep-path">/api/compliance/evidence/{evidenceId}/status</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Updates evidence verification status (e.g. Pending Review -&gt; Verified).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>evidenceId</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Evidence ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;VERIFIED&quot;</span>,
+  <span class="jk">&quot;notes&quot;</span>: <span class="js">&quot;Reviewed by QSA lead&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;verificationStatus&quot;</span>: <span class="js">&quot;VERIFIED&quot;</span>,
+  <span class="jk">&quot;verifiedAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">10</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/evidence/{evidenceId}/download</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Downloads the uploaded binary artifact file for an evidence record.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>evidenceId</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Evidence ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>200 OK (binary) | 404</strong></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/compliance/evidence/{evidenceId}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Removes an evidence artifact.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>evidenceId</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Evidence ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
+    <h3 class="section-heading">D. Cross-Mapping, Open Gaps (CAP) &amp; Audit Readiness Checklist (Tabs 2, 3 &amp; 4)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/cross-mappings</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 2 — ISO 27001:2022 &lt;-&gt; PCI-DSS v4.0 Cross-Mapping Matrix with coverage breakdown.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>coverageStatus / q</code></td><td><span class='in-tag'>query</span></td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Filter by status or search text</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;totalMapped&quot;</span>: <span class="jn">8</span>,
+  <span class="jk">&quot;compliantCount&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;partialCount&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;nonCompliantCount&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;mappingVersion&quot;</span>: <span class="js">&quot;2024.4&quot;</span>,
+  <span class="jk">&quot;items&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;isoControlLabel&quot;</span>: <span class="js">&quot;ISO-A.8.28 (Secure Coding)&quot;</span>,
+      <span class="jk">&quot;pciRequirementLabel&quot;</span>: &quot;PCI-Req-6.2 &amp; 6.3&quot;,
+      <span class="jk">&quot;controlObjective&quot;</span>: &quot;Prevent injection flaws &amp; enforce secure SDLC&quot;,
+      <span class="jk">&quot;sharedEvidenceArtifacts&quot;</span>: <span class="js">&quot;SAST/DAST Reports, Code Review Logs&quot;</span>,
+      <span class="jk">&quot;coverageStatus&quot;</span>: <span class="js">&quot;PARTIAL&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/cross-mappings</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Tab 2 — Creates a new ISO &lt;-&gt; PCI cross-mapping entry (PUT &amp; DELETE also supported at /api/compliance/cross-mappings/{id}).</div>
+      
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;isoControlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+  <span class="jk">&quot;isoControlLabel&quot;</span>: <span class="js">&quot;ISO-A.8.28 (Secure Coding)&quot;</span>,
+  <span class="jk">&quot;pciRequirementLabel&quot;</span>: &quot;PCI-Req-6.2 &amp; 6.3&quot;,
+  <span class="jk">&quot;controlObjective&quot;</span>: &quot;Prevent injection flaws &amp; enforce secure SDLC&quot;,
+  <span class="jk">&quot;sharedEvidenceArtifacts&quot;</span>: <span class="js">&quot;SAST/DAST Reports, Code Review Logs, WAF Rules&quot;</span>,
+  <span class="jk">&quot;coverageStatus&quot;</span>: <span class="js">&quot;PARTIAL&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;isoControlCode&quot;</span>: <span class="js">&quot;ISO-A.8.28&quot;</span>,
+  <span class="jk">&quot;coverageStatus&quot;</span>: <span class="js">&quot;PARTIAL&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/gaps</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 3 — Open Compliance Gaps &amp; Remediation (CAP) table with severity summary counts.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>severity / q / page / size</code></td><td><span class='in-tag'>query</span></td><td><code>optional</code></td><td><span class="opt">Optional</span></td><td>Filter open gaps and paginate</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;activeTasks&quot;</span>: <span class="jn">7</span>,
+  <span class="jk">&quot;criticalCount&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;highCount&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;mediumCount&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;lowCount&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;overdueCount&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;content&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+      <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-6.2&quot;</span>,
+      <span class="jk">&quot;severity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;businessServiceName&quot;</span>: &quot;Online Checkout &amp; Payment&quot;,
+      <span class="jk">&quot;linkedRiskCode&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+      <span class="jk">&quot;capTaskCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+      <span class="jk">&quot;targetClosureDate&quot;</span>: <span class="js">&quot;2026-12-10&quot;</span>
+    }
+  ],
+  <span class="jk">&quot;page&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;size&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;totalElements&quot;</span>: <span class="jn">7</span>,
+  <span class="jk">&quot;totalPages&quot;</span>: <span class="jn">1</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/compliance/gaps/{id}/remediate</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Tab 3 — Mark Remediated button (sets status = COMPLIANT and records remediatedAt).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Control / Gap ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;controlCode&quot;</span>: <span class="js">&quot;PCI-Req-6.2&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;COMPLIANT&quot;</span>,
+  <span class="jk">&quot;remediatedAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">15</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/compliance/checklist</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 4 — External Audit Readiness Checklist grouped by 4 categories with overall readiness %.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;overallReadinessPercentage&quot;</span>: <span class="jn">75</span>,
+  <span class="jk">&quot;completedCount&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;totalCount&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;categories&quot;</span>: [
+    {
+      <span class="jk">&quot;category&quot;</span>: <span class="js">&quot;PRE_AUDIT_PREPARATION&quot;</span>,
+      <span class="jk">&quot;label&quot;</span>: <span class="js">&quot;Pre-Audit Preparation&quot;</span>,
+      <span class="jk">&quot;completedCount&quot;</span>: <span class="jn">2</span>,
+      <span class="jk">&quot;totalCount&quot;</span>: <span class="jn">3</span>,
+      <span class="jk">&quot;items&quot;</span>: [
+        {
+          <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+          <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Statement of Applicability (SoA) v2026 signed by CISO&quot;</span>,
+          <span class="jk">&quot;completed&quot;</span>: <span class="jb">true</span>,
+          <span class="jk">&quot;completedBy&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>
+        }
+      ]
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #a855f7;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#7e22ce;background:#f3e8ff;">PATCH</span> <code class="ep-path">/api/compliance/checklist/{id}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Tab 4 — Checks or unchecks a readiness item and returns the recalculated global Audit Readiness % (POST &amp; DELETE also supported).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Checklist Item ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;completed&quot;</span>: <span class="jb">true</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;item&quot;</span>: {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;completed&quot;</span>: <span class="jb">true</span>
+  },
+  <span class="jk">&quot;overallReadinessPercentage&quot;</span>: <span class="jn">83</span>,
+  <span class="jk">&quot;completedCount&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;totalCount&quot;</span>: <span class="jn">12</span>
+}</code></pre></div></div>
+    </article>
+    
+
+      <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
+      <div class="enum-grid"><div class="enum-card"><div class="enum-name">ComplianceFramework (Dropdown)</div><div class="enum-vals"><span class=chip>ISO_27001_2022</span><span class=chip>PCI_DSS_V4</span></div></div><div class="enum-card"><div class="enum-name">ComplianceStatus (Dropdown)</div><div class="enum-vals"><span class=chip>COMPLIANT</span><span class=chip>PARTIAL</span><span class=chip>NON_COMPLIANT</span></div></div><div class="enum-card"><div class="enum-name">GapSeverity (Dropdown)</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">EvidenceVerificationStatus (Dropdown)</div><div class="enum-vals"><span class=chip>VERIFIED</span><span class=chip>PENDING_REVIEW</span><span class=chip>REJECTED</span></div></div><div class="enum-card"><div class="enum-name">ChecklistCategory</div><div class="enum-vals"><span class=chip>PRE_AUDIT_PREPARATION</span><span class=chip>EVIDENCE_COMPLETENESS</span><span class=chip>TECHNICAL_VALIDATION</span><span class=chip>MANAGEMENT_REVIEW</span></div></div><div class="enum-card"><div class="enum-name">ThemeGroup (Auto-inferred)</div><div class="enum-vals"><span class=chip>ISO_A5_ORGANIZATIONAL</span><span class=chip>ISO_A6_PEOPLE</span><span class=chip>ISO_A7_PHYSICAL</span><span class=chip>ISO_A8_TECHNOLOGICAL</span><span class=chip>PCI_REQ_1_2</span><span class=chip>PCI_REQ_3_4</span><span class=chip>PCI_REQ_5_6</span><span class=chip>PCI_REQ_7_8</span><span class=chip>PCI_REQ_9_10</span><span class=chip>PCI_REQ_11_12</span></div></div><div class="enum-card"><div class="enum-name">AiAlertType</div><div class="enum-vals"><span class=chip>CVE_VIOLATION</span><span class=chip>AI_EVIDENCE_ALERT</span><span class=chip>AUDIT_MILESTONE</span></div></div></div>
     </section>
     
 
