@@ -1,16 +1,13 @@
 {
-  "title": "TRUVIA (NextRisk AI) — GRC Backend API Integration Guide",
-  "subtitle": "Living Frontend-to-Backend REST API Reference (Updated per GRC Feature Branch)",
+  "title": "TRUVIA GRC — Frontend API Integration Guide",
+  "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
   "version": "1.0.0",
   "lastUpdated": "2026-12-09",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
   "errorFormat": {
-    "timestamp": "2026-12-09T15:30:00Z",
     "status": 400,
-    "error": "Bad Request",
     "message": "Validation failed",
-    "path": "/api/assets",
     "fieldErrors": [
       { "field": "name", "message": "Asset name is required" }
     ]
@@ -21,521 +18,423 @@
       "date": "2026-12-09",
       "branch": "feature/grc-assets-business-services",
       "module": "Assets & Business Services",
-      "summary": "Added 18 REST endpoints for Enterprise Asset Inventory, Business Service Catalogue, Service-Asset Dependencies, Risk & Exposure Overview, Lifecycle & Governance (ISO-27001-A.8.1), and CSV Export."
+      "summary": "18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance & CSV Export."
     }
   ],
   "modules": [
     {
       "id": "assets-business-services",
-      "name": "1. Assets & Business Services",
+      "name": "Module 1: Assets & Business Services",
       "branch": "feature/grc-assets-business-services",
-      "status": "READY",
       "migration": "V9__assets_and_business_services.sql",
-      "description": "Centralized enterprise asset inventory, business service catalogue, formal service-to-asset dependency mappings, risk & exposure prioritization, lifecycle & governance checklist (ISO-27001-A.8.1), and CSV inventory export.",
+      "description": "Everything the Assets & Business Services page needs: top KPI cards, 5 tabs, Register/Edit/View modals, and CSV export.",
       "rbac": {
-        "read": ["ROLE_ADMIN", "ROLE_CISO", "ROLE_GRC_ANALYST", "ROLE_SOC_ANALYST", "ROLE_PENTESTER", "ROLE_IT_MANAGER", "ROLE_EXEC_MGMT"],
-        "write": ["ROLE_ADMIN", "ROLE_CISO", "ROLE_GRC_ANALYST", "ROLE_IT_MANAGER"]
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER, EXEC_MGMT",
+        "write": "ADMIN, CISO, GRC_ANALYST, IT_MANAGER"
       },
+      "uiMap": [
+        { "ui": "Top 6 KPI Cards + 3 Summary Cards", "method": "GET", "path": "/api/assets/overview" },
+        { "ui": "Tab 1: Asset Inventory Table + Filters + Pagination", "method": "GET", "path": "/api/assets" },
+        { "ui": "Modal: + Add New Asset", "method": "POST", "path": "/api/assets" },
+        { "ui": "Modal: View Asset (Eye icon)", "method": "GET", "path": "/api/assets/{id}" },
+        { "ui": "Modal: Edit Asset", "method": "PUT", "path": "/api/assets/{id}" },
+        { "ui": "Action: Delete Asset", "method": "DELETE", "path": "/api/assets/{id}" },
+        { "ui": "Button: Export Inventory (CSV)", "method": "GET", "path": "/api/assets/export" },
+        { "ui": "Tab 2: Business Services Catalogue", "method": "GET", "path": "/api/business-services" },
+        { "ui": "Modal: + Add Business Service", "method": "POST", "path": "/api/business-services" },
+        { "ui": "Action: View / Edit / Delete Business Service", "method": "GET / PUT / DELETE", "path": "/api/business-services/{id}" },
+        { "ui": "Tab 3: Service Dependencies Register", "method": "GET / POST / DELETE", "path": "/api/assets/dependencies" },
+        { "ui": "Tab 4: Risk & Exposure Table", "method": "GET", "path": "/api/assets/exposure" },
+        { "ui": "Tab 5: Lifecycle & Governance Checklist", "method": "GET", "path": "/api/assets/governance" },
+        { "ui": "Action: Attest / Review Asset", "method": "POST", "path": "/api/assets/{id}/attest" }
+      ],
       "enums": {
-        "AssetType": ["SERVER_CLOUD", "WEB_API_APP", "CORPORATE_ENDPOINT", "NETWORK_FIREWALL", "MANAGED_DATABASE"],
-        "AssetStatus": ["ACTIVE", "MAINTENANCE", "PLANNED", "UNDER_REVIEW", "RETIRED"],
+        "AssetType (Dropdown)": ["SERVER_CLOUD", "WEB_API_APP", "CORPORATE_ENDPOINT", "NETWORK_FIREWALL", "MANAGED_DATABASE"],
+        "CriticalityTier (Dropdown)": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        "AssetStatus (Dropdown)": ["ACTIVE", "MAINTENANCE", "PLANNED", "UNDER_REVIEW", "RETIRED"],
+        "AssetEnvironment (Dropdown)": ["PRODUCTION", "STAGING", "DEVELOPMENT", "DR", "CORPORATE"],
+        "DataClassification (Dropdown)": ["PUBLIC", "INTERNAL", "INTERNAL_RESTRICTED", "CONFIDENTIAL", "HIGHLY_CONFIDENTIAL_PII", "RESTRICTED_PCI_DSS"],
         "LifecycleStage": ["REQUESTED_PLANNED", "ACQUIRED_PROVISIONED", "IN_SERVICE", "UNDER_REVIEW_MAINTENANCE", "RETIRED_DISPOSED"],
-        "CriticalityTier": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
-        "DataClassification": ["PUBLIC", "INTERNAL", "INTERNAL_RESTRICTED", "CONFIDENTIAL", "HIGHLY_CONFIDENTIAL_PII", "RESTRICTED_PCI_DSS"],
-        "AssetEnvironment": ["PRODUCTION", "STAGING", "DEVELOPMENT", "DR", "CORPORATE"],
         "CveSeverity": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"],
         "ServiceStatus": ["ACTIVE", "DEGRADED", "PLANNED", "RETIRED"]
       },
-      "endpoints": [
+      "groups": [
         {
-          "method": "GET",
-          "path": "/api/assets/overview",
-          "summary": "Get Asset Inventory KPIs, Type Distribution, Criticality & Governance Summary",
-          "access": "READ",
-          "params": [],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": {
-            "totalAssets": 248,
-            "criticalAssets": 32,
-            "internetFacingAssets": 46,
-            "unmanagedAssets": 12,
-            "businessServicesCount": 18,
-            "openCveAssets": 57,
-            "distributionByType": [
-              { "type": "SERVER_CLOUD", "label": "Servers & Cloud Hosts", "count": 72, "percentage": 29 },
-              { "type": "WEB_API_APP", "label": "Web & API Applications", "count": 55, "percentage": 22 },
-              { "type": "CORPORATE_ENDPOINT", "label": "Corporate Endpoints", "count": 47, "percentage": 19 },
-              { "type": "NETWORK_FIREWALL", "label": "Network & Firewalls", "count": 42, "percentage": 17 },
-              { "type": "MANAGED_DATABASE", "label": "Managed Databases", "count": 32, "percentage": 13 }
-            ],
-            "byCriticality": { "CRITICAL": 32, "HIGH": 67, "MEDIUM": 91, "LOW": 58 },
-            "governance": {
-              "ownershipAssigned": { "count": 236, "total": 248, "percentage": 95 },
-              "dataClassificationApplied": { "count": 216, "total": 248, "percentage": 87 },
-              "inventoryReviewedAttested": { "count": 188, "total": 248, "percentage": 76 },
-              "businessServiceMapped": { "count": 211, "total": 248, "percentage": 85 }
-            }
-          }
-        },
-        {
-          "method": "GET",
-          "path": "/api/assets",
-          "summary": "List Assets (Paginated & Filtered for Asset Inventory Table)",
-          "access": "READ",
-          "params": [
-            { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search by code, name, owner, department, hostname/IP, category, location, or service name" },
-            { "name": "type", "in": "query", "type": "AssetType", "required": false, "desc": "Filter by asset type" },
-            { "name": "criticality", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by business criticality tier" },
-            { "name": "environment", "in": "query", "type": "AssetEnvironment", "required": false, "desc": "Filter by environment" },
-            { "name": "status", "in": "query", "type": "AssetStatus", "required": false, "desc": "Filter by asset status" },
-            { "name": "businessServiceId", "in": "query", "type": "long", "required": false, "desc": "Filter by mapped business service ID" },
-            { "name": "internetFacing", "in": "query", "type": "boolean", "required": false, "desc": "true = Internet-facing, false = Internal Only" },
-            { "name": "unmanaged", "in": "query", "type": "boolean", "required": false, "desc": "true = Unmanaged assets missing EDR/CMDB" },
-            { "name": "page", "in": "query", "type": "int", "required": false, "desc": "Zero-based page index (default: 0)" },
-            { "name": "size", "in": "query", "type": "int", "required": false, "desc": "Page size 1..100 (default: 20)" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": {
-            "content": [
-              {
-                "id": 1,
-                "code": "AST-1001",
-                "name": "Public Web Application",
-                "assetType": "WEB_API_APP",
-                "assetTypeLabel": "Web & API Applications",
-                "category": "Application (Cloud)",
-                "status": "ACTIVE",
-                "lifecycleStage": "IN_SERVICE",
-                "lifecycleStageLabel": "In Service",
-                "owner": "Sarah Jenkins",
-                "department": "SecOps",
-                "location": "AWS us-east-1",
-                "valuationUsd": 1200000.00,
-                "criticality": "CRITICAL",
-                "criticalityLabel": "Critical (Tier 1)",
-                "businessServiceId": 1,
-                "businessServiceCode": "BS-001",
-                "businessServiceName": "Online Payment",
-                "dataClassification": "CONFIDENTIAL",
-                "dataClassificationLabel": "Confidential",
-                "environment": "PRODUCTION",
-                "hostnameOrIp": "app.truvia.sec / 54.210.88.19",
-                "internetFacing": true,
-                "managed": true,
-                "monitoringTool": "Datadog",
-                "description": "Public customer web application gateway.",
-                "openCveCount": 3,
-                "highestCveSeverity": "HIGH",
-                "exposureSummary": "CVE-2024-38112",
-                "lastReviewedAt": "2026-12-09T15:00:00Z",
-                "reviewCurrent": true,
-                "sample": false,
-                "createdBy": "Platform Administrator",
-                "createdAt": "2026-12-09T14:00:00Z",
-                "updatedAt": "2026-12-09T15:00:00Z"
+          "title": "A. Overview & Asset Inventory (Tab 1 + Modals)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/assets/overview",
+              "summary": "Loads the 6 top KPI cards, Type Distribution, Criticality boxes, and Governance bars.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "totalAssets": 248,
+                "criticalAssets": 32,
+                "internetFacingAssets": 46,
+                "unmanagedAssets": 12,
+                "businessServicesCount": 18,
+                "openCveAssets": 57,
+                "distributionByType": [
+                  { "type": "SERVER_CLOUD", "label": "Servers & Cloud Hosts", "count": 72, "percentage": 29 }
+                ],
+                "byCriticality": { "CRITICAL": 32, "HIGH": 67, "MEDIUM": 91, "LOW": 58 },
+                "governance": {
+                  "ownershipAssigned": { "count": 236, "total": 248, "percentage": 95 },
+                  "dataClassificationApplied": { "count": 216, "total": 248, "percentage": 87 },
+                  "inventoryReviewedAttested": { "count": 188, "total": 248, "percentage": 76 },
+                  "businessServiceMapped": { "count": 211, "total": 248, "percentage": 85 }
+                }
               }
-            ],
-            "page": 0,
-            "size": 20,
-            "totalElements": 1,
-            "totalPages": 1
-          }
+            },
+            {
+              "method": "GET",
+              "path": "/api/assets",
+              "summary": "Paginated & filtered list for the Asset Inventory table.",
+              "access": "READ",
+              "params": [
+                { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search name, code, owner, IP, or service" },
+                { "name": "type", "in": "query", "type": "AssetType", "required": false, "desc": "Filter by Asset Type dropdown" },
+                { "name": "criticality", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by Criticality dropdown" },
+                { "name": "environment", "in": "query", "type": "AssetEnvironment", "required": false, "desc": "Filter by Environment dropdown" },
+                { "name": "status / businessServiceId / internetFacing / unmanaged", "in": "query", "type": "optional", "required": false, "desc": "Extra optional filters" },
+                { "name": "page / size", "in": "query", "type": "int", "required": false, "desc": "Pagination (default page=0, size=20)" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "content": [
+                  {
+                    "id": 1,
+                    "code": "AST-1001",
+                    "name": "Public Web Application",
+                    "assetType": "WEB_API_APP",
+                    "assetTypeLabel": "Web & API Applications",
+                    "category": "Application (Cloud)",
+                    "status": "ACTIVE",
+                    "owner": "Sarah Jenkins",
+                    "department": "SecOps",
+                    "location": "AWS us-east-1",
+                    "valuationUsd": 1200000.00,
+                    "criticality": "CRITICAL",
+                    "businessServiceId": 1,
+                    "businessServiceName": "Online Payment",
+                    "dataClassification": "CONFIDENTIAL",
+                    "environment": "PRODUCTION",
+                    "hostnameOrIp": "app.truvia.sec / 54.210.88.19",
+                    "internetFacing": true,
+                    "managed": true,
+                    "openCveCount": 3,
+                    "highestCveSeverity": "HIGH",
+                    "reviewCurrent": true
+                  }
+                ],
+                "page": 0,
+                "size": 20,
+                "totalElements": 1,
+                "totalPages": 1
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/assets/{id}",
+              "summary": "Opens the View Asset modal (full asset fields + linked service dependencies).",
+              "access": "READ",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": {
+                "asset": { "id": 1, "code": "AST-1001", "name": "Public Web Application", "monitoringTool": "Datadog", "exposureSummary": "CVE-2024-38112" },
+                "dependencies": [
+                  { "id": 1, "businessServiceName": "Online Payment", "relationship": "Processes checkout", "criticality": "CRITICAL" }
+                ]
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/assets",
+              "summary": "Register New Asset modal (auto-generates code like AST-1001). PUT /api/assets/{id} uses the exact same body.",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "name": "Auth-Token-Broker-Prod",
+                "assetType": "SERVER_CLOUD",
+                "category": "Identity Management",
+                "status": "ACTIVE",
+                "owner": "Jane Doe",
+                "department": "Infrastructure",
+                "location": "AWS us-east-2",
+                "valuationUsd": 1500000,
+                "criticality": "MEDIUM",
+                "businessServiceId": 1,
+                "dataClassification": "CONFIDENTIAL",
+                "environment": "PRODUCTION",
+                "hostnameOrIp": "auth-broker.int.truvia.net",
+                "internetFacing": false,
+                "description": "Issues internal OAuth2 tokens."
+              },
+              "responseStatus": "201 Created",
+              "responseBody": {
+                "id": 2,
+                "code": "AST-1002",
+                "name": "Auth-Token-Broker-Prod",
+                "status": "ACTIVE",
+                "criticality": "MEDIUM"
+              }
+            },
+            {
+              "method": "PUT",
+              "path": "/api/assets/{id}",
+              "summary": "Edit Asset modal — sends the same JSON body as POST /api/assets.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "code": "AST-1001", "name": "Updated Asset Name", "updatedAt": "2026-12-09T15:30:00Z" }
+            },
+            {
+              "method": "DELETE",
+              "path": "/api/assets/{id}",
+              "summary": "Deletes an asset from the inventory.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            },
+            {
+              "method": "GET",
+              "path": "/api/assets/export",
+              "summary": "Export Inventory button — downloads UTF-8 CSV file (truvia-asset-inventory-YYYY-MM-DD.csv).",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK (text/csv)",
+              "responseBody": null
+            }
+          ]
         },
         {
-          "method": "GET",
-          "path": "/api/assets/{id}",
-          "summary": "Get Full Asset Details (View Asset Modal) + Linked Dependencies",
-          "access": "READ",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK | 404 Not Found",
-          "responseBody": {
-            "asset": {
-              "id": 1,
-              "code": "AST-1001",
-              "name": "Public Web Application",
-              "assetType": "WEB_API_APP",
-              "criticality": "CRITICAL",
-              "status": "ACTIVE",
-              "location": "AWS us-east-1",
-              "valuationUsd": 1200000.00,
-              "hostnameOrIp": "app.truvia.sec / 54.210.88.19",
-              "internetFacing": true,
-              "openCveCount": 3,
-              "highestCveSeverity": "HIGH",
-              "exposureSummary": "CVE-2024-38112"
+          "title": "B. Business Services Catalogue (Tab 2 + Modal)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/business-services",
+              "summary": "Lists all Business Service cards with live supportingAssetsCount.",
+              "access": "READ",
+              "params": [
+                { "name": "criticality", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by Criticality dropdown" },
+                { "name": "status", "in": "query", "type": "ServiceStatus", "required": false, "desc": "Filter by service status" },
+                { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search name, code, businessUnit, or owner" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [
+                {
+                  "id": 1,
+                  "code": "BS-001",
+                  "name": "Online Payment",
+                  "businessUnit": "Digital Channels",
+                  "owner": "Head of Digital Payments",
+                  "criticality": "CRITICAL",
+                  "availabilityTarget": "24/7",
+                  "status": "ACTIVE",
+                  "description": "Processes customer payments across digital channels.",
+                  "supportingAssetsCount": 4
+                }
+              ]
             },
-            "dependencies": [
-              {
-                "id": 1,
+            {
+              "method": "GET",
+              "path": "/api/business-services/{id}",
+              "summary": "Gets one business service along with its supportingAssets[] and dependencies[].",
+              "access": "READ",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": {
+                "service": { "id": 1, "code": "BS-001", "name": "Online Payment", "supportingAssetsCount": 4 },
+                "supportingAssets": [ { "id": 1, "code": "AST-1001", "name": "Public Web Application" } ],
+                "dependencies": [ { "id": 1, "assetCode": "AST-1001", "relationship": "Processes transactions" } ]
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/business-services",
+              "summary": "Create Business Service modal (auto-generates code like BS-001). PUT /api/business-services/{id} uses the same body.",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "name": "Automated Claims Clearing",
+                "businessUnit": "Merchant Settlements",
+                "owner": "Victoria Sterling",
+                "criticality": "HIGH",
+                "availabilityTarget": "99.99% Uptime, RTO < 1h",
+                "status": "ACTIVE",
+                "description": "Automated merchant settlement clearing."
+              },
+              "responseStatus": "201 Created",
+              "responseBody": {
+                "id": 2,
+                "code": "BS-002",
+                "name": "Automated Claims Clearing",
+                "criticality": "HIGH",
+                "supportingAssetsCount": 0
+              }
+            },
+            {
+              "method": "PUT",
+              "path": "/api/business-services/{id}",
+              "summary": "Updates a business service (same JSON body as POST /api/business-services).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "code": "BS-001", "name": "Online Payment", "status": "ACTIVE" }
+            },
+            {
+              "method": "DELETE",
+              "path": "/api/business-services/{id}",
+              "summary": "Deletes a business service (unmaps linked assets automatically).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            }
+          ]
+        },
+        {
+          "title": "C. Dependencies, Risk & Exposure, Lifecycle & Governance (Tabs 3, 4 & 5)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/assets/dependencies",
+              "summary": "Tab 3 — Lists formal Business Service -> Supporting Asset dependency rows.",
+              "access": "READ",
+              "params": [
+                { "name": "businessServiceId / assetId / criticality", "in": "query", "type": "optional", "required": false, "desc": "Optional filters" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [
+                {
+                  "id": 1,
+                  "businessServiceCode": "BS-001",
+                  "businessServiceName": "Online Payment",
+                  "assetCode": "AST-1002",
+                  "assetName": "Payment API",
+                  "relationship": "Processes transactions",
+                  "criticality": "CRITICAL",
+                  "validated": true
+                }
+              ]
+            },
+            {
+              "method": "POST",
+              "path": "/api/assets/dependencies",
+              "summary": "Tab 3 — Links a Business Service to a Supporting Asset (returns 409 if already linked).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
                 "businessServiceId": 1,
-                "businessServiceCode": "BS-001",
-                "businessServiceName": "Online Payment",
-                "assetId": 1,
-                "assetCode": "AST-1001",
-                "assetName": "Public Web Application",
-                "relationship": "Processes customer web checkout",
+                "assetId": 2,
+                "relationship": "Processes transactions",
                 "criticality": "CRITICAL",
                 "validated": true
+              },
+              "responseStatus": "201 Created | 409 Conflict",
+              "responseBody": {
+                "id": 1,
+                "businessServiceCode": "BS-001",
+                "assetCode": "AST-1002",
+                "relationship": "Processes transactions",
+                "criticality": "CRITICAL"
               }
-            ]
-          }
-        },
-        {
-          "method": "POST",
-          "path": "/api/assets",
-          "summary": "Register New Asset (Auto-generates AST-xxxx Code)",
-          "access": "WRITE",
-          "params": [],
-          "requestBody": {
-            "name": "Auth-Token-Broker-Prod",
-            "assetType": "SERVER_CLOUD",
-            "category": "Identity Management",
-            "status": "ACTIVE",
-            "lifecycleStage": "IN_SERVICE",
-            "owner": "Jane Doe (Security Lead)",
-            "department": "Infrastructure & Core Sec",
-            "location": "AWS us-east-2",
-            "valuationUsd": 1500000,
-            "criticality": "MEDIUM",
-            "businessServiceId": 1,
-            "dataClassification": "CONFIDENTIAL",
-            "environment": "PRODUCTION",
-            "hostnameOrIp": "auth-broker.int.truvia.net",
-            "internetFacing": false,
-            "managed": true,
-            "monitoringTool": "Datadog",
-            "description": "Issues and validates internal OAuth2 tokens.",
-            "openCveCount": 0,
-            "highestCveSeverity": "NONE",
-            "exposureSummary": null
-          },
-          "responseStatus": "201 Created | 400 Bad Request | 403 Forbidden",
-          "responseBody": {
-            "id": 2,
-            "code": "AST-1002",
-            "name": "Auth-Token-Broker-Prod",
-            "assetType": "SERVER_CLOUD",
-            "status": "ACTIVE",
-            "criticality": "MEDIUM",
-            "internetFacing": false,
-            "reviewCurrent": false
-          }
-        },
-        {
-          "method": "PUT",
-          "path": "/api/assets/{id}",
-          "summary": "Update Existing Asset (Edit Asset Modal)",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
-          ],
-          "requestBody": {
-            "name": "Public Web Application v2",
-            "assetType": "WEB_API_APP",
-            "category": "Cloud Application (Web)",
-            "status": "ACTIVE",
-            "lifecycleStage": "IN_SERVICE",
-            "owner": "Sarah Jenkins",
-            "department": "SecOps & Digital Channels",
-            "location": "AWS us-east-1 (N. Virginia)",
-            "valuationUsd": 1250000,
-            "criticality": "CRITICAL",
-            "businessServiceId": 1,
-            "dataClassification": "CONFIDENTIAL",
-            "environment": "PRODUCTION",
-            "hostnameOrIp": "app.truvia.sec / 54.210.88.19",
-            "internetFacing": true,
-            "managed": true,
-            "monitoringTool": "Datadog",
-            "description": "Updated production web portal.",
-            "openCveCount": 1,
-            "highestCveSeverity": "MEDIUM",
-            "exposureSummary": "CVE-2024-38112 patched; 1 medium remaining"
-          },
-          "responseStatus": "200 OK | 400 Bad Request | 404 Not Found",
-          "responseBody": {
-            "id": 1,
-            "code": "AST-1001",
-            "name": "Public Web Application v2",
-            "updatedAt": "2026-12-09T15:30:00Z"
-          }
-        },
-        {
-          "method": "POST",
-          "path": "/api/assets/{id}/attest",
-          "summary": "Attest Asset Inventory Review (Updates lastReviewedAt & Governance Checklist)",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK | 404 Not Found",
-          "responseBody": {
-            "id": 1,
-            "code": "AST-1001",
-            "lastReviewedAt": "2026-12-09T15:35:00Z",
-            "reviewCurrent": true
-          }
-        },
-        {
-          "method": "DELETE",
-          "path": "/api/assets/{id}",
-          "summary": "Delete an Asset",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "204 No Content | 404 Not Found",
-          "responseBody": null
-        },
-        {
-          "method": "GET",
-          "path": "/api/assets/export",
-          "summary": "Export Asset Inventory as CSV (UTF-8 BOM, Formula-Injection Safe)",
-          "access": "READ",
-          "params": [],
-          "requestBody": null,
-          "responseStatus": "200 OK (text/csv attachment)",
-          "responseBody": "Code,Name,Type,Category,Location,Business Service,Owner,Department,Status,..."
-        },
-        {
-          "method": "GET",
-          "path": "/api/business-services",
-          "summary": "List Business Service Catalogue (with supportingAssetsCount)",
-          "access": "READ",
-          "params": [
-            { "name": "criticality", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by criticality tier" },
-            { "name": "status", "in": "query", "type": "ServiceStatus", "required": false, "desc": "Filter by service status" },
-            { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search by code, name, businessUnit, or owner" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": [
+            },
             {
-              "id": 1,
-              "code": "BS-001",
-              "name": "Online Payment",
-              "businessUnit": "Digital Channels",
-              "owner": "Head of Digital Payments",
-              "criticality": "CRITICAL",
-              "criticalityLabel": "Critical (Tier 1)",
-              "availabilityTarget": "24/7",
-              "status": "ACTIVE",
-              "description": "Processes customer payments and transaction authorization across digital channels.",
-              "supportingAssetsCount": 4,
-              "sample": false,
-              "createdBy": "Platform Administrator",
-              "createdAt": "2026-12-09T14:00:00Z",
-              "updatedAt": "2026-12-09T14:00:00Z"
+              "method": "DELETE",
+              "path": "/api/assets/dependencies/{id}",
+              "summary": "Tab 3 — Removes a dependency link.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Dependency ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            },
+            {
+              "method": "GET",
+              "path": "/api/assets/exposure",
+              "summary": "Tab 4 — Asset Risk & Exposure table, pre-sorted by business priority (CRITICAL -> LOW).",
+              "access": "READ",
+              "params": [
+                { "name": "priority / q", "in": "query", "type": "optional", "required": false, "desc": "Filter by priority or search text" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [
+                {
+                  "assetId": 1,
+                  "assetCode": "AST-1001",
+                  "assetName": "API-Payment-Srv",
+                  "findingHighlight": "CVE-2024-3888",
+                  "technicalExposure": "Internet-facing · Confidential · CRITICAL CVE",
+                  "businessContext": "Online Payment · PRODUCTION",
+                  "priority": "CRITICAL",
+                  "openCveCount": 3
+                }
+              ]
+            },
+            {
+              "method": "GET",
+              "path": "/api/assets/governance",
+              "summary": "Tab 5 — ISO-27001-A.8.1 Lifecycle stage counts + Governance Checklist progress bars.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "policyReference": "ISO-27001-A.8.1",
+                "lifecycleStages": [
+                  { "stage": "IN_SERVICE", "label": "In Service", "description": "Classification & control baseline maintained", "assetCount": 195 }
+                ],
+                "checklist": {
+                  "ownershipAssigned": { "count": 236, "total": 248, "percentage": 95 },
+                  "businessServiceMapped": { "count": 211, "total": 248, "percentage": 85 },
+                  "dataClassificationApplied": { "count": 216, "total": 248, "percentage": 87 },
+                  "inventoryReviewedAttested": { "count": 189, "total": 248, "percentage": 76 }
+                }
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/assets/{id}/attest",
+              "summary": "Tab 5 — Marks an asset as reviewed today (sets lastReviewedAt = now, reviewCurrent = true).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Asset ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "code": "AST-1001", "lastReviewedAt": "2026-12-09T15:35:00Z", "reviewCurrent": true }
             }
           ]
-        },
-        {
-          "method": "GET",
-          "path": "/api/business-services/{id}",
-          "summary": "Get Single Business Service with Supporting Assets & Formal Dependencies",
-          "access": "READ",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK | 404 Not Found",
-          "responseBody": {
-            "service": { "id": 1, "code": "BS-001", "name": "Online Payment", "supportingAssetsCount": 4 },
-            "supportingAssets": [ { "id": 1, "code": "AST-1001", "name": "Public Web Application" } ],
-            "dependencies": [ { "id": 1, "businessServiceCode": "BS-001", "assetCode": "AST-1001", "relationship": "Processes transactions" } ]
-          }
-        },
-        {
-          "method": "POST",
-          "path": "/api/business-services",
-          "summary": "Create Business Service (Create Business Service Modal — Auto-generates BS-xxx)",
-          "access": "WRITE",
-          "params": [],
-          "requestBody": {
-            "name": "Automated Claims Clearing",
-            "businessUnit": "Merchant Settlements",
-            "owner": "Victoria Sterling (VP Product)",
-            "criticality": "HIGH",
-            "availabilityTarget": "99.99% Uptime, RTO < 1h",
-            "status": "ACTIVE",
-            "description": "Handles automated merchant settlement clearing and regulatory reconciliation."
-          },
-          "responseStatus": "201 Created | 400 Bad Request | 403 Forbidden",
-          "responseBody": {
-            "id": 2,
-            "code": "BS-002",
-            "name": "Automated Claims Clearing",
-            "businessUnit": "Merchant Settlements",
-            "owner": "Victoria Sterling (VP Product)",
-            "criticality": "HIGH",
-            "availabilityTarget": "99.99% Uptime, RTO < 1h",
-            "status": "ACTIVE",
-            "supportingAssetsCount": 0
-          }
-        },
-        {
-          "method": "PUT",
-          "path": "/api/business-services/{id}",
-          "summary": "Update Existing Business Service",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
-          ],
-          "requestBody": {
-            "name": "Online Payment",
-            "businessUnit": "Digital Channels",
-            "owner": "VP Digital Payments",
-            "criticality": "CRITICAL",
-            "availabilityTarget": "99.99% Uptime, 24/7",
-            "status": "ACTIVE",
-            "description": "Updated scope description."
-          },
-          "responseStatus": "200 OK | 404 Not Found",
-          "responseBody": {
-            "id": 1,
-            "code": "BS-001",
-            "name": "Online Payment",
-            "owner": "VP Digital Payments"
-          }
-        },
-        {
-          "method": "DELETE",
-          "path": "/api/business-services/{id}",
-          "summary": "Delete Business Service (Unmaps linked assets & removes its dependencies)",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Business Service ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "204 No Content | 404 Not Found",
-          "responseBody": null
-        },
-        {
-          "method": "GET",
-          "path": "/api/assets/dependencies",
-          "summary": "List Formal Service-to-Asset Dependencies (Service Dependencies Tab)",
-          "access": "READ",
-          "params": [
-            { "name": "businessServiceId", "in": "query", "type": "long", "required": false, "desc": "Filter by business service ID" },
-            { "name": "assetId", "in": "query", "type": "long", "required": false, "desc": "Filter by asset ID" },
-            { "name": "criticality", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by dependency criticality" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": [
-            {
-              "id": 1,
-              "businessServiceId": 1,
-              "businessServiceCode": "BS-001",
-              "businessServiceName": "Online Payment",
-              "assetId": 2,
-              "assetCode": "AST-1002",
-              "assetName": "Payment API",
-              "assetType": "WEB_API_APP",
-              "assetEnvironment": "PRODUCTION",
-              "assetInternetFacing": true,
-              "relationship": "Processes transactions",
-              "criticality": "CRITICAL",
-              "criticalityLabel": "Critical (Tier 1)",
-              "validated": true,
-              "notes": "Confirmed via CMDB & architecture review",
-              "createdAt": "2026-12-09T14:15:00Z"
-            }
-          ]
-        },
-        {
-          "method": "POST",
-          "path": "/api/assets/dependencies",
-          "summary": "Create Service-to-Asset Dependency Link",
-          "access": "WRITE",
-          "params": [],
-          "requestBody": {
-            "businessServiceId": 1,
-            "assetId": 2,
-            "relationship": "Processes transactions",
-            "criticality": "CRITICAL",
-            "validated": true,
-            "notes": "Confirmed by Payment Architecture team"
-          },
-          "responseStatus": "201 Created | 409 Conflict (Duplicate Link)",
-          "responseBody": {
-            "id": 1,
-            "businessServiceCode": "BS-001",
-            "assetCode": "AST-1002",
-            "relationship": "Processes transactions",
-            "criticality": "CRITICAL",
-            "validated": true
-          }
-        },
-        {
-          "method": "DELETE",
-          "path": "/api/assets/dependencies/{id}",
-          "summary": "Remove Service-to-Asset Dependency Link",
-          "access": "WRITE",
-          "params": [
-            { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Dependency ID" }
-          ],
-          "requestBody": null,
-          "responseStatus": "204 No Content | 404 Not Found",
-          "responseBody": null
-        },
-        {
-          "method": "GET",
-          "path": "/api/assets/exposure",
-          "summary": "Get Asset Risk & Exposure Overview (Risk & Exposure Tab — Prioritized)",
-          "access": "READ",
-          "params": [
-            { "name": "priority", "in": "query", "type": "CriticalityTier", "required": false, "desc": "Filter by computed exposure priority" },
-            { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search by asset name, code, exposure, or business context" }
-          ],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": [
-            {
-              "assetId": 1,
-              "assetCode": "AST-1001",
-              "assetName": "API-Payment-Srv",
-              "findingHighlight": "CVE-2024-3888",
-              "technicalExposure": "Internet-facing · Confidential · CRITICAL CVE",
-              "businessContext": "Online Payment · PRODUCTION",
-              "priority": "CRITICAL",
-              "internetFacing": true,
-              "openCveCount": 3,
-              "highestCveSeverity": "CRITICAL"
-            }
-          ]
-        },
-        {
-          "method": "GET",
-          "path": "/api/assets/governance",
-          "summary": "Get Asset Lifecycle Stages & Governance Checklist (Lifecycle & Governance Tab)",
-          "access": "READ",
-          "params": [],
-          "requestBody": null,
-          "responseStatus": "200 OK",
-          "responseBody": {
-            "policyReference": "ISO-27001-A.8.1",
-            "lifecycleStages": [
-              { "stage": "REQUESTED_PLANNED", "label": "Requested / Planned", "description": "Business need, sponsor and budget recorded", "assetCount": 10 },
-              { "stage": "ACQUIRED_PROVISIONED", "label": "Acquired / Provisioned", "description": "Asset ID, owner, configuration and supplier captured", "assetCount": 14 },
-              { "stage": "IN_SERVICE", "label": "In Service", "description": "Classification, service mapping and control baseline maintained", "assetCount": 195 },
-              { "stage": "UNDER_REVIEW_MAINTENANCE", "label": "Under Review / Maintenance", "description": "Periodic reassessment, patching and ownership validation", "assetCount": 21 },
-              { "stage": "RETIRED_DISPOSED", "label": "Retired / Disposed", "description": "Access revoked, data securely disposed and record retained", "assetCount": 8 }
-            ],
-            "checklist": {
-              "ownershipAssigned": { "count": 236, "total": 248, "percentage": 95 },
-              "businessServiceMapped": { "count": 211, "total": 248, "percentage": 85 },
-              "dataClassificationApplied": { "count": 216, "total": 248, "percentage": 87 },
-              "inventoryReviewedAttested": { "count": 189, "total": 248, "percentage": 76 }
-            }
-          }
         }
       ]
     }
