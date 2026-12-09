@@ -1,7 +1,7 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "lastUpdated": "2026-12-09",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-09",
+      "branch": "feature/grc-risk-register",
+      "module": "Risk Register",
+      "summary": "13 endpoints covering full Risk Register KPIs, paginated table with filters, New/Edit/View/Delete Risk with 15 enterprise fields, Comments, Assign to Team, Mark as Resolved, AI Automated Correlation, and CSV Export."
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-09",
@@ -1070,6 +1077,245 @@
               "requestBody": null,
               "responseStatus": "200 OK | 404",
               "responseBody": { "id": 2, "status": "DISMISSED" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk-register",
+      "name": "Module 4: Risk Register",
+      "branch": "feature/grc-risk-register",
+      "migration": "V12__risk_register_enterprise_fields.sql",
+      "description": "Everything the Risk Register page needs: top 4 KPI cards, paginated & filtered enterprise table, Add/Edit Risk modal (all 4 sections), View Risk detail page (with AI Recommendations, Mark as Resolved, Assign to Team, Comments), AI Automated Correlation banner, and CSV export.",
+      "rbac": {
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, EXEC_MGMT",
+        "write": "CISO, GRC_ANALYST"
+      },
+      "uiMap": [
+        { "ui": "Top 4 KPI Cards + Paginated Risk Table + Filters", "method": "GET", "path": "/api/risks/register" },
+        { "ui": "Full Risk List (Unpaginated Array)", "method": "GET", "path": "/api/risks" },
+        { "ui": "Modal: + Add Risk (4-Section Form)", "method": "POST", "path": "/api/risks" },
+        { "ui": "Page: View Risk (Full Details + AI Recommendations + Comments)", "method": "GET", "path": "/api/risks/{id}/detail" },
+        { "ui": "Modal: Edit Risk (Save Risk)", "method": "PUT", "path": "/api/risks/{id}" },
+        { "ui": "Modal: Deletion Warning (Delete Risk)", "method": "DELETE", "path": "/api/risks/{id}" },
+        { "ui": "Button: Mark as Resolved", "method": "POST", "path": "/api/risks/{id}/resolve" },
+        { "ui": "Button: Assign to Team", "method": "PATCH", "path": "/api/risks/{id}/assign" },
+        { "ui": "Button: Add Comment / List Comments", "method": "POST / GET", "path": "/api/risks/{id}/comments" },
+        { "ui": "Banner: AI Automated Correlation (View Attack Path / Generate Fix)", "method": "GET", "path": "/api/risks/ai-correlation" },
+        { "ui": "Button: Export (CSV)", "method": "GET", "path": "/api/risks/export" }
+      ],
+      "enums": {
+        "RiskStatus (Dropdown)": ["OPEN", "IN_PROGRESS", "CLOSED"],
+        "Treatment / ResponseStrategy (Dropdown)": ["MITIGATE", "ACCEPT", "TRANSFER", "AVOID"],
+        "Inherent / Residual Level": ["CRITICAL (16-25)", "HIGH (10-15)", "MEDIUM (5-9)", "LOW (1-4)"],
+        "ControlEffectiveness (Dropdown)": ["EFFECTIVE", "PARTIALLY_EFFECTIVE", "INEFFECTIVE"],
+        "ReviewFrequency (Dropdown)": ["WEEKLY", "BI_WEEKLY", "MONTHLY", "QUARTERLY", "SEMI_ANNUALLY", "ANNUALLY"]
+      },
+      "groups": [
+        {
+          "title": "A. Risk Register Table, KPIs, AI Correlation & Export",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/risks/register",
+              "summary": "Loads the 4 top KPI cards (Total Tracked, Critical/High, In Remediation, Closed/Mitigated) plus paginated & filtered Risk Register rows.",
+              "access": "READ",
+              "params": [
+                { "name": "q", "in": "query", "type": "string", "required": false, "desc": "Search by risk ID, CVE, title, owner, asset, or action plan" },
+                { "name": "inherentLevel", "in": "query", "type": "Level", "required": false, "desc": "CRITICAL | HIGH | MEDIUM | LOW" },
+                { "name": "status", "in": "query", "type": "Status", "required": false, "desc": "OPEN | IN_PROGRESS | CLOSED" },
+                { "name": "treatment", "in": "query", "type": "Treatment", "required": false, "desc": "MITIGATE | ACCEPT | TRANSFER | AVOID" },
+                { "name": "page / size", "in": "query", "type": "int", "required": false, "desc": "Pagination (default page=0, size=10)" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "kpis": {
+                  "totalTracked": 127,
+                  "addedThisWeek": 4,
+                  "criticalHighCount": 23,
+                  "criticalHighPercentage": 18.1,
+                  "inRemediationCount": 45,
+                  "inRemediationPercentage": 35.4,
+                  "closedMitigatedCount": 59,
+                  "closedMitigatedPercentage": 46.5
+                },
+                "content": [
+                  {
+                    "id": 1,
+                    "code": "RSK-001",
+                    "title": "Adversarial AI & LLM Prompt Injection",
+                    "category": "Threat & AI Security",
+                    "detectionSource": "AI Gateway Telemetry & WAF Anomaly Logs",
+                    "threatSource": "External Cybercriminals",
+                    "affectedAsset": "LLM Agent API & Customer Support Gateway",
+                    "businessService": "Executive Communications & Finance",
+                    "owner": "CISO / SecOps",
+                    "likelihood": 4,
+                    "impact": 4,
+                    "inherentScore": 16,
+                    "inherentLevel": "CRITICAL",
+                    "controlEffectiveness": "PARTIALLY_EFFECTIVE",
+                    "residualScore": 6,
+                    "residualLevel": "MEDIUM",
+                    "treatment": "MITIGATE",
+                    "actionPlanId": "PLN-2026-011",
+                    "treatmentDueDate": "2026-06-30",
+                    "reviewFrequency": "QUARTERLY",
+                    "status": "IN_PROGRESS"
+                  }
+                ],
+                "page": 0,
+                "size": 10,
+                "totalElements": 127,
+                "totalPages": 13
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/risks/ai-correlation",
+              "summary": "AI Automated Correlation banner — identifies lateral movement vectors linking high/critical risks to affected assets with recommended fixes.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "identifiedVectors": 3,
+                "headline": "AI Truvia identified 3 lateral movement vector(s) linking RSK-001 to prod-db-01.",
+                "attackPaths": [
+                  { "riskId": 1, "riskCode": "RSK-001", "riskTitle": "Adversarial AI & Prompt Injection", "affectedAsset": "prod-db-01", "vectorSummary": "RSK-001 (CRITICAL) exposes prod-db-01 via Threat & AI Security", "recommendedFix": "Deploy NeMo Guardrails on inference ingress." }
+                ]
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/risks/export",
+              "summary": "Downloads the Risk Register as a UTF-8 CSV file.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK (text/csv)",
+              "responseBody": "Code,Title,Category,Business service,Owner,Likelihood,Impact,Inherent score,Inherent level,..."
+            }
+          ]
+        },
+        {
+          "title": "B. Create, View, Edit & Delete Risk (Modals & Detail Page)",
+          "endpoints": [
+            {
+              "method": "POST",
+              "path": "/api/risks",
+              "summary": "Add New Risk modal — supports all 4 form sections (auto-assigns RSK-XXX). Extended fields are optional.",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "title": "Adversarial AI & Prompt Injection",
+                "description": "Direct jailbreak prompts bypass input moderation layers.",
+                "category": "Threat & AI Security",
+                "businessService": "Executive Communications & Finance",
+                "owner": "CISO / SecOps",
+                "detectionSource": "AI Gateway Telemetry & WAF Anomaly Logs",
+                "threatSource": "External Cybercriminals",
+                "affectedAsset": "LLM Agent API & Customer Support Gateway",
+                "likelihood": 4,
+                "impact": 4,
+                "existingControls": "WAF prompt pattern filters, LLM token rate limiting",
+                "controlEffectiveness": "PARTIALLY_EFFECTIVE",
+                "residualLikelihood": 2,
+                "residualImpact": 3,
+                "treatment": "MITIGATE",
+                "actionPlanId": "PLN-2026-011",
+                "mitigationSummary": "Deploy NeMo Guardrails on inference ingress.",
+                "actionOwner": "Sara Al-Hassan",
+                "treatmentDueDate": "2026-06-30",
+                "reviewFrequency": "QUARTERLY",
+                "status": "OPEN",
+                "notes": "Targeting Q3 board audit."
+              },
+              "responseStatus": "201 Created | 400",
+              "responseBody": { "id": 1, "code": "RSK-001", "inherentScore": 16, "inherentLevel": "CRITICAL", "residualScore": 6, "residualLevel": "MEDIUM" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/risks/{id}/detail",
+              "summary": "View Risk page — returns full risk record, tailored AI Recommendations bullets, and collaboration comments.",
+              "access": "READ",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": {
+                "risk": { "id": 1, "code": "RSK-001", "title": "Adversarial AI & Prompt Injection", "inherentScore": 16, "residualScore": 6 },
+                "aiRecommendations": ["Enforce parameterized queries and strict input/output validation guardrails.", "Apply WAF / ingress anomaly filtering rules on exposed endpoints."],
+                "comments": [{ "id": 1, "authorName": "Mohamed Shosha", "body": "WAF rule deployed in staging.", "createdAt": "2026-12-09T17:45:00Z" }]
+              }
+            },
+            {
+              "method": "PUT",
+              "path": "/api/risks/{id}",
+              "summary": "Edit The Risk modal (Save Risk button).",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": { "title": "Updated Risk Title", "category": "Threat & AI Security", "businessService": "Core API", "owner": "SecOps Lead", "likelihood": 4, "impact": 4, "residualLikelihood": 2, "residualImpact": 2, "treatment": "MITIGATE", "status": "IN_PROGRESS" },
+              "responseStatus": "200 OK | 400 | 404",
+              "responseBody": { "id": 1, "code": "RSK-001", "status": "IN_PROGRESS", "residualScore": 4, "residualLevel": "LOW" }
+            },
+            {
+              "method": "DELETE",
+              "path": "/api/risks/{id}",
+              "summary": "Deletion Warning modal (Delete button) — permanently deletes the risk and its comments.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "204 No Content | 404",
+              "responseBody": null
+            }
+          ]
+        },
+        {
+          "title": "C. View Risk Quick Actions (Resolve, Assign & Comments)",
+          "endpoints": [
+            {
+              "method": "POST",
+              "path": "/api/risks/{id}/resolve",
+              "summary": "Mark as Resolved button — sets status = CLOSED, records closedAt, updates snapshot & activity feed.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "code": "RSK-001", "status": "CLOSED", "closedAt": "2026-12-09T17:50:00Z" }
+            },
+            {
+              "method": "PATCH",
+              "path": "/api/risks/{id}/assign",
+              "summary": "Assign to Team button — updates risk owner and/or remediation action owner.",
+              "access": "WRITE",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": { "owner": "SecOps Team", "actionOwner": "Ahmed Ali" },
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "code": "RSK-001", "owner": "SecOps Team", "actionOwner": "Ahmed Ali" }
+            },
+            {
+              "method": "POST",
+              "path": "/api/risks/{id}/comments",
+              "summary": "Add Comment button on View Risk page (GET /api/risks/{id}/comments lists all comments).",
+              "access": "READ",
+              "params": [
+                { "name": "id", "in": "path", "type": "long", "required": true, "desc": "Risk ID" }
+              ],
+              "requestBody": { "body": "WAF rule deployed in staging for validation." },
+              "responseStatus": "201 Created | 404",
+              "responseBody": { "id": 1, "riskId": 1, "authorName": "Mohamed Shosha", "body": "WAF rule deployed in staging for validation.", "createdAt": "2026-12-09T17:52:00Z" }
             }
           ]
         }

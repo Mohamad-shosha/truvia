@@ -9,20 +9,34 @@ import com.nextrisk.auth.service.AuthService;
 import com.nextrisk.common.ApiException;
 import com.nextrisk.risk.RiskEnums.Level;
 import com.nextrisk.risk.RiskEnums.Status;
+import com.nextrisk.risk.RiskEnums.Treatment;
+import com.nextrisk.risk.dto.RiskDtos.AiCorrelationResponse;
+import com.nextrisk.risk.dto.RiskDtos.AssignRiskRequest;
+import com.nextrisk.risk.dto.RiskDtos.AttackPathItem;
+import com.nextrisk.risk.dto.RiskDtos.RiskCommentRequest;
+import com.nextrisk.risk.dto.RiskDtos.RiskCommentResponse;
+import com.nextrisk.risk.dto.RiskDtos.RiskDetailResponse;
 import com.nextrisk.risk.dto.RiskDtos.RiskOverview;
+import com.nextrisk.risk.dto.RiskDtos.RiskRegisterKpis;
+import com.nextrisk.risk.dto.RiskDtos.RiskRegisterPageResponse;
 import com.nextrisk.risk.dto.RiskDtos.RiskRequest;
 import com.nextrisk.risk.dto.RiskDtos.RiskResponse;
 import com.nextrisk.risk.dto.RiskDtos.TrendPoint;
 import com.nextrisk.risk.entity.Risk;
+import com.nextrisk.risk.entity.RiskComment;
 import com.nextrisk.risk.entity.RiskSnapshot;
+import com.nextrisk.risk.repository.RiskCommentRepository;
 import com.nextrisk.risk.repository.RiskRepository;
 import com.nextrisk.risk.repository.RiskSnapshotRepository;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -40,15 +54,18 @@ public class RiskService {
             .thenComparing(Risk::getId);
 
     private final RiskRepository risks;
+    private final RiskCommentRepository comments;
     private final RiskSnapshotRepository snapshots;
     private final RiskSnapshotService snapshotService;
     private final UserRepository users;
     private final ActivityService activity;
     private final NotificationService notifications;
 
-    public RiskService(RiskRepository risks, RiskSnapshotRepository snapshots, RiskSnapshotService snapshotService,
-            UserRepository users, ActivityService activity, NotificationService notifications) {
+    public RiskService(RiskRepository risks, RiskCommentRepository comments, RiskSnapshotRepository snapshots,
+            RiskSnapshotService snapshotService, UserRepository users, ActivityService activity,
+            NotificationService notifications) {
         this.risks = risks;
+        this.comments = comments;
         this.snapshots = snapshots;
         this.snapshotService = snapshotService;
         this.users = users;
@@ -62,8 +79,127 @@ public class RiskService {
     }
 
     @Transactional(readOnly = true)
+    public RiskRegisterPageResponse registerPage(String q, Level inherentLevel, Status status, Treatment treatment,
+            int page, int size) {
+        List<Risk> all = risks.findAllByOrderByIdAsc();
+        Instant weekAgo = Instant.now().minus(7, ChronoUnit.DAYS);
+        long total = all.size();
+        long addedThisWeek = all.stream().filter(r -> r.getCreatedAt() != null && r.getCreatedAt().isAfter(weekAgo)).count();
+        long critHigh = all.stream().filter(r -> r.isActive() && r.inherentLevel().atLeastHigh()).count();
+        long inRem = all.stream().filter(r -> r.getStatus() == Status.IN_PROGRESS).count();
+        long closed = all.stream().filter(r -> r.getStatus() == Status.CLOSED).count();
+
+        RiskRegisterKpis kpis = new RiskRegisterKpis(
+                total, addedThisWeek,
+                critHigh, pct1(critHigh, total),
+                inRem, pct1(inRem, total),
+                closed, pct1(closed, total));
+
+        String needle = q == null ? "" : q.trim().toLowerCase(Locale.ROOT);
+        List<Risk> filtered = all.stream()
+                .filter(r -> inherentLevel == null || r.inherentLevel() == inherentLevel)
+                .filter(r -> status == null || r.getStatus() == status)
+                .filter(r -> treatment == null || r.getTreatment() == treatment)
+                .filter(r -> needle.isEmpty() || matchesSearch(r, needle))
+                .toList();
+
+        int safePage = Math.max(0, page);
+        int safeSize = Math.max(1, Math.min(size, 100));
+        int totalFiltered = filtered.size();
+        int from = Math.min(safePage * safeSize, totalFiltered);
+        int to = Math.min(from + safeSize, totalFiltered);
+        List<RiskResponse> content = filtered.subList(from, to).stream().map(RiskResponse::from).toList();
+        int totalPages = totalFiltered == 0 ? 0 : (int) Math.ceil((double) totalFiltered / safeSize);
+
+        return new RiskRegisterPageResponse(kpis, content, safePage, safeSize, totalFiltered, totalPages);
+    }
+
+    @Transactional(readOnly = true)
     public RiskResponse get(long id) {
         return RiskResponse.from(find(id));
+    }
+
+    @Transactional(readOnly = true)
+    public RiskDetailResponse getDetail(long id) {
+        Risk risk = find(id);
+        List<RiskCommentResponse> commentList = comments.findByRiskIdOrderByCreatedAtDescIdDesc(id).stream()
+                .map(RiskCommentResponse::from).toList();
+        return new RiskDetailResponse(RiskResponse.from(risk), buildAiRecommendations(risk), commentList);
+    }
+
+    @Transactional
+    public RiskResponse resolve(String actorSubject, long id) {
+        User actor = actor(actorSubject);
+        Risk risk = find(id);
+        Instant now = Instant.now();
+        risk.changeStatus(Status.CLOSED, now);
+        risk.setUpdatedAt(now);
+        activity.record(actor, ActivityService.RISK_STATUS, risk.getCode() + " marked as Resolved", risk.getTitle());
+        snapshotService.recordToday();
+        return RiskResponse.from(risk);
+    }
+
+    @Transactional
+    public RiskResponse assign(String actorSubject, long id, AssignRiskRequest req) {
+        User actor = actor(actorSubject);
+        Risk risk = find(id);
+        risk.setOwner(req.owner().trim());
+        if (req.actionOwner() != null && !req.actionOwner().isBlank()) {
+            risk.setActionOwner(req.actionOwner().trim());
+        }
+        risk.setUpdatedAt(Instant.now());
+        activity.record(actor, ActivityService.RISK_UPDATED, risk.getCode() + " assigned to " + risk.getOwner(),
+                risk.getTitle());
+        return RiskResponse.from(risk);
+    }
+
+    @Transactional(readOnly = true)
+    public List<RiskCommentResponse> listComments(long riskId) {
+        find(riskId);
+        return comments.findByRiskIdOrderByCreatedAtDescIdDesc(riskId).stream()
+                .map(RiskCommentResponse::from).toList();
+    }
+
+    @Transactional
+    public RiskCommentResponse addComment(String actorSubject, long riskId, RiskCommentRequest req) {
+        User actor = actor(actorSubject);
+        Risk risk = find(riskId);
+        RiskComment c = new RiskComment();
+        c.setRiskId(risk.getId());
+        c.setAuthorId(actor.getId());
+        c.setAuthorName(actor.getFullName());
+        c.setBody(req.body().trim());
+        c.setCreatedAt(Instant.now());
+        RiskComment saved = comments.save(c);
+        activity.record(actor, ActivityService.RISK_UPDATED, "Comment added on " + risk.getCode(),
+                saved.getBody().length() > 120 ? saved.getBody().substring(0, 120) + "..." : saved.getBody());
+        return RiskCommentResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public AiCorrelationResponse aiCorrelation() {
+        List<Risk> highRisks = risks.findAllByOrderByIdAsc().stream()
+                .filter(r -> r.isActive() && r.inherentLevel().atLeastHigh())
+                .sorted(BY_SEVERITY)
+                .limit(5)
+                .toList();
+        List<AttackPathItem> paths = highRisks.stream().map(r -> {
+            String asset = r.getAffectedAsset() != null && !r.getAffectedAsset().isBlank()
+                    ? r.getAffectedAsset()
+                    : r.getBusinessService();
+            String fix = r.getMitigationSummary() != null && !r.getMitigationSummary().isBlank()
+                    ? r.getMitigationSummary()
+                    : "Enforce least-privilege controls, validate inputs, and schedule remediation verification for " + asset + ".";
+            return new AttackPathItem(
+                    r.getId(), r.getCode(), r.getTitle(), asset,
+                    r.getCode() + " (" + r.inherentLevel() + ") exposes " + asset + " via " + r.getCategory(),
+                    fix);
+        }).toList();
+        String headline = paths.isEmpty()
+                ? "AI Truvia detected 0 active high-priority lateral movement vectors."
+                : "AI Truvia identified " + paths.size() + " lateral movement vector(s) linking "
+                        + paths.get(0).riskCode() + " to " + paths.get(0).affectedAsset() + ".";
+        return new AiCorrelationResponse(paths.size(), headline, paths);
     }
 
     @Transactional
@@ -211,16 +347,79 @@ public class RiskService {
 
     private static void apply(Risk risk, RiskRequest req, Instant now) {
         risk.setTitle(req.title().trim());
-        risk.setDescription(req.description() == null || req.description().isBlank() ? null : req.description().trim());
+        risk.setDescription(trimOrNull(req.description()));
         risk.setCategory(req.category().trim());
+        risk.setDetectionSource(trimOrNull(req.detectionSource()));
+        risk.setThreatSource(trimOrNull(req.threatSource()));
+        risk.setAffectedAsset(trimOrNull(req.affectedAsset()));
+        risk.setVulnerabilityRef(trimOrNull(req.vulnerabilityRef()));
         risk.setBusinessService(req.businessService().trim());
         risk.setOwner(req.owner().trim());
         risk.setLikelihood(req.likelihood());
         risk.setImpact(req.impact());
+        risk.setExistingControls(trimOrNull(req.existingControls()));
+        risk.setControlEffectiveness(req.controlEffectiveness());
         risk.setResidualLikelihood(req.residualLikelihood());
         risk.setResidualImpact(req.residualImpact());
+        risk.setWithinAppetite(req.withinAppetite());
+        risk.setEstimatedFinancialExposure(req.estimatedFinancialExposure());
         risk.setTreatment(req.treatment());
+        risk.setActionPlanId(trimOrNull(req.actionPlanId()));
+        risk.setMitigationSummary(trimOrNull(req.mitigationSummary()));
+        risk.setActionOwner(trimOrNull(req.actionOwner()));
+        risk.setTreatmentDueDate(req.treatmentDueDate());
+        risk.setReviewFrequency(req.reviewFrequency());
+        risk.setNextReviewDate(req.nextReviewDate());
+        risk.setNotes(trimOrNull(req.notes()));
         risk.changeStatus(req.status(), now);
+    }
+
+    private static String trimOrNull(String v) {
+        if (v == null) return null;
+        String t = v.trim();
+        return t.isEmpty() ? null : t;
+    }
+
+    private static double pct1(long part, long total) {
+        if (total == 0) return 0.0;
+        return Math.round((part * 1000.0) / total) / 10.0;
+    }
+
+    private static boolean matchesSearch(Risk r, String needle) {
+        return contains(r.getCode(), needle) || contains(r.getTitle(), needle)
+                || contains(r.getDescription(), needle) || contains(r.getCategory(), needle)
+                || contains(r.getOwner(), needle) || contains(r.getBusinessService(), needle)
+                || contains(r.getAffectedAsset(), needle) || contains(r.getVulnerabilityRef(), needle)
+                || contains(r.getActionPlanId(), needle);
+    }
+
+    private static boolean contains(String v, String needle) {
+        return v != null && v.toLowerCase(Locale.ROOT).contains(needle);
+    }
+
+    private static List<String> buildAiRecommendations(Risk r) {
+        List<String> recs = new ArrayList<>();
+        String text = ((r.getTitle() == null ? "" : r.getTitle()) + " "
+                + (r.getCategory() == null ? "" : r.getCategory())).toLowerCase(Locale.ROOT);
+        if (text.contains("sql") || text.contains("injection") || text.contains("prompt")) {
+            recs.add("Enforce parameterized queries and strict input/output validation guardrails.");
+            recs.add("Apply WAF / ingress anomaly filtering rules on exposed endpoints.");
+        } else if (text.contains("mfa") || text.contains("identity") || text.contains("credential")) {
+            recs.add("Enforce phishing-resistant MFA (FIDO2 / WebAuthn) for all privileged accounts.");
+            recs.add("Enable continuous session risk evaluation and short-lived access tokens.");
+        } else if (text.contains("ransomware") || text.contains("malware")) {
+            recs.add("Enforce immutable air-gapped backups and Tier-0 administrative isolation.");
+            recs.add("Verify EDR telemetry coverage and automated containment playbooks.");
+        } else {
+            recs.add("Review and harden existing controls on " + (r.getAffectedAsset() != null ? r.getAffectedAsset() : r.getBusinessService()) + ".");
+            recs.add("Validate automated monitoring and alerting coverage for " + r.getCategory() + ".");
+        }
+        if (r.getMitigationSummary() != null && !r.getMitigationSummary().isBlank()) {
+            recs.add("Track remediation action plan" + (r.getActionPlanId() != null ? " (" + r.getActionPlanId() + ")" : "") + " to target closure.");
+        } else {
+            recs.add("Assign a formal mitigation action plan and target due date.");
+        }
+        return recs;
     }
 
     private Risk find(long id) {
