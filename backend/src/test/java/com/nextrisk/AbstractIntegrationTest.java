@@ -59,6 +59,9 @@ public abstract class AbstractIntegrationTest {
         jdbc.update("DELETE FROM user_preferences");
         jdbc.update("DELETE FROM user_avatars");
         jdbc.update("DELETE FROM support_tickets");
+        jdbc.update("DELETE FROM service_asset_dependencies");
+        jdbc.update("DELETE FROM assets");
+        jdbc.update("DELETE FROM business_services");
         jdbc.update("DELETE FROM risks");
         jdbc.update("DELETE FROM risk_snapshots");
         jdbc.update("DELETE FROM activity_events");
