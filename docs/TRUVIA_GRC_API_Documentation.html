@@ -293,7 +293,7 @@
         </svg>
         <span class="brand-name">TRUVIA</span>
       </div>
-      <span class="brand-tag">GRC Backend API · v1.2.0</span>
+      <span class="brand-tag">GRC Backend API · v1.3.0</span>
     </div>
 
     <div class="cover-main">
@@ -302,10 +302,10 @@
       <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers. Living document updated automatically after every completed GRC backend module.</p>
 
       <div class="cover-stats">
-        <div class="cstat"><div class="cstat-val">3</div><div class="cstat-lbl">Modules Ready</div></div>
-        <div class="cstat"><div class="cstat-val">47</div><div class="cstat-lbl">REST Endpoints</div></div>
+        <div class="cstat"><div class="cstat-val">4</div><div class="cstat-lbl">Modules Ready</div></div>
+        <div class="cstat"><div class="cstat-val">57</div><div class="cstat-lbl">REST Endpoints</div></div>
         <div class="cstat"><div class="cstat-val">JWT</div><div class="cstat-lbl">Bearer Auth</div></div>
-        <div class="cstat"><div class="cstat-val">v1.2.0</div><div class="cstat-lbl">Release</div></div>
+        <div class="cstat"><div class="cstat-val">v1.3.0</div><div class="cstat-lbl">Release</div></div>
       </div>
 
       <div class="toc-box">
@@ -331,6 +331,13 @@
             <div class="toc-sub">Everything the Executive GRC Dashboard page needs: top 4 KPIs, Risk Score Trend, 5x5 Risk Heat Map + Formula Calibration modal, 3 Donut charts, Top Risks table, Autonomous AI Recommendations, Recent Activity, and CSV export.</div>
           </div>
           <span class="toc-count">8 APIs</span>
+        </div><div class="toc-item">
+          <span class="toc-num">04</span>
+          <div class="toc-body">
+            <div class="toc-title">Risk Register</div>
+            <div class="toc-sub">Everything the Risk Register page needs: top 4 KPI cards, paginated &amp; filtered enterprise table, Add/Edit Risk modal (all 4 sections), View Risk detail page (with AI Recommendations, Mark as Resolved, Assign to Team, Comments), AI Automated Correlation banner, and CSV export.</div>
+          </div>
+          <span class="toc-count">10 APIs</span>
         </div>
       </div>
     </div>
@@ -383,7 +390,7 @@ Content-Type: application/json</code></pre>
     <h3 class="section-heading">Document Changelog</h3>
     <table class="data-table">
       <thead><tr><th style="width:10%">Version</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Highlights</th></tr></thead>
-      <tbody><tr><td><strong>v1.2.0</strong></td><td>2026-12-09</td><td><strong>Executive GRC Dashboard</strong></td><td>8 new Executive Dashboard endpoints covering unified KPIs, Risk Score Trend, configurable 5x5 Risk Assessment Formula &amp; Matrix, 3 Donut breakdowns, Top Risks, Autonomous AI Recommendations, Live Activity, and CSV Export.</td></tr><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
+      <tbody><tr><td><strong>v1.3.0</strong></td><td>2026-12-09</td><td><strong>Risk Register</strong></td><td>13 endpoints covering full Risk Register KPIs, paginated table with filters, New/Edit/View/Delete Risk with 15 enterprise fields, Comments, Assign to Team, Mark as Resolved, AI Automated Correlation, and CSV Export.</td></tr><tr><td><strong>v1.2.0</strong></td><td>2026-12-09</td><td><strong>Executive GRC Dashboard</strong></td><td>8 new Executive Dashboard endpoints covering unified KPIs, Risk Score Trend, configurable 5x5 Risk Assessment Formula &amp; Matrix, 3 Donut breakdowns, Top Risks, Autonomous AI Recommendations, Live Activity, and CSV Export.</td></tr><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
     </table>
   </section>
 
@@ -1569,6 +1576,277 @@ Content-Type: application/json</code></pre>
 
       <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
       <div class="enum-grid"><div class="enum-card"><div class="enum-name">Period Days (Dropdown)</div><div class="enum-vals"><span class=chip>7 (Last 7 Days)</span><span class=chip>30 (Last 30 Days)</span><span class=chip>90 (Last 90 Days)</span></div></div><div class="enum-card"><div class="enum-name">RecommendationPriority</div><div class="enum-vals"><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">RecommendationStatus</div><div class="enum-vals"><span class=chip>PENDING</span><span class=chip>APPLIED</span><span class=chip>DISMISSED</span></div></div><div class="enum-card"><div class="enum-name">RiskMatrixLevel</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div></div>
+    </section>
+    
+    <section class="module-page">
+      <div class="mod-banner">
+        <div class="mod-banner-left">
+          <div class="mod-num">MODULE 04</div>
+          <h2>Risk Register</h2>
+          <p>Everything the Risk Register page needs: top 4 KPI cards, paginated &amp; filtered enterprise table, Add/Edit Risk modal (all 4 sections), View Risk detail page (with AI Recommendations, Mark as Resolved, Assign to Team, Comments), AI Automated Correlation banner, and CSV export.</p>
+        </div>
+        <div class="mod-stat">
+          <div class="mod-stat-num">10</div>
+          <div class="mod-stat-lbl">Endpoints</div>
+        </div>
+      </div>
+
+      <div class="rbac-card">
+        <div class="rbac-row"><span class="rbac-tag rbac-read">READ</span><span>ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, EXEC_MGMT</span></div>
+        <div class="rbac-row"><span class="rbac-tag rbac-write">WRITE</span><span>CISO, GRC_ANALYST</span></div>
+      </div>
+
+      <h3 class="section-heading">Screen-to-API Cheat Sheet</h3>
+      <table class="data-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:19%">Method</th><th style="width:31%">Endpoint</th></tr></thead>
+        <tbody><tr><td><strong>Top 4 KPI Cards + Paginated Risk Table + Filters</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/risks/register</code></td></tr><tr><td><strong>Full Risk List (Unpaginated Array)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/risks</code></td></tr><tr><td><strong>Modal: + Add Risk (4-Section Form)</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/risks</code></td></tr><tr><td><strong>Page: View Risk (Full Details + AI Recommendations + Comments)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/risks/{id}/detail</code></td></tr><tr><td><strong>Modal: Edit Risk (Save Risk)</strong></td><td><span class='method-mini'>PUT</span></td><td><code>/api/risks/{id}</code></td></tr><tr><td><strong>Modal: Deletion Warning (Delete Risk)</strong></td><td><span class='method-mini'>DELETE</span></td><td><code>/api/risks/{id}</code></td></tr><tr><td><strong>Button: Mark as Resolved</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/risks/{id}/resolve</code></td></tr><tr><td><strong>Button: Assign to Team</strong></td><td><span class='method-mini'>PATCH</span></td><td><code>/api/risks/{id}/assign</code></td></tr><tr><td><strong>Button: Add Comment / List Comments</strong></td><td><span class='method-mini'>POST / GET</span></td><td><code>/api/risks/{id}/comments</code></td></tr><tr><td><strong>Banner: AI Automated Correlation (View Attack Path / Generate Fix)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/risks/ai-correlation</code></td></tr><tr><td><strong>Button: Export (CSV)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/risks/export</code></td></tr></tbody>
+      </table>
+
+      <h3 class="section-heading">A. Risk Register Table, KPIs, AI Correlation &amp; Export</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/risks/register</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Loads the 4 top KPI cards (Total Tracked, Critical/High, In Remediation, Closed/Mitigated) plus paginated &amp; filtered Risk Register rows.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>q</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Search by risk ID, CVE, title, owner, asset, or action plan</td></tr><tr><td><code>inherentLevel</code></td><td><span class='in-tag'>query</span></td><td><code>Level</code></td><td><span class="opt">Optional</span></td><td>CRITICAL | HIGH | MEDIUM | LOW</td></tr><tr><td><code>status</code></td><td><span class='in-tag'>query</span></td><td><code>Status</code></td><td><span class="opt">Optional</span></td><td>OPEN | IN_PROGRESS | CLOSED</td></tr><tr><td><code>treatment</code></td><td><span class='in-tag'>query</span></td><td><code>Treatment</code></td><td><span class="opt">Optional</span></td><td>MITIGATE | ACCEPT | TRANSFER | AVOID</td></tr><tr><td><code>page / size</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Pagination (default page=0, size=10)</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;kpis&quot;</span>: {
+    <span class="jk">&quot;totalTracked&quot;</span>: <span class="jn">127</span>,
+    <span class="jk">&quot;addedThisWeek&quot;</span>: <span class="jn">4</span>,
+    <span class="jk">&quot;criticalHighCount&quot;</span>: <span class="jn">23</span>,
+    <span class="jk">&quot;criticalHighPercentage&quot;</span>: <span class="jn">18.1</span>,
+    <span class="jk">&quot;inRemediationCount&quot;</span>: <span class="jn">45</span>,
+    <span class="jk">&quot;inRemediationPercentage&quot;</span>: <span class="jn">35.4</span>,
+    <span class="jk">&quot;closedMitigatedCount&quot;</span>: <span class="jn">59</span>,
+    <span class="jk">&quot;closedMitigatedPercentage&quot;</span>: <span class="jn">46.5</span>
+  },
+  <span class="jk">&quot;content&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: &quot;Adversarial AI &amp; LLM Prompt Injection&quot;,
+      <span class="jk">&quot;category&quot;</span>: &quot;Threat &amp; AI Security&quot;,
+      <span class="jk">&quot;detectionSource&quot;</span>: &quot;AI Gateway Telemetry &amp; WAF Anomaly Logs&quot;,
+      <span class="jk">&quot;threatSource&quot;</span>: <span class="js">&quot;External Cybercriminals&quot;</span>,
+      <span class="jk">&quot;affectedAsset&quot;</span>: &quot;LLM Agent API &amp; Customer Support Gateway&quot;,
+      <span class="jk">&quot;businessService&quot;</span>: &quot;Executive Communications &amp; Finance&quot;,
+      <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;CISO / SecOps&quot;</span>,
+      <span class="jk">&quot;likelihood&quot;</span>: <span class="jn">4</span>,
+      <span class="jk">&quot;impact&quot;</span>: <span class="jn">4</span>,
+      <span class="jk">&quot;inherentScore&quot;</span>: <span class="jn">16</span>,
+      <span class="jk">&quot;inherentLevel&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;controlEffectiveness&quot;</span>: <span class="js">&quot;PARTIALLY_EFFECTIVE&quot;</span>,
+      <span class="jk">&quot;residualScore&quot;</span>: <span class="jn">6</span>,
+      <span class="jk">&quot;residualLevel&quot;</span>: <span class="js">&quot;MEDIUM&quot;</span>,
+      <span class="jk">&quot;treatment&quot;</span>: <span class="js">&quot;MITIGATE&quot;</span>,
+      <span class="jk">&quot;actionPlanId&quot;</span>: <span class="js">&quot;PLN-2026-011&quot;</span>,
+      <span class="jk">&quot;treatmentDueDate&quot;</span>: <span class="js">&quot;2026-06-30&quot;</span>,
+      <span class="jk">&quot;reviewFrequency&quot;</span>: <span class="js">&quot;QUARTERLY&quot;</span>,
+      <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;IN_PROGRESS&quot;</span>
+    }
+  ],
+  <span class="jk">&quot;page&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;size&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;totalElements&quot;</span>: <span class="jn">127</span>,
+  <span class="jk">&quot;totalPages&quot;</span>: <span class="jn">13</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/risks/ai-correlation</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">AI Automated Correlation banner — identifies lateral movement vectors linking high/critical risks to affected assets with recommended fixes.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;identifiedVectors&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;headline&quot;</span>: <span class="js">&quot;AI Truvia identified 3 lateral movement vector(s) linking RSK-001 to prod-db-01.&quot;</span>,
+  <span class="jk">&quot;attackPaths&quot;</span>: [
+    {
+      <span class="jk">&quot;riskId&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;riskCode&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+      <span class="jk">&quot;riskTitle&quot;</span>: &quot;Adversarial AI &amp; Prompt Injection&quot;,
+      <span class="jk">&quot;affectedAsset&quot;</span>: <span class="js">&quot;prod-db-01&quot;</span>,
+      <span class="jk">&quot;vectorSummary&quot;</span>: &quot;RSK-001 (CRITICAL) exposes prod-db-01 via Threat &amp; AI Security&quot;,
+      <span class="jk">&quot;recommendedFix&quot;</span>: <span class="js">&quot;Deploy NeMo Guardrails on inference ingress.&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/risks/export</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Downloads the Risk Register as a UTF-8 CSV file.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK (text/csv)</div><pre><code>Code,Title,Category,Business service,Owner,Likelihood,Impact,Inherent score,Inherent level,...</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">B. Create, View, Edit &amp; Delete Risk (Modals &amp; Detail Page)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/risks</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Add New Risk modal — supports all 4 form sections (auto-assigns RSK-XXX). Extended fields are optional.</div>
+      
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;title&quot;</span>: &quot;Adversarial AI &amp; Prompt Injection&quot;,
+  <span class="jk">&quot;description&quot;</span>: <span class="js">&quot;Direct jailbreak prompts bypass input moderation layers.&quot;</span>,
+  <span class="jk">&quot;category&quot;</span>: &quot;Threat &amp; AI Security&quot;,
+  <span class="jk">&quot;businessService&quot;</span>: &quot;Executive Communications &amp; Finance&quot;,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;CISO / SecOps&quot;</span>,
+  <span class="jk">&quot;detectionSource&quot;</span>: &quot;AI Gateway Telemetry &amp; WAF Anomaly Logs&quot;,
+  <span class="jk">&quot;threatSource&quot;</span>: <span class="js">&quot;External Cybercriminals&quot;</span>,
+  <span class="jk">&quot;affectedAsset&quot;</span>: &quot;LLM Agent API &amp; Customer Support Gateway&quot;,
+  <span class="jk">&quot;likelihood&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;impact&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;existingControls&quot;</span>: <span class="js">&quot;WAF prompt pattern filters, LLM token rate limiting&quot;</span>,
+  <span class="jk">&quot;controlEffectiveness&quot;</span>: <span class="js">&quot;PARTIALLY_EFFECTIVE&quot;</span>,
+  <span class="jk">&quot;residualLikelihood&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;residualImpact&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;treatment&quot;</span>: <span class="js">&quot;MITIGATE&quot;</span>,
+  <span class="jk">&quot;actionPlanId&quot;</span>: <span class="js">&quot;PLN-2026-011&quot;</span>,
+  <span class="jk">&quot;mitigationSummary&quot;</span>: <span class="js">&quot;Deploy NeMo Guardrails on inference ingress.&quot;</span>,
+  <span class="jk">&quot;actionOwner&quot;</span>: <span class="js">&quot;Sara Al-Hassan&quot;</span>,
+  <span class="jk">&quot;treatmentDueDate&quot;</span>: <span class="js">&quot;2026-06-30&quot;</span>,
+  <span class="jk">&quot;reviewFrequency&quot;</span>: <span class="js">&quot;QUARTERLY&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;OPEN&quot;</span>,
+  <span class="jk">&quot;notes&quot;</span>: <span class="js">&quot;Targeting Q3 board audit.&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 400</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+  <span class="jk">&quot;inherentScore&quot;</span>: <span class="jn">16</span>,
+  <span class="jk">&quot;inherentLevel&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+  <span class="jk">&quot;residualScore&quot;</span>: <span class="jn">6</span>,
+  <span class="jk">&quot;residualLevel&quot;</span>: <span class="js">&quot;MEDIUM&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/risks/{id}/detail</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">View Risk page — returns full risk record, tailored AI Recommendations bullets, and collaboration comments.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;risk&quot;</span>: {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+    <span class="jk">&quot;title&quot;</span>: &quot;Adversarial AI &amp; Prompt Injection&quot;,
+    <span class="jk">&quot;inherentScore&quot;</span>: <span class="jn">16</span>,
+    <span class="jk">&quot;residualScore&quot;</span>: <span class="jn">6</span>
+  },
+  <span class="jk">&quot;aiRecommendations&quot;</span>: [
+    &quot;Enforce parameterized queries and strict input/output validation guardrails.&quot;,
+    &quot;Apply WAF / ingress anomaly filtering rules on exposed endpoints.&quot;
+  ],
+  <span class="jk">&quot;comments&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;authorName&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>,
+      <span class="jk">&quot;body&quot;</span>: <span class="js">&quot;WAF rule deployed in staging.&quot;</span>,
+      <span class="jk">&quot;createdAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">45</span>:<span class="jn">00</span>Z&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #f59e0b;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b45309;background:#fef3c7;">PUT</span> <code class="ep-path">/api/risks/{id}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Edit The Risk modal (Save Risk button).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Updated Risk Title&quot;</span>,
+  <span class="jk">&quot;category&quot;</span>: &quot;Threat &amp; AI Security&quot;,
+  <span class="jk">&quot;businessService&quot;</span>: <span class="js">&quot;Core API&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;SecOps Lead&quot;</span>,
+  <span class="jk">&quot;likelihood&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;impact&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;residualLikelihood&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;residualImpact&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;treatment&quot;</span>: <span class="js">&quot;MITIGATE&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;IN_PROGRESS&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 400 | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;IN_PROGRESS&quot;</span>,
+  <span class="jk">&quot;residualScore&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;residualLevel&quot;</span>: <span class="js">&quot;LOW&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #ef4444;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b91c1c;background:#fee2e2;">DELETE</span> <code class="ep-path">/api/risks/{id}</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Deletion Warning modal (Delete button) — permanently deletes the risk and its comments.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="empty-res">Response: <strong>204 No Content | 404</strong></div>
+    </article>
+    <h3 class="section-heading">C. View Risk Quick Actions (Resolve, Assign &amp; Comments)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/risks/{id}/resolve</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Mark as Resolved button — sets status = CLOSED, records closedAt, updates snapshot &amp; activity feed.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;CLOSED&quot;</span>,
+  <span class="jk">&quot;closedAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">50</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #a855f7;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#7e22ce;background:#f3e8ff;">PATCH</span> <code class="ep-path">/api/risks/{id}/assign</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Assign to Team button — updates risk owner and/or remediation action owner.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;SecOps Team&quot;</span>,
+  <span class="jk">&quot;actionOwner&quot;</span>: <span class="js">&quot;Ahmed Ali&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+  <span class="jk">&quot;owner&quot;</span>: <span class="js">&quot;SecOps Team&quot;</span>,
+  <span class="jk">&quot;actionOwner&quot;</span>: <span class="js">&quot;Ahmed Ali&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/risks/{id}/comments</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Add Comment button on View Risk page (GET /api/risks/{id}/comments lists all comments).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Risk ID</td></tr></tbody></table>
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;body&quot;</span>: <span class="js">&quot;WAF rule deployed in staging for validation.&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;riskId&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;authorName&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>,
+  <span class="jk">&quot;body&quot;</span>: <span class="js">&quot;WAF rule deployed in staging for validation.&quot;</span>,
+  <span class="jk">&quot;createdAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">52</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+
+      <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
+      <div class="enum-grid"><div class="enum-card"><div class="enum-name">RiskStatus (Dropdown)</div><div class="enum-vals"><span class=chip>OPEN</span><span class=chip>IN_PROGRESS</span><span class=chip>CLOSED</span></div></div><div class="enum-card"><div class="enum-name">Treatment / ResponseStrategy (Dropdown)</div><div class="enum-vals"><span class=chip>MITIGATE</span><span class=chip>ACCEPT</span><span class=chip>TRANSFER</span><span class=chip>AVOID</span></div></div><div class="enum-card"><div class="enum-name">Inherent / Residual Level</div><div class="enum-vals"><span class=chip>CRITICAL (16-25)</span><span class=chip>HIGH (10-15)</span><span class=chip>MEDIUM (5-9)</span><span class=chip>LOW (1-4)</span></div></div><div class="enum-card"><div class="enum-name">ControlEffectiveness (Dropdown)</div><div class="enum-vals"><span class=chip>EFFECTIVE</span><span class=chip>PARTIALLY_EFFECTIVE</span><span class=chip>INEFFECTIVE</span></div></div><div class="enum-card"><div class="enum-name">ReviewFrequency (Dropdown)</div><div class="enum-vals"><span class=chip>WEEKLY</span><span class=chip>BI_WEEKLY</span><span class=chip>MONTHLY</span><span class=chip>QUARTERLY</span><span class=chip>SEMI_ANNUALLY</span><span class=chip>ANNUALLY</span></div></div></div>
     </section>
     
 

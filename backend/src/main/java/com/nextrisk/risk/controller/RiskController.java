@@ -2,10 +2,20 @@ package com.nextrisk.risk.controller;
 
 import com.nextrisk.activity.ActivityService;
 import com.nextrisk.activity.ActivityService.ActivityResponse;
+import com.nextrisk.risk.RiskEnums.Level;
+import com.nextrisk.risk.RiskEnums.Status;
+import com.nextrisk.risk.RiskEnums.Treatment;
+import com.nextrisk.risk.dto.RiskDtos.AiCorrelationResponse;
+import com.nextrisk.risk.dto.RiskDtos.AssignRiskRequest;
+import com.nextrisk.risk.dto.RiskDtos.RiskCommentRequest;
+import com.nextrisk.risk.dto.RiskDtos.RiskCommentResponse;
+import com.nextrisk.risk.dto.RiskDtos.RiskDetailResponse;
 import com.nextrisk.risk.dto.RiskDtos.RiskOverview;
+import com.nextrisk.risk.dto.RiskDtos.RiskRegisterPageResponse;
 import com.nextrisk.risk.dto.RiskDtos.RiskRequest;
 import com.nextrisk.risk.dto.RiskDtos.RiskResponse;
 import com.nextrisk.risk.service.RiskService;
+import org.springframework.web.bind.annotation.PatchMapping;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -57,12 +67,71 @@ public class RiskController {
         return risks.list();
     }
 
+    @GetMapping("/api/risks/register")
+    @PreAuthorize(READ)
+    @Operation(summary = "Paginated Risk Register with top 4 KPIs, search, and dropdown filters")
+    public RiskRegisterPageResponse register(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Level inherentLevel,
+            @RequestParam(required = false) Status status,
+            @RequestParam(required = false) Treatment treatment,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return risks.registerPage(q, inherentLevel, status, treatment, page, size);
+    }
+
+    @GetMapping("/api/risks/ai-correlation")
+    @PreAuthorize(READ)
+    @Operation(summary = "AI Automated Correlation — lateral movement attack paths and suggested fixes")
+    public AiCorrelationResponse aiCorrelation() {
+        return risks.aiCorrelation();
+    }
+
     @GetMapping("/api/risks/{id}")
     @PreAuthorize(READ)
     @Operation(summary = "Get one risk")
     @ApiResponse(responseCode = "404", description = "Not found")
     public RiskResponse get(@PathVariable long id) {
         return risks.get(id);
+    }
+
+    @GetMapping("/api/risks/{id}/detail")
+    @PreAuthorize(READ)
+    @Operation(summary = "View Risk full detail page (risk fields, AI recommendations, and comments)")
+    @ApiResponse(responseCode = "404", description = "Not found")
+    public RiskDetailResponse detail(@PathVariable long id) {
+        return risks.getDetail(id);
+    }
+
+    @PostMapping("/api/risks/{id}/resolve")
+    @PreAuthorize(WRITE)
+    @Operation(summary = "Mark a risk as Resolved (Closed)")
+    public RiskResponse resolve(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return risks.resolve(jwt.getSubject(), id);
+    }
+
+    @PatchMapping("/api/risks/{id}/assign")
+    @PreAuthorize(WRITE)
+    @Operation(summary = "Assign risk owner and/or remediation action owner")
+    public RiskResponse assign(@AuthenticationPrincipal Jwt jwt, @PathVariable long id,
+            @Valid @RequestBody AssignRiskRequest req) {
+        return risks.assign(jwt.getSubject(), id, req);
+    }
+
+    @GetMapping("/api/risks/{id}/comments")
+    @PreAuthorize(READ)
+    @Operation(summary = "List collaboration comments on a risk")
+    public List<RiskCommentResponse> listComments(@PathVariable long id) {
+        return risks.listComments(id);
+    }
+
+    @PostMapping("/api/risks/{id}/comments")
+    @PreAuthorize(READ)
+    @Operation(summary = "Add a comment to a risk")
+    @ApiResponse(responseCode = "201", description = "Created")
+    public ResponseEntity<RiskCommentResponse> addComment(@AuthenticationPrincipal Jwt jwt, @PathVariable long id,
+            @Valid @RequestBody RiskCommentRequest req) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(risks.addComment(jwt.getSubject(), id, req));
     }
 
     @PostMapping("/api/risks")
