@@ -1,8 +1,8 @@
 """
-TRUVIA (NextRisk AI) — Dynamic GRC Backend API Integration PDF Generator
-Reads docs/api-docs/grc_api_spec.json, renders print-optimized HTML, and compiles
+TRUVIA (NextRisk AI) — Clean Frontend API Integration PDF Generator
+Reads docs/api-docs/grc_api_spec.json, renders a simple, scannable HTML guide
+(Screen-to-API Cheat Sheet + side-by-side Request/Response JSON), and compiles
 docs/TRUVIA_GRC_API_Documentation.pdf via Headless Chrome.
-Re-run after every completed GRC feature branch to keep frontend integration docs live.
 """
 
 import html
@@ -22,7 +22,7 @@ def esc(val) -> str:
     return html.escape(str(val))
 
 
-def format_json(obj) -> str:
+def fmt_json(obj) -> str:
     if obj is None:
         return ""
     if isinstance(obj, str):
@@ -45,110 +45,127 @@ def method_badge(method: str) -> str:
 
 def render_params(params: list) -> str:
     if not params:
-        return '<p class="muted">No path or query parameters.</p>'
+        return ""
     rows = []
     for p in params:
-        req = '<span class="req">Required</span>' if p.get("required") else '<span class="opt">Optional</span>'
+        badge = '<span class="req">req</span>' if p.get("required") else '<span class="opt">opt</span>'
         rows.append(
-            f"<tr><td><code>{esc(p['name'])}</code></td>"
+            f"<tr><td><code>{esc(p['name'])}</code> {badge}</td>"
             f"<td>{esc(p['in'])}</td>"
             f"<td><code>{esc(p['type'])}</code></td>"
-            f"<td>{req}</td>"
             f"<td>{esc(p['desc'])}</td></tr>"
         )
     return (
-        '<table class="param-table"><thead><tr>'
-        '<th>Parameter</th><th>In</th><th>Type</th><th>Required</th><th>Description</th>'
+        '<table class="mini-table"><thead><tr>'
+        '<th style="width:28%">Param</th><th style="width:10%">In</th>'
+        '<th style="width:18%">Type</th><th>Notes</th>'
         f'</tr></thead><tbody>{"".join(rows)}</tbody></table>'
     )
 
 
 def render_endpoint(ep: dict) -> str:
-    req_block = ""
-    if ep.get("requestBody") is not None:
-        req_block = (
-            '<div class="code-col">'
-            '<div class="code-label">Request Body (application/json)</div>'
-            f'<pre><code>{format_json(ep["requestBody"])}</code></pre>'
-            '</div>'
-        )
-    res_block = ""
-    if ep.get("responseBody") is not None:
-        res_block = (
-            '<div class="code-col">'
-            f'<div class="code-label">Response ({esc(ep["responseStatus"])})</div>'
-            f'<pre><code>{format_json(ep["responseBody"])}</code></pre>'
-            '</div>'
-        )
-    else:
-        res_block = f'<p class="muted"><strong>Response:</strong> {esc(ep["responseStatus"])} (empty body)</p>'
+    has_req = ep.get("requestBody") is not None
+    has_res = ep.get("responseBody") is not None
 
-    bodies = f'<div class="code-grid">{req_block}{res_block}</div>' if (req_block or ep.get("responseBody") is not None) else res_block
+    blocks = []
+    if has_req:
+        blocks.append(
+            '<div class="code-box">'
+            '<div class="code-title">Request JSON</div>'
+            f'<pre><code>{fmt_json(ep["requestBody"])}</code></pre>'
+            '</div>'
+        )
+    if has_res:
+        blocks.append(
+            '<div class="code-box">'
+            f'<div class="code-title">Response · {esc(ep["responseStatus"])}</div>'
+            f'<pre><code>{fmt_json(ep["responseBody"])}</code></pre>'
+            '</div>'
+        )
+
+    if blocks:
+        grid_cls = "code-grid two-col" if (has_req and has_res) else "code-grid"
+        body_html = f'<div class="{grid_cls}">{"".join(blocks)}</div>'
+    else:
+        body_html = f'<div class="empty-res">Returns <strong>{esc(ep["responseStatus"])}</strong></div>'
 
     return f"""
-    <div class="endpoint-card">
-      <div class="endpoint-head">
-        <div class="endpoint-route">
-          {method_badge(ep['method'])}
-          <code class="path">{esc(ep['path'])}</code>
-        </div>
-        <span class="access-badge access-{esc(ep['access']).lower()}">{esc(ep['access'])}</span>
+    <div class="ep-card">
+      <div class="ep-top">
+        <div class="ep-route">{method_badge(ep['method'])} <code class="ep-path">{esc(ep['path'])}</code></div>
+        <span class="pill pill-{esc(ep['access']).lower()}">{esc(ep['access'])}</span>
       </div>
-      <div class="endpoint-summary">{esc(ep['summary'])}</div>
+      <div class="ep-desc">{esc(ep['summary'])}</div>
       {render_params(ep.get('params', []))}
-      {bodies}
+      {body_html}
     </div>
     """
 
 
 def render_module(mod: dict) -> str:
-    enum_rows = "".join(
-        f"<tr><td><code>{esc(k)}</code></td><td><code>{esc(', '.join(v))}</code></td></tr>"
-        for k, v in mod.get("enums", {}).items()
+    ui_rows = "".join(
+        f"<tr><td><strong>{esc(u['ui'])}</strong></td>"
+        f"<td><code>{esc(u['method'])}</code></td>"
+        f"<td><code>{esc(u['path'])}</code></td></tr>"
+        for u in mod.get("uiMap", [])
     )
-    endpoints_html = "".join(render_endpoint(ep) for ep in mod.get("endpoints", []))
+
+    groups_html = []
+    for g in mod.get("groups", []):
+        eps = "".join(render_endpoint(e) for e in g.get("endpoints", []))
+        groups_html.append(f'<h3 class="group-title">{esc(g["title"])}</h3>{eps}')
+
+    enum_cards = "".join(
+        f'<div class="enum-card"><div class="enum-name">{esc(k)}</div>'
+        f'<div class="enum-vals">{"".join(f"<span class=chip>{esc(v)}</span>" for v in vals)}</div></div>'
+        for k, vals in mod.get("enums", {}).items()
+    )
+
     return f"""
-    <section class="module-section">
-      <div class="module-banner">
+    <section class="module">
+      <div class="mod-header">
         <div>
           <h2>{esc(mod['name'])}</h2>
-          <p class="module-desc">{esc(mod['description'])}</p>
+          <p>{esc(mod['description'])}</p>
         </div>
-        <div class="module-meta">
-          <div><strong>Branch:</strong> <code>{esc(mod['branch'])}</code></div>
-          <div><strong>Migration:</strong> <code>{esc(mod['migration'])}</code></div>
-          <div><strong>Endpoints:</strong> {len(mod.get('endpoints', []))}</div>
+        <div class="mod-tags">
+          <div>Branch: <code>{esc(mod['branch'])}</code></div>
+          <div>DB: <code>{esc(mod['migration'])}</code></div>
         </div>
       </div>
 
-      <div class="rbac-box">
-        <div><strong>READ Roles:</strong> <code>{esc(', '.join(mod['rbac']['read']))}</code></div>
-        <div><strong>WRITE Roles:</strong> <code>{esc(', '.join(mod['rbac']['write']))}</code></div>
+      <div class="rbac-strip">
+        <span><strong>READ:</strong> {esc(mod['rbac']['read'])}</span>
+        <span><strong>WRITE:</strong> {esc(mod['rbac']['write'])}</span>
       </div>
 
-      <h3>Enum Values Reference</h3>
-      <table class="param-table">
-        <thead><tr><th>Enum</th><th>Allowed Values</th></tr></thead>
-        <tbody>{enum_rows}</tbody>
+      <h3 class="group-title">Quick Screen-to-API Cheat Sheet</h3>
+      <table class="mini-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:18%">Method</th><th style="width:32%">Endpoint</th></tr></thead>
+        <tbody>{ui_rows}</tbody>
       </table>
 
-      <h3>Endpoints</h3>
-      {endpoints_html}
+      {"".join(groups_html)}
+
+      <h3 class="group-title">Dropdown &amp; Enum Values</h3>
+      <div class="enum-grid">{enum_cards}</div>
     </section>
     """
 
 
 def build_html(spec: dict) -> str:
+    total_eps = sum(
+        len(e)
+        for m in spec.get("modules", [])
+        for g in m.get("groups", [])
+        for e in [g.get("endpoints", [])]
+    )
     changelog_rows = "".join(
-        f"<tr><td><strong>v{esc(c['version'])}</strong></td>"
-        f"<td>{esc(c['date'])}</td>"
-        f"<td><code>{esc(c['branch'])}</code></td>"
-        f"<td>{esc(c['module'])}</td>"
-        f"<td>{esc(c['summary'])}</td></tr>"
+        f"<tr><td><strong>v{esc(c['version'])}</strong></td><td>{esc(c['date'])}</td>"
+        f"<td><code>{esc(c['branch'])}</code></td><td>{esc(c['module'])}</td><td>{esc(c['summary'])}</td></tr>"
         for c in spec.get("changelog", [])
     )
     modules_html = "".join(render_module(m) for m in spec.get("modules", []))
-    total_endpoints = sum(len(m.get("endpoints", [])) for m in spec.get("modules", []))
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -156,114 +173,120 @@ def build_html(spec: dict) -> str:
 <meta charset="UTF-8" />
 <title>{esc(spec['title'])}</title>
 <style>
-  @page {{ size: A4; margin: 14mm 12mm; }}
+  @page {{ size: A4; margin: 12mm 11mm; }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
     color: #0f172a;
     background: #ffffff;
     margin: 0;
-    padding: 0;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 10.5px;
+    line-height: 1.42;
   }}
-  .cover {{
-    background: linear-gradient(135deg, #064e3b 0%, #0f766e 60%, #14b8a6 100%);
-    color: #ffffff;
-    padding: 28px 30px;
-    border-radius: 12px;
-    margin-bottom: 18px;
+  .hero {{
+    background: linear-gradient(135deg, #065f46 0%, #0f766e 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin-bottom: 14px;
   }}
-  .cover h1 {{ margin: 0 0 6px; font-size: 22px; letter-spacing: -0.3px; }}
-  .cover p {{ margin: 0 0 14px; opacity: 0.92; font-size: 12.5px; }}
-  .cover-meta {{ display: flex; flex-wrap: wrap; gap: 12px; font-size: 10.5px; }}
-  .cover-pill {{ background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; }}
-  .info-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }}
-  .info-card {{ border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #f8fafc; }}
-  .info-card h3 {{ margin: 0 0 6px; font-size: 12px; color: #0f766e; }}
-  h2 {{ margin: 0 0 4px; font-size: 16px; color: #064e3b; }}
-  h3 {{ margin: 14px 0 6px; font-size: 12.5px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }}
-  code {{ font-family: Consolas, 'Cascadia Code', monospace; font-size: 10px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; color: #0f172a; }}
+  .hero h1 {{ margin: 0 0 4px; font-size: 20px; }}
+  .hero p {{ margin: 0 0 12px; opacity: 0.9; font-size: 11.5px; }}
+  .hero-pills {{ display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; }}
+  .hero-pills span {{ background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; }}
+
+  .quickstart {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }}
+  .qs-card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }}
+  .qs-card h4 {{ margin: 0 0 5px; font-size: 11px; color: #0f766e; text-transform: uppercase; letter-spacing: 0.4px; }}
+  .qs-card p {{ margin: 0 0 6px; color: #475569; }}
+
+  code {{ font-family: Consolas, 'Cascadia Code', monospace; font-size: 9.5px; background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }}
   pre {{
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 9px 11px;
-    border-radius: 6px;
-    overflow-x: auto;
-    margin: 4px 0 0;
-    font-size: 9.2px;
-    line-height: 1.38;
-    white-space: pre-wrap;
-    word-break: break-word;
+    background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 6px;
+    margin: 4px 0 0; font-size: 8.8px; line-height: 1.35; white-space: pre-wrap; word-break: break-word;
   }}
   pre code {{ background: transparent; color: inherit; padding: 0; font-size: inherit; }}
-  .module-section {{ margin-top: 18px; page-break-before: auto; }}
-  .module-banner {{
-    display: flex; justify-content: space-between; gap: 16px;
+
+  .mod-header {{
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 4px solid #059669;
-    padding: 12px 14px; border-radius: 8px; margin-bottom: 10px;
+    padding: 10px 14px; border-radius: 8px; margin: 16px 0 8px;
   }}
-  .module-desc {{ margin: 4px 0 0; color: #334155; }}
-  .module-meta {{ font-size: 10px; white-space: nowrap; text-align: right; color: #065f46; }}
-  .rbac-box {{
-    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
-    padding: 8px 12px; font-size: 10px; display: flex; flex-direction: column; gap: 4px;
+  .mod-header h2 {{ margin: 0 0 3px; font-size: 15px; color: #064e3b; }}
+  .mod-header p {{ margin: 0; color: #334155; }}
+  .mod-tags {{ font-size: 9.5px; text-align: right; white-space: nowrap; color: #065f46; }}
+
+  .rbac-strip {{
+    display: flex; flex-direction: column; gap: 3px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; font-size: 9.5px; color: #334155;
   }}
-  .param-table {{ width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10px; }}
-  .param-table th, .param-table td {{ border: 1px solid #e2e8f0; padding: 5px 7px; text-align: left; vertical-align: top; }}
-  .param-table th {{ background: #f1f5f9; font-weight: 600; color: #334155; }}
-  .req {{ color: #b91c1c; font-weight: 600; }}
-  .opt {{ color: #64748b; }}
-  .endpoint-card {{
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-    background: #ffffff;
-    page-break-inside: avoid;
+
+  .group-title {{
+    margin: 14px 0 6px; font-size: 12px; color: #0f172a;
+    border-bottom: 2px solid #e2e8f0; padding-bottom: 3px;
   }}
-  .endpoint-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
-  .endpoint-route {{ display: flex; align-items: center; gap: 8px; }}
-  .method {{ font-weight: 700; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-family: Consolas, monospace; }}
-  .path {{ font-size: 11px; font-weight: 600; background: #f8fafc; padding: 2px 6px; }}
-  .access-badge {{ font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }}
-  .access-read {{ background: #e0f2fe; color: #0369a1; }}
-  .access-write {{ background: #fef3c7; color: #92400e; }}
-  .endpoint-summary {{ font-weight: 600; color: #1e293b; margin-bottom: 6px; }}
-  .code-grid {{ display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }}
-  .code-label {{ font-size: 9.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; }}
-  .muted {{ color: #64748b; margin: 4px 0; font-size: 10px; }}
+
+  .mini-table {{ width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 9.5px; }}
+  .mini-table th, .mini-table td {{ border: 1px solid #e2e8f0; padding: 4px 7px; text-align: left; vertical-align: top; }}
+  .mini-table th {{ background: #f1f5f9; font-weight: 600; color: #334155; }}
+  .req {{ color: #b91c1c; font-weight: 700; font-size: 8.5px; text-transform: uppercase; }}
+  .opt {{ color: #64748b; font-size: 8.5px; text-transform: uppercase; }}
+
+  .ep-card {{
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px;
+    margin-bottom: 9px; background: #fff; page-break-inside: avoid;
+  }}
+  .ep-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
+  .ep-route {{ display: flex; align-items: center; gap: 6px; }}
+  .method {{ font-family: Consolas, monospace; font-weight: 700; font-size: 9.5px; padding: 2px 6px; border-radius: 4px; }}
+  .ep-path {{ font-size: 10.5px; font-weight: 700; background: #f8fafc; padding: 2px 6px; }}
+  .pill {{ font-size: 8.8px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }}
+  .pill-read {{ background: #e0f2fe; color: #0369a1; }}
+  .pill-write {{ background: #fef3c7; color: #92400e; }}
+  .ep-desc {{ color: #334155; font-weight: 500; margin-bottom: 5px; }}
+
+  .code-grid {{ display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 5px; }}
+  .code-grid.two-col {{ grid-template-columns: 1fr 1fr; }}
+  .code-title {{ font-size: 9px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; }}
+  .empty-res {{ font-size: 9.5px; color: #475569; margin-top: 4px; }}
+
+  .enum-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; page-break-inside: avoid; }}
+  .enum-card {{ border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 9px; background: #f8fafc; }}
+  .enum-name {{ font-weight: 700; font-size: 9.5px; color: #0f766e; margin-bottom: 4px; }}
+  .enum-vals {{ display: flex; flex-wrap: wrap; gap: 4px; }}
+  .chip {{ font-family: Consolas, monospace; font-size: 8.5px; background: #ffffff; border: 1px solid #cbd5e1; padding: 1px 5px; border-radius: 4px; }}
 </style>
 </head>
 <body>
-  <div class="cover">
+  <div class="hero">
     <h1>{esc(spec['title'])}</h1>
     <p>{esc(spec['subtitle'])}</p>
-    <div class="cover-meta">
-      <span class="cover-pill">Version: v{esc(spec['version'])}</span>
-      <span class="cover-pill">Updated: {esc(spec['lastUpdated'])}</span>
-      <span class="cover-pill">Base URL: {esc(spec['baseUrl'])}</span>
-      <span class="cover-pill">Documented Modules: {len(spec.get('modules', []))}</span>
-      <span class="cover-pill">Total Endpoints: {total_endpoints}</span>
+    <div class="hero-pills">
+      <span>Version v{esc(spec['version'])}</span>
+      <span>Updated {esc(spec['lastUpdated'])}</span>
+      <span>Base URL: {esc(spec['baseUrl'])}</span>
+      <span>Modules: {len(spec.get('modules', []))}</span>
+      <span>Endpoints: {total_eps}</span>
     </div>
   </div>
 
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>Authentication &amp; Headers</h3>
-      <p>Every endpoint requires a valid JWT access token obtained from <code>POST /api/auth/login</code>:</p>
+  <div class="quickstart">
+    <div class="qs-card">
+      <h4>1. Headers (Send on every call)</h4>
+      <p>Use the access token returned by <code>POST /api/auth/login</code>:</p>
       <pre><code>{esc(spec['authHeader'])}
 Content-Type: application/json</code></pre>
     </div>
-    <div class="info-card">
-      <h3>Standard Error Envelope (4xx / 5xx)</h3>
-      <pre><code>{format_json(spec['errorFormat'])}</code></pre>
+    <div class="qs-card">
+      <h4>2. Standard Error Format</h4>
+      <p>Validation (400), Forbidden (403), Not Found (404), Conflict (409):</p>
+      <pre><code>{fmt_json(spec['errorFormat'])}</code></pre>
     </div>
   </div>
 
-  <h3>Dynamic Changelog (Per Completed Feature Branch)</h3>
-  <table class="param-table">
-    <thead><tr><th>Version</th><th>Date</th><th>Branch</th><th>Module</th><th>Changes</th></tr></thead>
+  <h3 class="group-title">Updates Log</h3>
+  <table class="mini-table">
+    <thead><tr><th>Ver</th><th>Date</th><th>Branch</th><th>Module</th><th>Summary</th></tr></thead>
     <tbody>{changelog_rows}</tbody>
   </table>
 
@@ -277,7 +300,6 @@ def main() -> None:
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
     HTML_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     HTML_OUTPUT.write_text(build_html(spec), encoding="utf-8")
-    print(f"Wrote HTML: {HTML_OUTPUT}")
 
     cmd = [
         CHROME_PATH,
@@ -292,7 +314,7 @@ def main() -> None:
     if res.returncode != 0 or not PDF_OUTPUT.exists():
         print("PDF generation failed:", res.stderr, file=sys.stderr)
         sys.exit(1)
-    print(f"Wrote PDF: {PDF_OUTPUT} ({PDF_OUTPUT.stat().st_size:,} bytes)")
+    print(f"Generated clean PDF: {PDF_OUTPUT} ({PDF_OUTPUT.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
