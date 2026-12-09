@@ -1,9 +1,13 @@
 package com.nextrisk.risk.entity;
 
 import com.nextrisk.auth.entity.User;
+import com.nextrisk.risk.RiskEnums.ControlEffectiveness;
 import com.nextrisk.risk.RiskEnums.Level;
+import com.nextrisk.risk.RiskEnums.ReviewFrequency;
 import com.nextrisk.risk.RiskEnums.Status;
 import com.nextrisk.risk.RiskEnums.Treatment;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -39,6 +43,18 @@ public class Risk {
     @Column(nullable = false, length = 60)
     private String category;
 
+    @Column(name = "detection_source", length = 200)
+    private String detectionSource;
+
+    @Column(name = "threat_source", length = 200)
+    private String threatSource;
+
+    @Column(name = "affected_asset", length = 200)
+    private String affectedAsset;
+
+    @Column(name = "vulnerability_ref", length = 80)
+    private String vulnerabilityRef;
+
     @Column(name = "business_service", nullable = false, length = 120)
     private String businessService;
 
@@ -53,6 +69,13 @@ public class Risk {
     @Column(nullable = false)
     private int impact;
 
+    @Column(name = "existing_controls", length = 1000)
+    private String existingControls;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "control_effectiveness", length = 30)
+    private ControlEffectiveness controlEffectiveness;
+
     @JdbcTypeCode(SqlTypes.TINYINT)
     @Column(name = "residual_likelihood", nullable = false)
     private int residualLikelihood;
@@ -61,9 +84,37 @@ public class Risk {
     @Column(name = "residual_impact", nullable = false)
     private int residualImpact;
 
+    @Column(name = "within_appetite")
+    private Boolean withinAppetite;
+
+    @Column(name = "estimated_financial_exposure", precision = 15, scale = 2)
+    private BigDecimal estimatedFinancialExposure;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Treatment treatment;
+
+    @Column(name = "action_plan_id", length = 40)
+    private String actionPlanId;
+
+    @Column(name = "mitigation_summary", length = 2000)
+    private String mitigationSummary;
+
+    @Column(name = "action_owner", length = 120)
+    private String actionOwner;
+
+    @Column(name = "treatment_due_date")
+    private LocalDate treatmentDueDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "review_frequency", length = 30)
+    private ReviewFrequency reviewFrequency;
+
+    @Column(name = "next_review_date")
+    private LocalDate nextReviewDate;
+
+    @Column(length = 2000)
+    private String notes;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -132,6 +183,14 @@ public class Risk {
     public void setDescription(String description) { this.description = description; }
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
+    public String getDetectionSource() { return detectionSource; }
+    public void setDetectionSource(String detectionSource) { this.detectionSource = detectionSource; }
+    public String getThreatSource() { return threatSource; }
+    public void setThreatSource(String threatSource) { this.threatSource = threatSource; }
+    public String getAffectedAsset() { return affectedAsset; }
+    public void setAffectedAsset(String affectedAsset) { this.affectedAsset = affectedAsset; }
+    public String getVulnerabilityRef() { return vulnerabilityRef; }
+    public void setVulnerabilityRef(String vulnerabilityRef) { this.vulnerabilityRef = vulnerabilityRef; }
     public String getBusinessService() { return businessService; }
     public void setBusinessService(String businessService) { this.businessService = businessService; }
     public String getOwner() { return owner; }
@@ -140,12 +199,34 @@ public class Risk {
     public void setLikelihood(int likelihood) { this.likelihood = likelihood; }
     public int getImpact() { return impact; }
     public void setImpact(int impact) { this.impact = impact; }
+    public String getExistingControls() { return existingControls; }
+    public void setExistingControls(String existingControls) { this.existingControls = existingControls; }
+    public ControlEffectiveness getControlEffectiveness() { return controlEffectiveness; }
+    public void setControlEffectiveness(ControlEffectiveness controlEffectiveness) { this.controlEffectiveness = controlEffectiveness; }
     public int getResidualLikelihood() { return residualLikelihood; }
     public void setResidualLikelihood(int v) { this.residualLikelihood = v; }
     public int getResidualImpact() { return residualImpact; }
     public void setResidualImpact(int v) { this.residualImpact = v; }
+    public Boolean getWithinAppetite() { return withinAppetite; }
+    public void setWithinAppetite(Boolean withinAppetite) { this.withinAppetite = withinAppetite; }
+    public BigDecimal getEstimatedFinancialExposure() { return estimatedFinancialExposure; }
+    public void setEstimatedFinancialExposure(BigDecimal estimatedFinancialExposure) { this.estimatedFinancialExposure = estimatedFinancialExposure; }
     public Treatment getTreatment() { return treatment; }
     public void setTreatment(Treatment treatment) { this.treatment = treatment; }
+    public String getActionPlanId() { return actionPlanId; }
+    public void setActionPlanId(String actionPlanId) { this.actionPlanId = actionPlanId; }
+    public String getMitigationSummary() { return mitigationSummary; }
+    public void setMitigationSummary(String mitigationSummary) { this.mitigationSummary = mitigationSummary; }
+    public String getActionOwner() { return actionOwner; }
+    public void setActionOwner(String actionOwner) { this.actionOwner = actionOwner; }
+    public LocalDate getTreatmentDueDate() { return treatmentDueDate; }
+    public void setTreatmentDueDate(LocalDate treatmentDueDate) { this.treatmentDueDate = treatmentDueDate; }
+    public ReviewFrequency getReviewFrequency() { return reviewFrequency; }
+    public void setReviewFrequency(ReviewFrequency reviewFrequency) { this.reviewFrequency = reviewFrequency; }
+    public LocalDate getNextReviewDate() { return nextReviewDate; }
+    public void setNextReviewDate(LocalDate nextReviewDate) { this.nextReviewDate = nextReviewDate; }
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
     public Status getStatus() { return status; }
     public boolean isSample() { return sample; }
     public void setSample(boolean sample) { this.sample = sample; }
