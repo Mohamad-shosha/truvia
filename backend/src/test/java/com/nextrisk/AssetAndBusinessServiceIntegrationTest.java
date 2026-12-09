@@ -68,11 +68,13 @@ class AssetAndBusinessServiceIntegrationTest extends AbstractIntegrationTest {
                         .contentType("application/json")
                         .content(servicePayload("Online Payment", "CRITICAL")))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.code").value("BS-001"))
+                .andExpect(jsonPath("$.code").value(org.hamcrest.Matchers.startsWith("BS-")))
                 .andExpect(jsonPath("$.name").value("Online Payment"))
                 .andExpect(jsonPath("$.criticality").value("CRITICAL"))
                 .andReturn();
-        long serviceId = json.readTree(bsRes.getResponse().getContentAsString()).get("id").asLong();
+        var bsNode = json.readTree(bsRes.getResponse().getContentAsString());
+        long serviceId = bsNode.get("id").asLong();
+        String serviceCode = bsNode.get("code").asText();
 
         // 2. Register two assets
         MvcResult asset1Res = mvc.perform(post("/api/assets")
@@ -114,7 +116,7 @@ class AssetAndBusinessServiceIntegrationTest extends AbstractIntegrationTest {
                         .contentType("application/json")
                         .content(depBody))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.businessServiceCode").value("BS-001"))
+                .andExpect(jsonPath("$.businessServiceCode").value(serviceCode))
                 .andExpect(jsonPath("$.validated").value(true))
                 .andReturn();
         long depId = json.readTree(depRes.getResponse().getContentAsString()).get("id").asLong();

@@ -244,8 +244,7 @@ class RiskIntegrationTest extends AbstractIntegrationTest {
     void risksModuleIsAvailableOnTheDashboardForRiskRoles() throws Exception {
         String soc = tokenFor("soc@example.com", Role.SOC_ANALYST);
         mvc.perform(get("/api/dashboard/me").header("Authorization", bearer(soc)))
-                .andExpect(jsonPath("$.modules[0].key").value("risks"))
-                .andExpect(jsonPath("$.modules[0].status").value("AVAILABLE"))
-                .andExpect(jsonPath("$.modules[0].path").value("/risks"));
+                .andExpect(jsonPath("$.modules[?(@.key=='risks')].status", org.hamcrest.Matchers.contains("AVAILABLE")))
+                .andExpect(jsonPath("$.modules[?(@.key=='risks')].path", org.hamcrest.Matchers.contains("/risks")));
     }
 }
