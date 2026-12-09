@@ -293,7 +293,7 @@
         </svg>
         <span class="brand-name">TRUVIA</span>
       </div>
-      <span class="brand-tag">GRC Backend API · v1.1.0</span>
+      <span class="brand-tag">GRC Backend API · v1.2.0</span>
     </div>
 
     <div class="cover-main">
@@ -302,10 +302,10 @@
       <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers. Living document updated automatically after every completed GRC backend module.</p>
 
       <div class="cover-stats">
-        <div class="cstat"><div class="cstat-val">2</div><div class="cstat-lbl">Modules Ready</div></div>
-        <div class="cstat"><div class="cstat-val">39</div><div class="cstat-lbl">REST Endpoints</div></div>
+        <div class="cstat"><div class="cstat-val">3</div><div class="cstat-lbl">Modules Ready</div></div>
+        <div class="cstat"><div class="cstat-val">47</div><div class="cstat-lbl">REST Endpoints</div></div>
         <div class="cstat"><div class="cstat-val">JWT</div><div class="cstat-lbl">Bearer Auth</div></div>
-        <div class="cstat"><div class="cstat-val">v1.1.0</div><div class="cstat-lbl">Release</div></div>
+        <div class="cstat"><div class="cstat-val">v1.2.0</div><div class="cstat-lbl">Release</div></div>
       </div>
 
       <div class="toc-box">
@@ -324,6 +324,13 @@
             <div class="toc-sub">Everything the Compliance (ISO 27001:2022 &amp; PCI-DSS v4.0) page needs: top 6 KPIs, 3 readiness/AI queue cards, 4 tabs, Log Gap / Gap Details / Upload Evidence modals, AI Gap Mapper, and CSV export.</div>
           </div>
           <span class="toc-count">21 APIs</span>
+        </div><div class="toc-item">
+          <span class="toc-num">03</span>
+          <div class="toc-body">
+            <div class="toc-title">Executive GRC Dashboard</div>
+            <div class="toc-sub">Everything the Executive GRC Dashboard page needs: top 4 KPIs, Risk Score Trend, 5x5 Risk Heat Map + Formula Calibration modal, 3 Donut charts, Top Risks table, Autonomous AI Recommendations, Recent Activity, and CSV export.</div>
+          </div>
+          <span class="toc-count">8 APIs</span>
         </div>
       </div>
     </div>
@@ -376,7 +383,7 @@ Content-Type: application/json</code></pre>
     <h3 class="section-heading">Document Changelog</h3>
     <table class="data-table">
       <thead><tr><th style="width:10%">Version</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Highlights</th></tr></thead>
-      <tbody><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
+      <tbody><tr><td><strong>v1.2.0</strong></td><td>2026-12-09</td><td><strong>Executive GRC Dashboard</strong></td><td>8 new Executive Dashboard endpoints covering unified KPIs, Risk Score Trend, configurable 5x5 Risk Assessment Formula &amp; Matrix, 3 Donut breakdowns, Top Risks, Autonomous AI Recommendations, Live Activity, and CSV Export.</td></tr><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
     </table>
   </section>
 
@@ -1317,6 +1324,251 @@ Content-Type: application/json</code></pre>
 
       <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
       <div class="enum-grid"><div class="enum-card"><div class="enum-name">ComplianceFramework (Dropdown)</div><div class="enum-vals"><span class=chip>ISO_27001_2022</span><span class=chip>PCI_DSS_V4</span></div></div><div class="enum-card"><div class="enum-name">ComplianceStatus (Dropdown)</div><div class="enum-vals"><span class=chip>COMPLIANT</span><span class=chip>PARTIAL</span><span class=chip>NON_COMPLIANT</span></div></div><div class="enum-card"><div class="enum-name">GapSeverity (Dropdown)</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">EvidenceVerificationStatus (Dropdown)</div><div class="enum-vals"><span class=chip>VERIFIED</span><span class=chip>PENDING_REVIEW</span><span class=chip>REJECTED</span></div></div><div class="enum-card"><div class="enum-name">ChecklistCategory</div><div class="enum-vals"><span class=chip>PRE_AUDIT_PREPARATION</span><span class=chip>EVIDENCE_COMPLETENESS</span><span class=chip>TECHNICAL_VALIDATION</span><span class=chip>MANAGEMENT_REVIEW</span></div></div><div class="enum-card"><div class="enum-name">ThemeGroup (Auto-inferred)</div><div class="enum-vals"><span class=chip>ISO_A5_ORGANIZATIONAL</span><span class=chip>ISO_A6_PEOPLE</span><span class=chip>ISO_A7_PHYSICAL</span><span class=chip>ISO_A8_TECHNOLOGICAL</span><span class=chip>PCI_REQ_1_2</span><span class=chip>PCI_REQ_3_4</span><span class=chip>PCI_REQ_5_6</span><span class=chip>PCI_REQ_7_8</span><span class=chip>PCI_REQ_9_10</span><span class=chip>PCI_REQ_11_12</span></div></div><div class="enum-card"><div class="enum-name">AiAlertType</div><div class="enum-vals"><span class=chip>CVE_VIOLATION</span><span class=chip>AI_EVIDENCE_ALERT</span><span class=chip>AUDIT_MILESTONE</span></div></div></div>
+    </section>
+    
+    <section class="module-page">
+      <div class="mod-banner">
+        <div class="mod-banner-left">
+          <div class="mod-num">MODULE 03</div>
+          <h2>Executive GRC Dashboard</h2>
+          <p>Everything the Executive GRC Dashboard page needs: top 4 KPIs, Risk Score Trend, 5x5 Risk Heat Map + Formula Calibration modal, 3 Donut charts, Top Risks table, Autonomous AI Recommendations, Recent Activity, and CSV export.</p>
+        </div>
+        <div class="mod-stat">
+          <div class="mod-stat-num">8</div>
+          <div class="mod-stat-lbl">Endpoints</div>
+        </div>
+      </div>
+
+      <div class="rbac-card">
+        <div class="rbac-row"><span class="rbac-tag rbac-read">READ</span><span>ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER, EXEC_MGMT</span></div>
+        <div class="rbac-row"><span class="rbac-tag rbac-write">WRITE</span><span>ADMIN, CISO, GRC_ANALYST</span></div>
+      </div>
+
+      <h3 class="section-heading">Screen-to-API Cheat Sheet</h3>
+      <table class="data-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:19%">Method</th><th style="width:31%">Endpoint</th></tr></thead>
+        <tbody><tr><td><strong>Full Dashboard Page (4 KPIs + Trend + Heat Map + 3 Donuts + Top Risks + Activity)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/dashboard/executive?days=30</code></td></tr><tr><td><strong>Button: Export (CSV)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/dashboard/executive/export?days=30</code></td></tr><tr><td><strong>Modal: Edit heat map (Risk Assessment Formula &amp; Matrix)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/dashboard/risk-matrix</code></td></tr><tr><td><strong>Button: Save (Calibrate 5x5 Threshold Bands)</strong></td><td><span class='method-mini'>PUT</span></td><td><code>/api/dashboard/risk-matrix</code></td></tr><tr><td><strong>Card: AI Recommendations List</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/dashboard/recommendations</code></td></tr><tr><td><strong>Action: Regenerate Autonomous Recommendations</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/dashboard/recommendations/generate</code></td></tr><tr><td><strong>Button: Apply (AI Recommendation)</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/dashboard/recommendations/{id}/apply</code></td></tr><tr><td><strong>Action: Dismiss AI Recommendation</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/dashboard/recommendations/{id}/dismiss</code></td></tr></tbody>
+      </table>
+
+      <h3 class="section-heading">A. Unified Executive Dashboard &amp; CSV Export</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/dashboard/executive</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Single-call payload for the entire Executive Dashboard: 4 KPIs, Risk Score Trend, 5x5 Heat Map, 3 Donut charts, Top 5 Risks, AI Recommendations, and Recent Activity.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>days</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>Trend window: 7, 30 (default), or 90</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 400</div><pre><code>{
+  <span class="jk">&quot;days&quot;</span>: <span class="jn">30</span>,
+  <span class="jk">&quot;totalRisks&quot;</span>: <span class="jn">127</span>,
+  <span class="jk">&quot;totalRisksPrevious&quot;</span>: <span class="jn">113</span>,
+  <span class="jk">&quot;totalRisksDeltaPercent&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;businessServicesCount&quot;</span>: <span class="jn">18</span>,
+  <span class="jk">&quot;highRisks&quot;</span>: <span class="jn">23</span>,
+  <span class="jk">&quot;highRisksDeltaPercent&quot;</span>: <span class="jn">-5</span>,
+  <span class="jk">&quot;criticalRisks&quot;</span>: <span class="jn">7</span>,
+  <span class="jk">&quot;complianceScore&quot;</span>: <span class="jn">78</span>,
+  <span class="jk">&quot;iso27001Score&quot;</span>: <span class="jn">86</span>,
+  <span class="jk">&quot;pciDssScore&quot;</span>: <span class="jn">68</span>,
+  <span class="jk">&quot;openIncidents&quot;</span>: <span class="jn">12</span>,
+  <span class="jk">&quot;activeTriageCount&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;riskScore&quot;</span>: <span class="jn">68</span>,
+  <span class="jk">&quot;trendSummary&quot;</span>: <span class="js">&quot;Score rose from 61 to 68 (+7).&quot;</span>,
+  <span class="jk">&quot;trend&quot;</span>: [
+    {
+      <span class="jk">&quot;date&quot;</span>: <span class="js">&quot;2026-12-09&quot;</span>,
+      <span class="jk">&quot;riskScore&quot;</span>: <span class="jn">68</span>,
+      <span class="jk">&quot;activeRisks&quot;</span>: <span class="jn">127</span>
+    }
+  ],
+  <span class="jk">&quot;byStatus&quot;</span>: {
+    <span class="jk">&quot;IN_PROGRESS&quot;</span>: <span class="jn">45</span>,
+    <span class="jk">&quot;OPEN&quot;</span>: <span class="jn">52</span>,
+    <span class="jk">&quot;CLOSED&quot;</span>: <span class="jn">30</span>
+  },
+  <span class="jk">&quot;byInherentLevel&quot;</span>: {
+    <span class="jk">&quot;CRITICAL&quot;</span>: <span class="jn">18</span>,
+    <span class="jk">&quot;HIGH&quot;</span>: <span class="jn">42</span>,
+    <span class="jk">&quot;MEDIUM&quot;</span>: <span class="jn">44</span>,
+    <span class="jk">&quot;LOW&quot;</span>: <span class="jn">23</span>
+  },
+  <span class="jk">&quot;controlEffectiveness&quot;</span>: {
+    <span class="jk">&quot;effective&quot;</span>: <span class="jn">80</span>,
+    <span class="jk">&quot;partiallyEffective&quot;</span>: <span class="jn">18</span>,
+    <span class="jk">&quot;ineffective&quot;</span>: <span class="jn">9</span>
+  },
+  <span class="jk">&quot;topRisks&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;code&quot;</span>: <span class="js">&quot;RSK-001&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: &quot;AI-Driven Attacks &amp; Deepfake Fraud&quot;,
+      <span class="jk">&quot;inherentLevel&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;residualLevel&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+      <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;IN_PROGRESS&quot;</span>
+    }
+  ],
+  <span class="jk">&quot;aiRecommendations&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;priority&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Patch Server X urgently&quot;</span>,
+      <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;PENDING&quot;</span>
+    }
+  ],
+  <span class="jk">&quot;recentActivity&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">10</span>,
+      <span class="jk">&quot;type&quot;</span>: <span class="js">&quot;RISK_UPDATED&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;RSK-001 updated&quot;</span>,
+      <span class="jk">&quot;createdAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">00</span>:<span class="jn">00</span>Z&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/dashboard/executive/export</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Downloads the Executive Dashboard KPI summary and Top Risks table as a UTF-8 CSV file.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>days</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="opt">Optional</span></td><td>7, 30 (default), or 90</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK (text/csv)</div><pre><code>Section,Metric,Value\nKPI,Total Active Risks,127\n...</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">B. Risk Assessment Formula &amp; Matrix (Edit Heat Map Modal)</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/dashboard/risk-matrix</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Loads the calibrated 5x5 threshold bands (LOW / MEDIUM / HIGH / CRITICAL) and 25 matrix cells.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;lowMin&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;lowMax&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;mediumMin&quot;</span>: <span class="jn">5</span>,
+  <span class="jk">&quot;mediumMax&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;highMin&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;highMax&quot;</span>: <span class="jn">14</span>,
+  <span class="jk">&quot;criticalMin&quot;</span>: <span class="jn">15</span>,
+  <span class="jk">&quot;criticalMax&quot;</span>: <span class="jn">25</span>,
+  <span class="jk">&quot;bands&quot;</span>: [
+    {
+      <span class="jk">&quot;level&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;minScore&quot;</span>: <span class="jn">15</span>,
+      <span class="jk">&quot;maxScore&quot;</span>: <span class="jn">25</span>
+    },
+    {
+      <span class="jk">&quot;level&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+      <span class="jk">&quot;minScore&quot;</span>: <span class="jn">10</span>,
+      <span class="jk">&quot;maxScore&quot;</span>: <span class="jn">14</span>
+    }
+  ],
+  <span class="jk">&quot;cells&quot;</span>: [
+    {
+      <span class="jk">&quot;likelihood&quot;</span>: <span class="jn">5</span>,
+      <span class="jk">&quot;impact&quot;</span>: <span class="jn">5</span>,
+      <span class="jk">&quot;score&quot;</span>: <span class="jn">25</span>,
+      <span class="jk">&quot;level&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;riskCount&quot;</span>: <span class="jn">2</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #f59e0b;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#b45309;background:#fef3c7;">PUT</span> <code class="ep-path">/api/dashboard/risk-matrix</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Saves calibrated 5x5 threshold bands (must cover 1..25 contiguously without gaps or overlaps).</div>
+      
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;lowMin&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;lowMax&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;mediumMin&quot;</span>: <span class="jn">5</span>,
+  <span class="jk">&quot;mediumMax&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;highMin&quot;</span>: <span class="jn">10</span>,
+  <span class="jk">&quot;highMax&quot;</span>: <span class="jn">14</span>,
+  <span class="jk">&quot;criticalMin&quot;</span>: <span class="jn">15</span>,
+  <span class="jk">&quot;criticalMax&quot;</span>: <span class="jn">25</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 400 Bad Request</div><pre><code>{
+  <span class="jk">&quot;lowMax&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;mediumMax&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;highMax&quot;</span>: <span class="jn">14</span>,
+  <span class="jk">&quot;criticalMin&quot;</span>: <span class="jn">15</span>,
+  <span class="jk">&quot;updatedBy&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>
+}</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">C. Autonomous AI Recommendations</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/dashboard/recommendations</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Lists AI recommendations, optionally filtered by status (PENDING, APPLIED, DISMISSED).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>status</code></td><td><span class='in-tag'>query</span></td><td><code>RecommendationStatus</code></td><td><span class="opt">Optional</span></td><td>PENDING | APPLIED | DISMISSED</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;priority&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+    <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Patch Server X urgently&quot;</span>,
+    <span class="jk">&quot;description&quot;</span>: <span class="js">&quot;2 open CVE(s) detected on internet-facing asset.&quot;</span>,
+    <span class="jk">&quot;targetType&quot;</span>: <span class="js">&quot;ASSET&quot;</span>,
+    <span class="jk">&quot;targetCode&quot;</span>: <span class="js">&quot;AST-1001&quot;</span>,
+    <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;PENDING&quot;</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/dashboard/recommendations/generate</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Runs the autonomous engine to generate fresh recommendations from live Risks, CVE/Unmanaged Assets, and Open Compliance Gaps.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+    <span class="jk">&quot;priority&quot;</span>: <span class="js">&quot;HIGH&quot;</span>,
+    <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Remediate PCI-Req-6.2 compliance gap&quot;</span>,
+    <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;PENDING&quot;</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/dashboard/recommendations/{id}/apply</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Apply button — marks the recommendation APPLIED and logs a live entry in Recent Activity.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Recommendation ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;APPLIED&quot;</span>,
+  <span class="jk">&quot;appliedBy&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>,
+  <span class="jk">&quot;appliedAt&quot;</span>: <span class="js">&quot;2026-12-09T17:<span class="jn">30</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/dashboard/recommendations/{id}/dismiss</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Dismisses an AI recommendation from the pending queue.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Recommendation ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;DISMISSED&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+
+      <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
+      <div class="enum-grid"><div class="enum-card"><div class="enum-name">Period Days (Dropdown)</div><div class="enum-vals"><span class=chip>7 (Last 7 Days)</span><span class=chip>30 (Last 30 Days)</span><span class=chip>90 (Last 90 Days)</span></div></div><div class="enum-card"><div class="enum-name">RecommendationPriority</div><div class="enum-vals"><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">RecommendationStatus</div><div class="enum-vals"><span class=chip>PENDING</span><span class=chip>APPLIED</span><span class=chip>DISMISSED</span></div></div><div class="enum-card"><div class="enum-name">RiskMatrixLevel</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div></div>
     </section>
     
 
