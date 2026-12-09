@@ -25,6 +25,11 @@ public class ActivityService {
     public static final String BUSINESS_SERVICE_CREATED = "BUSINESS_SERVICE_CREATED";
     public static final String BUSINESS_SERVICE_UPDATED = "BUSINESS_SERVICE_UPDATED";
     public static final String BUSINESS_SERVICE_DELETED = "BUSINESS_SERVICE_DELETED";
+    public static final String COMPLIANCE_CONTROL_CREATED = "COMPLIANCE_CONTROL_CREATED";
+    public static final String COMPLIANCE_CONTROL_UPDATED = "COMPLIANCE_CONTROL_UPDATED";
+    public static final String COMPLIANCE_CONTROL_DELETED = "COMPLIANCE_CONTROL_DELETED";
+    public static final String COMPLIANCE_GAP_REMEDIATED = "COMPLIANCE_GAP_REMEDIATED";
+    public static final String COMPLIANCE_EVIDENCE_UPLOADED = "COMPLIANCE_EVIDENCE_UPLOADED";
 
     private final ActivityEventRepository repository;
 
