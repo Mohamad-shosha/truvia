@@ -71,7 +71,7 @@ for phase in PHASES_DATA:
     lines.append('---')
     lines.append('')
 
-output_file = Path(r"c:\Users\Mohamed Shosha\Desktop\nextrisk\docs\TASK_BACKLOG.md")
+output_file = Path(__file__).resolve().parent.parent / "docs" / "TASK_BACKLOG.md"
 with open(output_file, 'w', encoding='utf-8') as f:
     f.write('\n'.join(lines))
 
