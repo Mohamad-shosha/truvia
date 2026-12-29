@@ -80,7 +80,7 @@ describe('LoginPage', () => {
     });
 
     resolve({ accessToken: 't', user: member });
-    expect(await screen.findByText(/welcome back, jane/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Security Dashboard' })).toBeInTheDocument();
   });
 
   it('shows a generic invalid-credentials message and re-enables the form', async () => {

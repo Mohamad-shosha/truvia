@@ -7,10 +7,9 @@ import Button from '../components/Button';
 import Spinner from '../components/Spinner';
 import TrendChart from '../components/dashboard/TrendChart';
 import SessionsPanel from '../components/dashboard/SessionsPanel';
-import RiskOverview from '../components/dashboard/RiskOverview';
-import { DateRange } from '../admin/ui';
-import { ExportIcon, RefreshIcon } from '../admin/icons';
-import { RISK_READ_ROLES, downloadRiskCsv } from '../services/riskService';
+import ExecutiveDashboard from '../components/dashboard/ExecutiveDashboard';
+import { RefreshIcon } from '../admin/icons';
+import { RISK_READ_ROLES } from '../services/riskService';
 import {
   ModuleGrid,
   Panel,
@@ -197,22 +196,7 @@ export default function DashboardPage() {
   const isAdmin = hasRole('ROLE_ADMIN');
   const isCiso = hasRole('ROLE_CISO');
   const canReadRisks = hasRole(...RISK_READ_ROLES);
-  const [days, setDays] = useState(30);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [exporting, setExporting] = useState(false);
-  const [exportError, setExportError] = useState('');
-
-  async function exportCsv() {
-    setExporting(true);
-    setExportError('');
-    try {
-      await downloadRiskCsv();
-    } catch (err) {
-      setExportError(err.message || 'Export failed.');
-    } finally {
-      setExporting(false);
-    }
-  }
 
   function refreshAll() {
     setRefreshKey((k) => k + 1);
@@ -221,32 +205,21 @@ export default function DashboardPage() {
 
   return (
     <section className="page page--wide" aria-labelledby="dashboard-title">
-      <header className="dash-head">
-        <div>
-          <h1 id="dashboard-title" className="page__title">
-            Dashboard
-          </h1>
-          <p className="muted dash-head__sub">
-            Welcome back, {firstName(user.fullName)} · {user.roles.map(roleLabel).join(', ')}
-            {canReadRisks && ' — organisational posture across risks, controls and compliance.'}
-          </p>
-        </div>
-        <div className="dash-actions">
-          {canReadRisks && (
-            <>
-              <DateRange value={days} onChange={setDays} id="period" />
-              <button type="button" className="a-btn" onClick={exportCsv} disabled={exporting}>
-                <ExportIcon /> Export
-              </button>
-            </>
-          )}
+      {canReadRisks ? (
+        <ExecutiveDashboard user={user} refreshKey={refreshKey} onRefresh={refreshAll} />
+      ) : (
+        <header className="dash-head">
+          <div>
+            <h1 id="dashboard-title" className="page__title">Dashboard</h1>
+            <p className="muted dash-head__sub">
+              Welcome back, {firstName(user.fullName)} · {user.roles.map(roleLabel).join(', ')}
+            </p>
+          </div>
           <button type="button" id="refresh-dashboard" className="a-btn a-btn--primary" onClick={refreshAll}>
             <RefreshIcon /> Refresh
           </button>
-        </div>
-      </header>
-
-      {exportError && <Alert>{exportError}</Alert>}
+        </header>
+      )}
 
       {me.status === 'ready' && me.data.mustChangePassword && (
         <Alert variant="warning" id="change-password-reminder">
@@ -255,8 +228,8 @@ export default function DashboardPage() {
         </Alert>
       )}
 
-      {canReadRisks && <RiskOverview days={days} refreshKey={refreshKey} />}
-
+      {!canReadRisks && (
+        <>
       <div className="section-head">
         <h2 className="section-title">Your account</h2>
       </div>
@@ -272,6 +245,8 @@ export default function DashboardPage() {
         <Panel id="modules" title="Your modules" subtitle="What your role works with. Planned modules show their roadmap phase.">
           <ModuleGrid modules={me.data.modules} />
         </Panel>
+      )}
+        </>
       )}
     </section>
   );

@@ -69,7 +69,7 @@ describe('auth initialization and protected routes', () => {
   it('redirects signed-in users away from login to the dashboard (no redirect loop)', async () => {
     signedIn(member);
     renderApp('/login');
-    expect(await screen.findByText(/welcome back, jane/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Security Dashboard' })).toBeInTheDocument();
   });
 
   it('renders the public landing page at the root path', async () => {
@@ -170,7 +170,7 @@ describe('top-bar menus', () => {
     await userEvent.click(await screen.findByRole('button', { name: /sign out/i }));
     const dialog = await screen.findByRole('alertdialog', { name: 'Confirm Sign Out' });
     expect(within(dialog).getByText('jane@example.com')).toBeInTheDocument();
-    expect(within(dialog).getByText('GRC')).toBeInTheDocument();
+    expect(within(dialog).getByText('GRC Analyst')).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
     expect(authService.logout).not.toHaveBeenCalled();

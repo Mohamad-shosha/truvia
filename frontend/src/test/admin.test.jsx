@@ -133,10 +133,11 @@ describe('admin dashboard', () => {
   it('changes the period and exports users', async () => {
     await renderAdmin();
     await screen.findByText('72');
-    await userEvent.click(screen.getByRole('button', { name: /period: last 30 days/i }));
-    await userEvent.click(screen.getByRole('menuitemradio', { name: /last 90 days/i }));
+    const adminHeader = within(document.querySelector('.a-page > .a-head'));
+    await userEvent.click(adminHeader.getByRole('button', { name: /period: last 30 days/i }));
+    await userEvent.click(adminHeader.getByRole('menuitemradio', { name: /last 90 days/i }));
     expect(getOverview).toHaveBeenLastCalledWith(90);
-    await userEvent.click(screen.getByRole('button', { name: /export/i }));
+    await userEvent.click(adminHeader.getByRole('button', { name: /export/i }));
     expect(downloadUsersCsv).toHaveBeenCalled();
   });
 });

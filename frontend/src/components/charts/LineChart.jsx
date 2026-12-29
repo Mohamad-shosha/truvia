@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { formatShortDay } from '../../utils/format';
 
 const W = 560;
-const H = 200;
+const H = 300;
 const PAD = { top: 16, right: 28, bottom: 26, left: 34 };
 
 /** Axis domain padded to the nearest 10 around the data, clamped to 0-100. */
