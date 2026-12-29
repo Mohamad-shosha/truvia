@@ -15,6 +15,20 @@ vi.mock('../services/authService', () => ({
   authService: { login: vi.fn(), getMe: vi.fn(), refresh: vi.fn(), logout: vi.fn(), changePassword: vi.fn() },
 }));
 vi.mock('../services/riskService', async () => (await import('./dashboardMocks')).riskServiceMock());
+vi.mock('../services/riskRegisterApi.jsx', async () => {
+  const { sampleRisk } = await import('./dashboardMocks');
+  return {
+    getRiskRegister: vi.fn(async ({ q } = {}) => {
+      const content = q && !sampleRisk.title.toLowerCase().includes(q.toLowerCase()) ? [] : [sampleRisk];
+      return { content, page: 0, size: 10, totalElements: content.length, totalPages: content.length ? 1 : 0, kpis: { totalTracked: 1, addedThisWeek: 0, criticalHighCount: 1, criticalHighPercentage: 100, inRemediationCount: 1, inRemediationPercentage: 100, closedMitigatedCount: 0, closedMitigatedPercentage: 0 } };
+    }),
+    getRiskDetail: vi.fn(async () => ({ risk: sampleRisk, aiRecommendations: ['Use parameterized queries.'], comments: [] })),
+    getAiCorrelation: vi.fn(async () => ({ identifiedVectors: 1, headline: 'One attack path identified.', attackPaths: [{ riskId: 1, riskCode: 'RSK-001', riskTitle: sampleRisk.title, affectedAsset: 'Gateway', vectorSummary: 'Path summary', recommendedFix: 'Apply fix' }] })),
+    resolveRisk: vi.fn(async () => ({ ...sampleRisk, status: 'CLOSED' })),
+    assignRisk: vi.fn(async () => sampleRisk),
+    addRiskComment: vi.fn(async () => ({ id: 1, riskId: 1, authorName: 'Gina', body: 'Comment', createdAt: '2026-11-22T08:00:00Z' })),
+  };
+});
 vi.mock('../services/dashboardService', async () => (await import('./dashboardMocks')).dashboardServiceMock());
 
 const grc = { id: 1, fullName: 'Gina Grc', email: 'gina@example.com', roles: ['ROLE_GRC_ANALYST'] };
@@ -89,7 +103,7 @@ describe('risk register page', () => {
 
     expect(await screen.findByRole('heading', { name: /risk register/i })).toBeInTheDocument();
     expect(await screen.findByText('AI-Driven Attacks & Deepfake Fraud')).toBeInTheDocument();
-    expect(screen.getByText('1 of 1 risks')).toBeInTheDocument();
+    expect(screen.getByText('Showing 1 to 1 of 1 risks')).toBeInTheDocument();
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Filter risks' }), 'nothing-matches');
     expect(screen.getAllByText(/no risks match/i).length).toBeGreaterThan(0);
@@ -98,23 +112,29 @@ describe('risk register page', () => {
   it('creates a risk and rejects residual above inherent client-side', async () => {
     createRisk.mockResolvedValue({ ...sampleRisk, id: 2, code: 'RSK-002', sample: false });
     renderAs(grc, '/risks');
-    await userEvent.click(await screen.findByRole('button', { name: /new risk/i }));
+    await userEvent.click(await screen.findByRole('button', { name: /add risk/i }));
 
     const dialog = screen.getByRole('dialog');
-    await userEvent.type(within(dialog).getByLabelText('Title'), 'Exposed admin panel');
-    await userEvent.type(within(dialog).getByLabelText('Business service'), 'Customer Portal');
-    await userEvent.type(within(dialog).getByLabelText('Risk owner'), 'SRE Manager');
+    await userEvent.type(within(dialog).getByLabelText('Risk Title'), 'Exposed admin panel');
+    await userEvent.type(within(dialog).getByLabelText('Business Service'), 'Customer Portal');
+    await userEvent.type(within(dialog).getByLabelText('Risk Owner'), 'SRE Manager');
+    expect(within(dialog).getByLabelText('Domain / Category')).toHaveValue('');
+    await userEvent.selectOptions(within(dialog).getByLabelText('Domain / Category'), 'Identity & IAM');
+    await userEvent.selectOptions(within(dialog).getByLabelText('Response Strategy'), 'MITIGATE');
+    await userEvent.selectOptions(within(dialog).getByLabelText('Risk Status'), 'OPEN');
+    await userEvent.selectOptions(within(dialog).getAllByLabelText('Likelihood')[0], '3');
+    await userEvent.selectOptions(within(dialog).getAllByLabelText('Impact')[0], '3');
 
     await userEvent.selectOptions(within(dialog).getAllByLabelText('Likelihood')[1], '5');
     await userEvent.selectOptions(within(dialog).getAllByLabelText('Impact')[1], '5');
-    await userEvent.click(within(dialog).getByRole('button', { name: /create risk/i }));
+    await userEvent.click(within(dialog).getByRole('button', { name: /^add risk$/i }));
     expect(within(dialog).getByText(/residual risk cannot be higher/i)).toBeInTheDocument();
     expect(createRisk).not.toHaveBeenCalled();
 
     await userEvent.selectOptions(within(dialog).getAllByLabelText('Likelihood')[0], '5');
     await userEvent.selectOptions(within(dialog).getAllByLabelText('Impact')[0], '5');
-    expect(within(dialog).getAllByText('Critical').length).toBeGreaterThan(0);
-    await userEvent.click(within(dialog).getByRole('button', { name: /create risk/i }));
+    expect(within(dialog).getAllByText(/critical/i).length).toBeGreaterThan(0);
+    await userEvent.click(within(dialog).getByRole('button', { name: /^add risk$/i }));
 
     expect(createRisk).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -134,13 +154,18 @@ describe('risk register page', () => {
   it('gives SOC analysts a read-only view', async () => {
     renderAs(soc, '/risks');
     await screen.findByText('AI-Driven Attacks & Deepfake Fraud');
-    expect(screen.queryByRole('button', { name: /new risk/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /add risk/i })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: /view rsk-001/i }));
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByLabelText('Title')).toBeDisabled();
-    expect(within(dialog).queryByRole('button', { name: /save changes/i })).not.toBeInTheDocument();
-    expect(within(dialog).queryByRole('button', { name: /delete/i })).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /risk: ai-driven attacks/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^edit$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /back to risk register/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'AI Recommendations' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Comments' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /add comment/i }));
+    expect(await screen.findByText(/no comments yet/i)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^delete$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /mark as resolved/i })).not.toBeInTheDocument();
   });
 
   it('top-bar search opens the register filtered by the query', async () => {
