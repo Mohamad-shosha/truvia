@@ -6,17 +6,25 @@ import { http } from '../services/apiClient';
 import { RISK_READ_ROLES } from '../services/riskService';
 import {
   AddUserIcon,
+  BarsIcon,
+  BuildingIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  CodeIcon,
   DashboardIcon,
   GlobeIcon,
+  LaptopIcon,
   MoonIcon,
   RoleIcon,
   SearchIcon,
+  ServerIcon,
   SettingsIcon,
   ShieldIcon,
   SignOutIcon,
   SparkIcon,
   SunIcon,
   SupportIcon,
+  TrendBoxIcon,
   UsersIcon,
 } from '../admin/icons';
 import { ChecklistIcon, PulseIcon, WarningIcon } from './icons';
@@ -38,10 +46,19 @@ const ADMIN_NAV = [
  */
 const WORKSPACE_NAV = [
   { to: '/dashboard', id: 'nav-dashboard', label: 'Dashboard', icon: DashboardIcon, end: true },
-  { to: '/risks', id: 'nav-risks', label: 'Risks', icon: WarningIcon, roles: RISK_READ_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
-  { id: 'nav-controls', label: 'Controls', icon: ShieldIcon, soon: 'Phase 5', roles: ['ROLE_CISO', 'ROLE_GRC_ANALYST'], modules: ['control-library-annex-a'] },
-  { id: 'nav-compliance', label: 'Compliance', icon: ChecklistIcon, soon: 'Phase 5', roles: ['ROLE_CISO', 'ROLE_GRC_ANALYST', 'ROLE_EXEC_MGMT'], modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
-  { id: 'nav-incidents', label: 'Incidents', icon: PulseIcon, soon: 'Phase 6', roles: ['ROLE_CISO', 'ROLE_SOC_ANALYST', 'ROLE_EXEC_MGMT'], modules: ['incident-triage', 'incident-overview', 'incident-trends'] },
+  { id: 'nav-c-level', label: 'C-Level Dashboard', icon: BarsIcon, soon: '' },
+  { to: '/risks', id: 'nav-risks', label: 'Risk Register', icon: WarningIcon, roles: RISK_READ_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
+  { id: 'nav-assets', label: 'Assets & Business Services', icon: ServerIcon, soon: '', modules: ['assets-business-services'] },
+  { id: 'nav-vulnerabilities', label: 'Vulnerability & CVE Intel', icon: PulseIcon, soon: '', modules: ['vulnerability-cve-intel'] },
+  { id: 'nav-compliance', label: 'Compliance (ISO/PCI)', icon: ChecklistIcon, soon: '', modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
+  { id: 'nav-cross-framework', label: 'Cross Framework Mapping', icon: CodeIcon, soon: '' },
+  { id: 'nav-controls', label: 'Control Library (Annex A)', icon: ShieldIcon, soon: '', modules: ['control-library-annex-a'] },
+  { id: 'nav-evidence', label: 'Evidence Repository', icon: LaptopIcon, soon: '' },
+  { id: 'nav-policy', label: 'Policy Lifecycle', icon: ClockIcon, soon: '' },
+  { id: 'nav-exceptions', label: 'Risk Exceptions', icon: WarningIcon, soon: '' },
+  { id: 'nav-remediation', label: 'Remediation & CAP', icon: TrendBoxIcon, soon: '' },
+  { id: 'nav-vendors', label: 'Third-Party Vendors', icon: BuildingIcon, soon: '' },
+  { id: 'nav-audits', label: 'Internal Audits', icon: CheckCircleIcon, soon: '' },
 ];
 
 /** The one application layout: design sidebar, AI card and top bar, with navigation chosen by role. */
@@ -62,6 +79,11 @@ function Shell() {
   const [confirmOut, setConfirmOut] = useState(false);
   const [menu, setMenu] = useState(null);
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('truvia-sidebar-collapsed') === 'true');
+
+  useEffect(() => {
+    localStorage.setItem('truvia-sidebar-collapsed', String(collapsed));
+  }, [collapsed]);
   const [q, setQ] = useState('');
   const [hidden, setHidden] = useState([]);
   const isAdmin = hasRole('ROLE_ADMIN');
@@ -102,18 +124,43 @@ function Shell() {
   }
 
   return (
-    <div className="admin-ui">
+    <div className={`admin-ui${collapsed ? ' is-collapsed' : ''}`}>
       <aside className={`a-side${open ? ' is-open' : ''}`} aria-label="Main navigation">
         <div className="a-logo">
-          <Logo size={52} />
+          {collapsed ? (
+            <button
+              type="button"
+              className="a-logo-expand"
+              aria-label="Expand sidebar"
+              aria-expanded="false"
+              title="Expand sidebar"
+              onClick={() => setCollapsed(false)}
+            >
+              <Logo size={32} withWordmark={false} />
+            </button>
+          ) : (
+            <Logo size={36} withWordmark />
+          )}
+          {!collapsed && (
+          <button
+            type="button"
+            className="a-side-toggle"
+            aria-label="Collapse sidebar"
+            aria-expanded="true"
+            title="Collapse sidebar"
+            onClick={() => setCollapsed(true)}
+          >
+            ‹
+          </button>
+          )}
         </div>
         <nav className="a-nav" aria-label="Primary">
           {nav.map(({ to, id, label, icon: Icon, end, also, soon }) =>
-            soon ? (
-              <span key={id} id={id} className="a-nav__link is-disabled" aria-disabled="true" title={`${label} arrives with ${soon}`}>
+            soon !== undefined ? (
+              <span key={id} id={id} className="a-nav__link is-disabled" aria-disabled="true" title={soon ? `${label} arrives with ${soon}` : `${label} is not available yet`}>
                 <Icon />
-                {label}
-                <span className="a-nav__soon">Soon</span>
+                <span className="a-nav__label">{label}</span>
+                {soon && <span className="a-nav__soon">Soon</span>}
               </span>
             ) : (
               <NavLink
@@ -121,38 +168,36 @@ function Shell() {
                 to={to}
                 id={id}
                 end={end}
+                title={label}
                 className={({ isActive }) => `a-nav__link${isActive || (also && also.test(location.pathname)) ? ' active' : ''}`}
               >
                 <Icon />
-                {label}
+                <span className="a-nav__label">{label}</span>
               </NavLink>
             ),
           )}
         </nav>
-        <div className="a-ai" aria-label="AI TRUVIA assistant">
+        <div className="a-ai" aria-label="AI TRUVIA assistant" title="AI TRUVIA">
           <span className="a-ai__icon">
             <SparkIcon width={22} height={22} />
           </span>
           <div className="a-ai__head">
             <span>AI TRUVIA</span>
-            <span className="a-ai__status" title="The AI assistant arrives with Phase 7">
-              Phase 7
-            </span>
           </div>
-          <p>I'm Ai assistant for this project. I work to answer questions and help you to find what you need quickly and easily.</p>
+          <p>Ask about risks, controls and compliance.</p>
         </div>
         <div className="a-side__bottom">
-          <NavLink to="/settings" id="nav-profile" className="a-nav__link">
+          <NavLink to="/settings" id="nav-profile" className="a-nav__link" title="Settings">
             <SettingsIcon />
-            Settings
+            <span className="a-nav__label">Settings</span>
           </NavLink>
-          <NavLink to="/support" id="nav-support" className="a-nav__link">
+          <NavLink to="/support" id="nav-support" className="a-nav__link" title="Support Center">
             <SupportIcon />
-            Support Center
+            <span className="a-nav__label">Support Center</span>
           </NavLink>
-          <button type="button" id="logout-button" className="a-nav__link a-signout" onClick={() => setConfirmOut(true)} disabled={signingOut}>
+          <button type="button" id="logout-button" className="a-nav__link a-signout" title="Sign Out" onClick={() => setConfirmOut(true)} disabled={signingOut}>
             <SignOutIcon />
-            {signingOut ? 'Signing out…' : 'Sign Out'}
+            <span className="a-nav__label">{signingOut ? 'Signing out…' : 'Sign Out'}</span>
           </button>
         </div>
       </aside>
@@ -178,7 +223,7 @@ function Shell() {
           )}
           <div className="a-tools">
             <button type="button" className="a-iconbtn" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
-              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
             </button>
             <span className="a-iconbtn a-iconbtn--opt" role="img" aria-disabled="true" aria-label="Language: English (more languages coming)" title="English (more languages coming)">
               <GlobeIcon />

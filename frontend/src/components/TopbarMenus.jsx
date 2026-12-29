@@ -4,8 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
 import { accountService } from '../services/accountService';
 import { BellIcon } from '../admin/icons';
-import { CloseIcon, GearIcon, InfoIcon, PersonIcon, SignOutIcon } from '../settings/icons';
-import { UserPhoto, roleChip, sessionLength, shortAgo } from '../settings/shared';
+import { CloseIcon, GearIcon, InfoIcon, SignOutIcon } from '../settings/icons';
+import { UserPhoto, sessionLength, shortAgo } from '../settings/shared';
+import { roleLabel } from '../utils/format';
 
 const POLL_MS = 60000;
 
@@ -215,13 +216,20 @@ function useSessionStart(active) {
 }
 
 function Who({ user, avatarUrl, startedAt }) {
+  const initials = user.fullName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
   return (
     <div className="mx-who">
-      <UserPhoto url={avatarUrl} />
+      {avatarUrl ? <UserPhoto url={avatarUrl} /> : <span className="a-avatar-initials mx-who__initials">{initials}</span>}
       <div className="mx-who__main">
         <div className="mx-who__name">
           {user.fullName}
-          <span className="mx-role">{roleChip(user.roles)}</span>
+          <span className="mx-role">{user.roles.map(roleLabel).join(', ')}</span>
         </div>
         <div className="mx-who__email">{user.email}</div>
       </div>
@@ -241,10 +249,27 @@ export function AccountMenu({ open, setOpen }) {
 
   return (
     <div className="mx-anchor" ref={ref}>
-      <button type="button" className="a-avatar-btn" id="account-button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="a-avatar" style={{ width: 30, height: 30, boxShadow: 'none', overflow: 'hidden' }}>
-          {avatarUrl ? <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <PersonIcon />}
+      <button type="button" className="a-avatar-btn" id="account-button" aria-label="Your account" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="a-avatar-initials">
+          {avatarUrl ? (
+            <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          ) : (
+            user.fullName
+              .split(/\s+/)
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((part) => part[0])
+              .join('')
+              .toUpperCase()
+          )}
         </span>
+        <span className="a-account-meta">
+          <strong>{user.fullName}</strong>
+          <small>{user.roles.map(roleLabel).join(', ')}</small>
+        </span>
+        <svg className="a-account-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         <span className="sr-only">Your account</span>
       </button>
       {open && (

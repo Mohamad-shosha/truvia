@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { downloadUsersCsv, getActivity, getOverview } from '../adminApi';
 import { ArrowRightIcon, CheckCircleIcon, ExportIcon, RefreshIcon, TrendUpIcon, UsersIcon } from '../icons';
 import { Avatar, DateRange, ROLE_SHORT, StatusBadge, ago, growth, plural, shortDate, singular } from '../ui';
+import { useAuth } from '../../context/AuthContext';
+import ExecutiveDashboard from '../../components/dashboard/ExecutiveDashboard';
 
 function activityLine(a) {
   const action = `Action: ${a.type}`;
@@ -10,7 +12,9 @@ function activityLine(a) {
 }
 
 export default function AdminDashboard() {
+  const { user } = useAuth();
   const [days, setDays] = useState(30);
+  const [executiveRefreshKey, setExecutiveRefreshKey] = useState(0);
   const [state, setState] = useState({ status: 'loading', data: null, error: '' });
   const [activity, setActivity] = useState([]);
   const [busy, setBusy] = useState('');
@@ -49,13 +53,18 @@ export default function AdminDashboard() {
   const totalGrowth = d ? growth(d.totalUsers, d.totalUsersPrevious) : null;
   const activePct = d && d.totalUsers ? ((d.activeUsers / d.totalUsers) * 100).toFixed(1) : '0.0';
   const opTotal = d ? d.usersByRole.reduce((a, r) => a + r.count, 0) : 0;
+  const refreshDashboards = () => {
+    setExecutiveRefreshKey((key) => key + 1);
+    load();
+  };
 
   return (
     <section className="a-page" aria-labelledby="dash-title">
+      <ExecutiveDashboard user={user} refreshKey={executiveRefreshKey} onRefresh={refreshDashboards} />
       <header className="a-head">
         <div>
-          <h1 id="dash-title">Dashboard</h1>
-          <p>Overview of platform users, role distribution, and recent activity.</p>
+          <h1 id="dash-title">Platform overview</h1>
+          <p>Accounts, role distribution, and recent administrative activity.</p>
         </div>
         <div className="a-actions">
           <DateRange value={days} onChange={setDays} />
