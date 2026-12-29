@@ -50,6 +50,8 @@ export const CodeIcon = I(<><rect x="3" y="3" width="18" height="18" rx="4" /><p
 export const BuildingIcon = I(<><rect x="5.5" y="3" width="13" height="18" rx="2" /><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3" /></>);
 export const TrendBoxIcon = I(<><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M7.5 15l3.5-3.5 2.5 2.5 3.5-4M14 10h3v3" /></>);
 export const VerifiedIcon = I(<><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></>);
+export const FolderChartIcon = I(<><path d="M3.5 7.5A2.5 2.5 0 016 5h3l2 2.5h7A2.5 2.5 0 0120.5 10v6.5a2.5 2.5 0 01-2.5 2.5H6a2.5 2.5 0 01-2.5-2.5v-9z" /><path d="M7.5 15l3-3 2 2 3.5-3.5M13.5 10.5H16V13" /></>);
+export const WarningTriangleIcon = I(<><path d="M12 4.5L21 20H3L12 4.5z" /><path d="M12 10v4.5M12 17.2h.01" /></>);
 export const PersonIcon = (p) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}>
     <circle cx="12" cy="8.2" r="4.2" />
