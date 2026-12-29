@@ -6,6 +6,10 @@ import App from '../App';
 import { AuthProvider } from '../context/AuthContext';
 import { authService } from '../services/authService';
 import {
+  applyDashboardRecommendation,
+  generateDashboardRecommendations,
+  getDashboardRecommendations,
+  getExecutiveDashboard,
   getAdminDashboard,
   getMyDashboard,
   getTeam,
@@ -40,20 +44,15 @@ function renderAs(user, path = '/dashboard', dashboard = myDashboard(user)) {
 }
 
 describe('dashboard: shared workspace', () => {
-  it('greets the analyst and shows their security summary and planned modules only', async () => {
+  it('shows the analyst the security dashboard without the old workspace sections', async () => {
     renderAs(member);
 
-    expect(await screen.findByText(/welcome back, jane/i)).toBeInTheDocument();
-    expect(await screen.findByText('Previous sign-in')).toBeInTheDocument();
-    expect(within(document.getElementById('stat-sessions')).getByText('1')).toBeInTheDocument();
-    expect(within(document.getElementById('stat-password')).getByText('Your own')).toBeInTheDocument();
-
-    const modules = await screen.findByRole('region', { name: /your modules/i });
-    expect(within(modules).getByText('Risk Register & Live Scoring')).toBeInTheDocument();
-    expect(within(modules).getByText('Phase 4')).toBeInTheDocument();
-
+    expect(await screen.findByRole('heading', { name: 'Security Dashboard' })).toBeInTheDocument();
+    expect(await screen.findByText('Compliance score')).toBeInTheDocument();
+    expect(screen.queryByText(/welcome back, jane/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Previous sign-in')).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: /your modules/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /platform overview/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /executive view/i })).not.toBeInTheDocument();
     expect(getAdminDashboard).not.toHaveBeenCalled();
     expect(getTeam).not.toHaveBeenCalled();
   });
@@ -63,16 +62,15 @@ describe('dashboard: shared workspace', () => {
 
     const reminder = await screen.findByText(/still using the password your administrator set/i);
     expect(within(reminder).getByRole('link', { name: /choose your own password/i })).toHaveAttribute('href', '/settings?tab=security');
-    expect(within(document.getElementById('stat-password')).getByText('Set by admin')).toBeInTheDocument();
   });
 
-  it('shows a retryable error when the workspace fails to load', async () => {
-    getMyDashboard.mockRejectedValueOnce({ status: 500, message: 'Workspace unavailable' });
+  it('shows a retryable error when the dashboard fails to load', async () => {
+    getExecutiveDashboard.mockRejectedValueOnce({ status: 500, message: 'Dashboard unavailable' });
     renderAs(member);
 
-    expect(await screen.findByText('Workspace unavailable')).toBeInTheDocument();
+    expect(await screen.findByText('Dashboard unavailable')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /try again/i }));
-    expect(await screen.findByText('Previous sign-in')).toBeInTheDocument();
+    expect(await screen.findByText('Compliance score')).toBeInTheDocument();
   });
 });
 
@@ -81,7 +79,7 @@ describe('dashboard: sessions', () => {
 
   it('lists sessions, flags this browser and signs out another session', async () => {
     listSessions.mockResolvedValue([currentSession, other]);
-    renderAs(member);
+    renderAs({ ...member, roles: ['ROLE_GUEST'] });
 
     const panel = await screen.findByRole('region', { name: /active sessions/i });
     expect(await within(panel).findByText('This browser')).toBeInTheDocument();
@@ -99,7 +97,7 @@ describe('dashboard: sessions', () => {
   it('signs out all other sessions at once', async () => {
     listSessions.mockResolvedValue([currentSession, other, { ...other, id: 'fam-3' }]);
     revokeOtherSessions.mockResolvedValue(2);
-    renderAs(member);
+    renderAs({ ...member, roles: ['ROLE_GUEST'] });
 
     const button = await screen.findByRole('button', { name: /sign out all others/i });
     listSessions.mockResolvedValue([currentSession]);
@@ -112,21 +110,47 @@ describe('dashboard: sessions', () => {
 });
 
 describe('dashboard: role-specific sections', () => {
-  it('shows the CISO the risk overview, planned compliance KPIs and the security team', async () => {
+  it('shows the CISO live executive metrics and the security team', async () => {
     renderAs(ciso);
 
     expect(await screen.findByText('Compliance score')).toBeInTheDocument();
-    expect(screen.getAllByText(/arrives with phase/i).length).toBeGreaterThan(0);
+    expect(within(document.getElementById('kpi-compliance')).getByText('76%')).toBeInTheDocument();
+    expect(within(document.getElementById('kpi-incidents')).getByText('4')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Control Effectiveness' })).toBeInTheDocument();
+    expect(screen.queryByText(/arrives with phase/i)).not.toBeInTheDocument();
+    expect(getExecutiveDashboard).toHaveBeenCalledWith(30);
 
-    const teamPanel = screen.getByRole('region', { name: /security team/i });
-    expect(await within(teamPanel).findByText('SOC Analyst')).toBeInTheDocument();
-    expect(within(teamPanel).queryByText('Administrator')).not.toBeInTheDocument();
+    const inherentPanel = screen.getByRole('region', { name: 'Inherent Level' });
+    expect(
+      within(inherentPanel).getByRole('img', {
+        name: 'Risks by inherent level: Critical 6, High 7, Medium 4, Low 1',
+      }),
+    ).toBeInTheDocument();
+    const trendPanel = screen.getByRole('region', { name: /Risk score trend/i });
+    await userEvent.click(within(trendPanel).getByRole('button', { name: 'View as table' }));
+    expect(within(trendPanel).getByRole('table')).toBeInTheDocument();
+
+    expect(screen.queryByRole('region', { name: /security team/i })).not.toBeInTheDocument();
+    expect(getTeam).not.toHaveBeenCalled();
     expect(getAdminDashboard).not.toHaveBeenCalled();
+  });
+
+  it('generates and applies recommendations for a write-enabled dashboard role', async () => {
+    renderAs(member);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Generate' }));
+    expect(generateDashboardRecommendations).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText('1 recommendation generated.')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Apply Patch the exposed gateway' }));
+    expect(applyDashboardRecommendation).toHaveBeenCalledWith(41);
+    expect(getDashboardRecommendations).toHaveBeenCalledWith('PENDING');
+    expect(await screen.findByText('Recommendation applied.')).toBeInTheDocument();
   });
 
   it('hides the administration link from non-admins and shows it to admins', async () => {
     renderAs(member);
-    await screen.findByText(/welcome back/i);
+    await screen.findByRole('heading', { name: 'Security Dashboard' });
     expect(screen.queryByRole('link', { name: /users & access/i })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('aria-current', 'page');
   });

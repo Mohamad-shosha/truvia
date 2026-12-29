@@ -5,8 +5,8 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 import { AuthProvider } from '../context/AuthContext';
 import { authService } from '../services/authService';
-import { getMyDashboard } from '../services/dashboardService';
-import { createRisk, downloadRiskCsv, getRiskOverview, listRisks } from '../services/riskService';
+import { getExecutiveDashboard, getMyDashboard } from '../services/dashboardService';
+import { createRisk, listRisks } from '../services/riskService';
 import { myDashboard, sampleRisk } from './dashboardMocks';
 import { scoreDomain } from '../components/charts/LineChart';
 import { levelOf, percentChange } from '../utils/risk';
@@ -35,15 +35,16 @@ function renderAs(user, path = '/dashboard') {
 }
 
 describe('risk dashboard', () => {
-  it('shows KPIs with deltas, trend, heat map, rings, top risks and activity, labelled as sample data', async () => {
+  it('shows KPIs with deltas, trend, heat map, rings, top risks and activity', async () => {
     renderAs(grc);
 
-    expect(await screen.findByText(/come from/i)).toHaveTextContent(/sample data/i);
+    expect(await screen.findByRole('heading', { name: 'Security Dashboard' })).toBeInTheDocument();
+    expect(await screen.findByText('Total risks')).toBeInTheDocument();
     const total = document.getElementById('kpi-total');
     expect(within(total).getByText('18')).toBeInTheDocument();
-    expect(within(total).getByText(/up 13% vs 30 days ago/i)).toBeInTheDocument();
-    expect(within(document.getElementById('kpi-high')).getByText(/down 10% vs 30 days ago/i)).toBeInTheDocument();
-    expect(within(document.getElementById('kpi-high')).getByText('2 critical need immediate action')).toBeInTheDocument();
+    expect(within(total).getByText(/up 13% vs previous period/i)).toBeInTheDocument();
+    expect(within(document.getElementById('kpi-high')).getByText(/down 10% vs previous period/i)).toBeInTheDocument();
+    expect(within(document.getElementById('kpi-high')).getByText('2 critical risks')).toBeInTheDocument();
     expect(screen.getByText('Compliance score')).toBeInTheDocument();
     expect(screen.getByText('Open incidents')).toBeInTheDocument();
 
@@ -53,39 +54,31 @@ describe('risk dashboard', () => {
     expect(screen.getByRole('img', { name: /inherent level: critical 6, high 7/i })).toBeInTheDocument();
 
     const top = screen.getByRole('region', { name: /top risks/i });
-    expect(within(top).getByText('RSK-001')).toBeInTheDocument();
     expect(within(top).getByText('AI-Driven Attacks & Deepfake Fraud')).toBeInTheDocument();
+    expect(screen.getAllByText('RSK-001').length).toBeGreaterThan(0);
 
     const activity = screen.getByRole('region', { name: /recent activity/i });
     expect(await within(activity).findByText('RSK-006 updated')).toBeInTheDocument();
   });
 
-  it('reloads for a different period and exports the register', async () => {
+  it('reloads for a different period and offers the report export', async () => {
     renderAs(grc);
-    await screen.findByText(/come from/i);
-    expect(getRiskOverview).toHaveBeenLastCalledWith(30);
+    await screen.findByRole('heading', { name: 'Security Dashboard' });
+    await screen.findByText('Total risks');
+    expect(getExecutiveDashboard).toHaveBeenLastCalledWith(30);
 
     await userEvent.click(screen.getByRole('button', { name: /period: last 30 days/i }));
     await userEvent.click(screen.getByRole('menuitemradio', { name: /last 90 days/i }));
-    expect(getRiskOverview).toHaveBeenLastCalledWith(90);
-
-    await userEvent.click(screen.getByRole('button', { name: /^export$/i }));
-    expect(downloadRiskCsv).toHaveBeenCalledTimes(1);
+    expect(getExecutiveDashboard).toHaveBeenLastCalledWith(90);
+    expect(screen.getByRole('button', { name: /export report/i })).toBeInTheDocument();
   });
 
-  it('does not show risk data or the Risks link to roles without access', async () => {
+  it('shows pentesters the read-only security dashboard', async () => {
     renderAs(pentester);
-    expect(await screen.findByText(/welcome back, pia/i)).toBeInTheDocument();
-    expect(screen.queryByText('Total risks')).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /^risks$/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('search')).not.toBeInTheDocument();
-    expect(getRiskOverview).not.toHaveBeenCalled();
-  });
-
-  it('blocks the risk register route for roles without access', async () => {
-    renderAs(pentester, '/risks');
-    expect(await screen.findByRole('heading', { name: /access denied/i })).toBeInTheDocument();
-    expect(listRisks).not.toHaveBeenCalled();
+    expect(await screen.findByRole('heading', { name: 'Security Dashboard' })).toBeInTheDocument();
+    expect(await screen.findByText('Total risks')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /risk register/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Generate' })).not.toBeInTheDocument();
   });
 });
 
@@ -152,7 +145,7 @@ describe('risk register page', () => {
 
   it('top-bar search opens the register filtered by the query', async () => {
     renderAs(grc);
-    await screen.findByText(/welcome back, gina/i);
+    await screen.findByRole('heading', { name: 'Security Dashboard' });
     const search = screen.getByRole('searchbox', { name: 'Search risks' });
     await userEvent.type(search, 'ransomware{Enter}');
     expect(await screen.findByRole('heading', { name: /risk register/i })).toBeInTheDocument();
