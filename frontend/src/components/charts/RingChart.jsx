@@ -43,6 +43,11 @@ export default function RingChart({ items, label }) {
             </g>
           );
         })}
+        {total === 0 && (
+          <text x={SIZE / 2} y={SIZE / 2 + 4} textAnchor="middle" className="ring__total-label">
+            no data
+          </text>
+        )}
       </svg>
       <ul className="ring__legend">
         {items.map((item) => (
