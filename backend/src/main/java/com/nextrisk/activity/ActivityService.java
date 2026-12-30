@@ -35,6 +35,7 @@ public class ActivityService {
     public static final String BOARD_MITIGATION_AUTHORIZED = "BOARD_MITIGATION_AUTHORIZED";
     public static final String BOARD_DECISION_APPROVED = "BOARD_DECISION_APPROVED";
     public static final String BOARD_REVIEW_REQUESTED = "BOARD_REVIEW_REQUESTED";
+    public static final String CONTROL_LIBRARY_UPDATED = "CONTROL_LIBRARY_UPDATED";
 
     private final ActivityEventRepository repository;
 
