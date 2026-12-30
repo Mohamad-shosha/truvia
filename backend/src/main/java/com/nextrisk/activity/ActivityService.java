@@ -39,6 +39,8 @@ public class ActivityService {
     public static final String UCM_MAPPING_UPDATED = "UCM_MAPPING_UPDATED";
     public static final String UCM_EVIDENCE_VERIFIED = "UCM_EVIDENCE_VERIFIED";
     public static final String EVIDENCE_REPO_UPDATED = "EVIDENCE_REPO_UPDATED";
+    public static final String INTERNAL_AUDIT_UPDATED = "INTERNAL_AUDIT_UPDATED";
+    public static final String AUDIT_FINDING_UPDATED = "AUDIT_FINDING_UPDATED";
 
     private final ActivityEventRepository repository;
 
