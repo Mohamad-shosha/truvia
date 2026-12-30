@@ -32,6 +32,9 @@ public class ActivityService {
     public static final String COMPLIANCE_EVIDENCE_UPLOADED = "COMPLIANCE_EVIDENCE_UPLOADED";
     public static final String RISK_MATRIX_UPDATED = "RISK_MATRIX_UPDATED";
     public static final String RECOMMENDATION_APPLIED = "RECOMMENDATION_APPLIED";
+    public static final String BOARD_MITIGATION_AUTHORIZED = "BOARD_MITIGATION_AUTHORIZED";
+    public static final String BOARD_DECISION_APPROVED = "BOARD_DECISION_APPROVED";
+    public static final String BOARD_REVIEW_REQUESTED = "BOARD_REVIEW_REQUESTED";
 
     private final ActivityEventRepository repository;
 
