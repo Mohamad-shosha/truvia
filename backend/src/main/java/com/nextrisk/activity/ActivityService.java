@@ -36,6 +36,8 @@ public class ActivityService {
     public static final String BOARD_DECISION_APPROVED = "BOARD_DECISION_APPROVED";
     public static final String BOARD_REVIEW_REQUESTED = "BOARD_REVIEW_REQUESTED";
     public static final String CONTROL_LIBRARY_UPDATED = "CONTROL_LIBRARY_UPDATED";
+    public static final String UCM_MAPPING_UPDATED = "UCM_MAPPING_UPDATED";
+    public static final String UCM_EVIDENCE_VERIFIED = "UCM_EVIDENCE_VERIFIED";
 
     private final ActivityEventRepository repository;
 
