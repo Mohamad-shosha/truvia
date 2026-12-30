@@ -1,8 +1,8 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.3.0",
-  "lastUpdated": "2026-12-09",
+  "version": "1.4.0",
+  "lastUpdated": "2026-12-30",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
   "errorFormat": {
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-30",
+      "branch": "feature/grc-c-level-dashboard",
+      "module": "C-Level Cyber Risk & Governance Dashboard",
+      "summary": "24 endpoints covering Board 6 KPIs, Inherent/Residual 5x5 Heatmap + Quadrant Drilldown, AI Board Briefing, FAIR/ALE Business Service Exposure + Executive Brief (.md), Regulatory Posture, PenTest<->SOC<->GRC Convergence, Board Approval Sign-Off Queue & CSV Board Pack Export."
+    },
     {
       "version": "1.3.0",
       "date": "2026-12-09",
@@ -1316,6 +1323,219 @@
               "requestBody": { "body": "WAF rule deployed in staging for validation." },
               "responseStatus": "201 Created | 404",
               "responseBody": { "id": 1, "riskId": 1, "authorName": "Mohamed Shosha", "body": "WAF rule deployed in staging for validation.", "createdAt": "2026-12-09T17:52:00Z" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-level-dashboard",
+      "name": "Module 5: C-Level Cyber Risk & Governance Dashboard",
+      "branch": "feature/grc-c-level-dashboard",
+      "migration": "V13__c_level_dashboard.sql",
+      "description": "Board-level posture bridging GRC compliance, offensive PenTest findings, defensive SOC telemetry, FAIR/ALE financial risk exposure, 5x5 heatmap drill-downs, and Executive Approval Sign-Offs.",
+      "rbac": {
+        "read": "ADMIN, CISO, EXEC_MGMT, GRC_ANALYST",
+        "write": "ADMIN, CISO, EXEC_MGMT"
+      },
+      "uiMap": [
+        { "ui": "Top 6 KPIs + 5x5 Heatmap (Inherent/Residual) + Trajectory + AI Board Advisor", "method": "GET", "path": "/api/c-level/overview" },
+        { "ui": "Modal: Business Services in Risk Quadrant (Heatmap Cell Click)", "method": "GET", "path": "/api/c-level/heatmap/quadrant" },
+        { "ui": "Button: AI Board Briefing", "method": "POST", "path": "/api/c-level/ai-briefing" },
+        { "ui": "Button: Export Board Pack (CSV)", "method": "GET", "path": "/api/c-level/export" },
+        { "ui": "Tab 1: Business Service Financial Exposure (FAIR / ALE)", "method": "GET / POST", "path": "/api/c-level/services" },
+        { "ui": "Modal: Business Service Risk Detail (Inspect)", "method": "GET / PUT / DELETE", "path": "/api/c-level/services/{id}" },
+        { "ui": "Button: Authorize Risk Mitigation (Service Modal)", "method": "POST", "path": "/api/c-level/services/{id}/authorize-mitigation" },
+        { "ui": "Button: Download Executive Brief (.md)", "method": "GET", "path": "/api/c-level/services/{id}/brief" },
+        { "ui": "Tab 2: Framework & Regulatory Posture (Implement Once, Comply Many)", "method": "GET / POST / PUT / DELETE", "path": "/api/c-level/regulatory-posture" },
+        { "ui": "Tab 3: PenTest <-> SOC <-> GRC Convergence", "method": "GET / POST / PUT / DELETE", "path": "/api/c-level/convergence" },
+        { "ui": "Tab 4: Board Decisions & Approvals Queue", "method": "GET / POST / DELETE", "path": "/api/c-level/approvals" },
+        { "ui": "Button: Approve & Sign Off / Request Review", "method": "POST", "path": "/api/c-level/approvals/{id}/approve | request-review" }
+      ],
+      "enums": {
+        "CriticalityTier": ["TIER_0_MISSION_CRITICAL", "TIER_1_HIGH", "TIER_2_MEDIUM", "TIER_3_LOW"],
+        "AppetiteStatus (Computed)": ["EXCEEDS_APPETITE", "NEAR_LIMIT", "WITHIN_APPETITE"],
+        "HeatmapMode": ["INHERENT", "RESIDUAL"],
+        "RiskSeverity": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        "GovernanceType": ["RISK_APPETITE_WAIVER", "CAPITAL_REMEDIATION", "GOVERNANCE_POLICY", "BOARD_RISK_APPETITE"],
+        "ApprovalStatus": ["PENDING_SIGN_OFF", "REVIEW_REQUESTED", "APPROVED", "REJECTED"]
+      },
+      "groups": [
+        {
+          "title": "A. C-Level Overview, Heatmap Drilldown, AI Briefing & Board Pack",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/c-level/overview",
+              "summary": "Loads the 6 board KPIs, Inherent & Residual 5x5 heatmaps, exposure trajectory series, and TRUVIA AI Board Advisor ROI cards.",
+              "access": "READ",
+              "params": [
+                { "name": "period", "in": "query", "type": "string", "required": false, "desc": "Q4_2026 (default) | 6M | 12M" },
+                { "name": "businessUnit", "in": "query", "type": "string", "required": false, "desc": "Filter by business unit or ALL" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": {
+                "period": "Q4_2026",
+                "enterpriseCyberPostureScore": 84,
+                "totalResidualAleUsd": 1430000,
+                "totalInherentAleUsd": 4800000,
+                "aleReductionPct": 70,
+                "servicesAboveAppetiteCount": 2,
+                "totalServicesCount": 8,
+                "unifiedComplianceReadinessPct": 79,
+                "mttrDays": 4.2,
+                "governanceAuditReadinessPct": 91,
+                "pendingSignOffCount": 3,
+                "aiBoardAdvisor": [{ "rank": 1, "priority": "CRITICAL", "title": "1. Online Checkout & Payment Hardening", "estimatedInvestmentUsd": 25000, "estimatedAleReductionUsd": 312000 }]
+              }
+            },
+            {
+              "method": "GET",
+              "path": "/api/c-level/heatmap/quadrant",
+              "summary": "Modal: Business Services in Risk Quadrant — lists all business services inside the clicked 5x5 heatmap cell (L x I).",
+              "access": "READ",
+              "params": [
+                { "name": "mode", "in": "query", "type": "HeatmapMode", "required": false, "desc": "RESIDUAL (default) | INHERENT" },
+                { "name": "likelihood", "in": "query", "type": "int", "required": true, "desc": "1..5" },
+                { "name": "impact", "in": "query", "type": "int", "required": true, "desc": "1..5" }
+              ],
+              "requestBody": null,
+              "responseStatus": "200 OK | 400",
+              "responseBody": {
+                "mode": "RESIDUAL",
+                "likelihood": 2,
+                "impact": 3,
+                "count": 2,
+                "services": [{ "id": 5, "serviceCode": "SRV-05", "serviceName": "Partner Settlement API", "aleUsd": 75000, "executiveAssessment": "Mutual TLS 1.3 keeps partner settlement within appetite." }]
+              }
+            },
+            {
+              "method": "POST",
+              "path": "/api/c-level/ai-briefing",
+              "summary": "AI Board Briefing button — generates a board-ready executive summary and top ROI investment priorities.",
+              "access": "READ",
+              "params": [{ "name": "businessUnit", "in": "query", "type": "string", "required": false, "desc": "Optional business unit filter" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "executiveSummary": "Enterprise Cyber Posture stands at 84/100...", "cyberPostureScore": 84, "totalResidualAleUsd": 1430000, "servicesAboveAppetite": 2 }
+            },
+            {
+              "method": "GET",
+              "path": "/api/c-level/export",
+              "summary": "Export Board Pack (CSV) button — downloads board KPIs and FAIR/ALE service exposure table.",
+              "access": "READ",
+              "params": [{ "name": "businessUnit", "in": "query", "type": "string", "required": false, "desc": "Optional business unit filter" }],
+              "requestBody": null,
+              "responseStatus": "200 OK (text/csv)",
+              "responseBody": "Section,Metric,Value\\nKPI,Enterprise Cyber Posture Score,84/100\\n..."
+            }
+          ]
+        },
+        {
+          "title": "B. Tab 1 — Business Service Financial Exposure (FAIR / ALE) & Risk Detail Modal",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/c-level/services",
+              "summary": "Lists all business services ordered by Residual ALE descending (supports ?businessUnit= filter).",
+              "access": "READ",
+              "params": [{ "name": "businessUnit", "in": "query", "type": "string", "required": false, "desc": "Filter by business unit" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "id": 1, "serviceCode": "SRV-01", "serviceName": "Online Checkout & Payment", "criticalityTier": "TIER_0_MISSION_CRITICAL", "inherentAleUsd": 1450000, "residualAleUsd": 480000, "controlRiskReductionPct": 67, "appetiteStatus": "EXCEEDS_APPETITE" }]
+            },
+            {
+              "method": "POST",
+              "path": "/api/c-level/services",
+              "summary": "Creates a Business Service FAIR/ALE exposure entry (GET/PUT/DELETE also at /api/c-level/services/{id}).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": {
+                "serviceCode": "SRV-01",
+                "serviceName": "Online Checkout & Payment",
+                "businessUnit": "Digital Payments",
+                "executiveOwner": "VP Digital Payments",
+                "criticalityTier": "TIER_0_MISSION_CRITICAL",
+                "inherentLikelihood": 4,
+                "inherentImpact": 5,
+                "residualLikelihood": 3,
+                "residualImpact": 4,
+                "inherentAleUsd": 1450000,
+                "residualAleUsd": 480000,
+                "appetiteLimitUsd": 250000,
+                "pentestSignal": "PT-2026-09 (Auth Bypass / SQLi)",
+                "socSignal": "SOC-8841 (Anomalous Token Replay)",
+                "mappedControls": "PCI-Req-6.2, ISO-A.8.28",
+                "linkedCapCode": "CAP-014"
+              },
+              "responseStatus": "201 Created | 409",
+              "responseBody": { "id": 1, "serviceCode": "SRV-01", "appetiteStatus": "EXCEEDS_APPETITE", "controlRiskReductionPct": 67 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/c-level/services/{id}/authorize-mitigation",
+              "summary": "Authorize Risk Mitigation button in the Service Risk Detail modal — records board authorization and logs activity.",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Service Exposure ID" }],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "serviceCode": "SRV-01", "mitigationAuthorized": true, "authorizedBy": "Mohamed Shosha" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/c-level/services/{id}/brief",
+              "summary": "Download Executive Brief (.md) button — returns a formatted Markdown board brief for the service.",
+              "access": "READ",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Service Exposure ID" }],
+              "requestBody": null,
+              "responseStatus": "200 OK (text/markdown)",
+              "responseBody": "# Executive Risk Brief: SRV-01 — Online Checkout & Payment..."
+            }
+          ]
+        },
+        {
+          "title": "C. Tabs 2, 3 & 4 — Regulatory Posture, PenTest/SOC/GRC Convergence & Board Approvals",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/c-level/regulatory-posture",
+              "summary": "Tab 2 — Board Regulatory & Compliance Posture (Implement Once, Comply Many). Supports POST, PUT/{id}, DELETE/{id}.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "id": 1, "frameworkName": "ISO/IEC 27001:2022 (ISMS)", "currentReadinessPct": 82, "boardTargetPct": 95, "nextAuditWindow": "42 Days (Stage 2 Surveillance)", "regulatoryExposure": "$420k Contractual Penalty", "sharedControlsPct": 68 }]
+            },
+            {
+              "method": "GET",
+              "path": "/api/c-level/convergence",
+              "summary": "Tab 3 — Offensive PenTest <-> Defensive SOC <-> GRC Convergence Intelligence. Supports POST, PUT/{id}, DELETE/{id}.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "id": 1, "pentestFinding": "PT-2026-09: Payment API Auth Bypass & SQLi", "socTelemetry": "SOC-8841: Anomalous Token Replay (142 bursts)", "cveExploitIntel": "CVE-2024-3888 (CVSS 9.8 · KEV)", "businessRiskScore": 92, "riskSeverity": "CRITICAL", "mappedControls": ["PCI-Req-6.2", "ISO-A.8.28"], "remediationCap": "CAP-014 (In Verification)" }]
+            },
+            {
+              "method": "GET",
+              "path": "/api/c-level/approvals",
+              "summary": "Tab 4 — Executive Approval Queue & Risk Appetite Sign-Off (optional ?status= filter). Supports POST & DELETE/{id}.",
+              "access": "READ",
+              "params": [{ "name": "status", "in": "query", "type": "ApprovalStatus", "required": false, "desc": "PENDING_SIGN_OFF | REVIEW_REQUESTED | APPROVED | REJECTED" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "id": 1, "decisionCode": "CAP-014", "title": "Approve $45k Emergency WAF & SQLi Hotfix", "governanceType": "CAPITAL_REMEDIATION", "financialImpact": "Reduces Checkout ALE by $620k", "sponsor": "VP Digital Payments", "status": "PENDING_SIGN_OFF" }]
+            },
+            {
+              "method": "POST",
+              "path": "/api/c-level/approvals/{id}/approve",
+              "summary": "Approve & Sign Off button — marks decision APPROVED with signedBy & signedAt. (/request-review marks REVIEW_REQUESTED).",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Approval ID" }],
+              "requestBody": null,
+              "responseStatus": "200 OK | 404",
+              "responseBody": { "id": 1, "decisionCode": "CAP-014", "status": "APPROVED", "signedBy": "Mohamed Shosha", "signedAt": "2026-12-30T16:10:00Z" }
             }
           ]
         }
