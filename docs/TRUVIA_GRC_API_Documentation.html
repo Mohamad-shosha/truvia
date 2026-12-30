@@ -293,7 +293,7 @@
         </svg>
         <span class="brand-name">TRUVIA</span>
       </div>
-      <span class="brand-tag">GRC Backend API · v1.3.0</span>
+      <span class="brand-tag">GRC Backend API · v1.4.0</span>
     </div>
 
     <div class="cover-main">
@@ -302,10 +302,10 @@
       <p>Simple, Screen-by-Screen REST API Reference for Frontend Developers. Living document updated automatically after every completed GRC backend module.</p>
 
       <div class="cover-stats">
-        <div class="cstat"><div class="cstat-val">4</div><div class="cstat-lbl">Modules Ready</div></div>
-        <div class="cstat"><div class="cstat-val">57</div><div class="cstat-lbl">REST Endpoints</div></div>
+        <div class="cstat"><div class="cstat-val">5</div><div class="cstat-lbl">Modules Ready</div></div>
+        <div class="cstat"><div class="cstat-val">69</div><div class="cstat-lbl">REST Endpoints</div></div>
         <div class="cstat"><div class="cstat-val">JWT</div><div class="cstat-lbl">Bearer Auth</div></div>
-        <div class="cstat"><div class="cstat-val">v1.3.0</div><div class="cstat-lbl">Release</div></div>
+        <div class="cstat"><div class="cstat-val">v1.4.0</div><div class="cstat-lbl">Release</div></div>
       </div>
 
       <div class="toc-box">
@@ -338,6 +338,13 @@
             <div class="toc-sub">Everything the Risk Register page needs: top 4 KPI cards, paginated &amp; filtered enterprise table, Add/Edit Risk modal (all 4 sections), View Risk detail page (with AI Recommendations, Mark as Resolved, Assign to Team, Comments), AI Automated Correlation banner, and CSV export.</div>
           </div>
           <span class="toc-count">10 APIs</span>
+        </div><div class="toc-item">
+          <span class="toc-num">05</span>
+          <div class="toc-body">
+            <div class="toc-title">C-Level Cyber Risk &amp; Governance Dashboard</div>
+            <div class="toc-sub">Board-level posture bridging GRC compliance, offensive PenTest findings, defensive SOC telemetry, FAIR/ALE financial risk exposure, 5x5 heatmap drill-downs, and Executive Approval Sign-Offs.</div>
+          </div>
+          <span class="toc-count">12 APIs</span>
         </div>
       </div>
     </div>
@@ -347,7 +354,7 @@
         <div class="author-label">Prepared By</div>
         <div class="author-name">Mohamed Shosha</div>
       </div>
-      <div class="cover-date">Updated · 2026-12-09</div>
+      <div class="cover-date">Updated · 2026-12-30</div>
     </div>
   </section>
 
@@ -390,7 +397,7 @@ Content-Type: application/json</code></pre>
     <h3 class="section-heading">Document Changelog</h3>
     <table class="data-table">
       <thead><tr><th style="width:10%">Version</th><th style="width:14%">Date</th><th style="width:26%">Module</th><th>Highlights</th></tr></thead>
-      <tbody><tr><td><strong>v1.3.0</strong></td><td>2026-12-09</td><td><strong>Risk Register</strong></td><td>13 endpoints covering full Risk Register KPIs, paginated table with filters, New/Edit/View/Delete Risk with 15 enterprise fields, Comments, Assign to Team, Mark as Resolved, AI Automated Correlation, and CSV Export.</td></tr><tr><td><strong>v1.2.0</strong></td><td>2026-12-09</td><td><strong>Executive GRC Dashboard</strong></td><td>8 new Executive Dashboard endpoints covering unified KPIs, Risk Score Trend, configurable 5x5 Risk Assessment Formula &amp; Matrix, 3 Donut breakdowns, Top Risks, Autonomous AI Recommendations, Live Activity, and CSV Export.</td></tr><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
+      <tbody><tr><td><strong>v1.4.0</strong></td><td>2026-12-30</td><td><strong>C-Level Cyber Risk &amp; Governance Dashboard</strong></td><td>24 endpoints covering Board 6 KPIs, Inherent/Residual 5x5 Heatmap + Quadrant Drilldown, AI Board Briefing, FAIR/ALE Business Service Exposure + Executive Brief (.md), Regulatory Posture, PenTest&lt;-&gt;SOC&lt;-&gt;GRC Convergence, Board Approval Sign-Off Queue &amp; CSV Board Pack Export.</td></tr><tr><td><strong>v1.3.0</strong></td><td>2026-12-09</td><td><strong>Risk Register</strong></td><td>13 endpoints covering full Risk Register KPIs, paginated table with filters, New/Edit/View/Delete Risk with 15 enterprise fields, Comments, Assign to Team, Mark as Resolved, AI Automated Correlation, and CSV Export.</td></tr><tr><td><strong>v1.2.0</strong></td><td>2026-12-09</td><td><strong>Executive GRC Dashboard</strong></td><td>8 new Executive Dashboard endpoints covering unified KPIs, Risk Score Trend, configurable 5x5 Risk Assessment Formula &amp; Matrix, 3 Donut breakdowns, Top Risks, Autonomous AI Recommendations, Live Activity, and CSV Export.</td></tr><tr><td><strong>v1.1.0</strong></td><td>2026-12-09</td><td><strong>Compliance (ISO 27001 &amp; PCI-DSS)</strong></td><td>21 endpoints covering Overview KPIs, Framework &amp; Gap Register, Evidence Upload &amp; Verification, ISO &lt;-&gt; PCI Cross-Mapping Matrix, Open Gaps &amp; Remediation CAP, Audit Readiness Checklist, AI Gap Mapper &amp; CSV Export.</td></tr><tr><td><strong>v1.0.0</strong></td><td>2026-12-09</td><td><strong>Assets &amp; Business Services</strong></td><td>18 endpoints covering Overview KPIs, Asset Inventory, Business Services, Dependencies, Exposure, Governance &amp; CSV Export.</td></tr></tbody>
     </table>
   </section>
 
@@ -1847,6 +1854,274 @@ Content-Type: application/json</code></pre>
 
       <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
       <div class="enum-grid"><div class="enum-card"><div class="enum-name">RiskStatus (Dropdown)</div><div class="enum-vals"><span class=chip>OPEN</span><span class=chip>IN_PROGRESS</span><span class=chip>CLOSED</span></div></div><div class="enum-card"><div class="enum-name">Treatment / ResponseStrategy (Dropdown)</div><div class="enum-vals"><span class=chip>MITIGATE</span><span class=chip>ACCEPT</span><span class=chip>TRANSFER</span><span class=chip>AVOID</span></div></div><div class="enum-card"><div class="enum-name">Inherent / Residual Level</div><div class="enum-vals"><span class=chip>CRITICAL (16-25)</span><span class=chip>HIGH (10-15)</span><span class=chip>MEDIUM (5-9)</span><span class=chip>LOW (1-4)</span></div></div><div class="enum-card"><div class="enum-name">ControlEffectiveness (Dropdown)</div><div class="enum-vals"><span class=chip>EFFECTIVE</span><span class=chip>PARTIALLY_EFFECTIVE</span><span class=chip>INEFFECTIVE</span></div></div><div class="enum-card"><div class="enum-name">ReviewFrequency (Dropdown)</div><div class="enum-vals"><span class=chip>WEEKLY</span><span class=chip>BI_WEEKLY</span><span class=chip>MONTHLY</span><span class=chip>QUARTERLY</span><span class=chip>SEMI_ANNUALLY</span><span class=chip>ANNUALLY</span></div></div></div>
+    </section>
+    
+    <section class="module-page">
+      <div class="mod-banner">
+        <div class="mod-banner-left">
+          <div class="mod-num">MODULE 05</div>
+          <h2>C-Level Cyber Risk &amp; Governance Dashboard</h2>
+          <p>Board-level posture bridging GRC compliance, offensive PenTest findings, defensive SOC telemetry, FAIR/ALE financial risk exposure, 5x5 heatmap drill-downs, and Executive Approval Sign-Offs.</p>
+        </div>
+        <div class="mod-stat">
+          <div class="mod-stat-num">12</div>
+          <div class="mod-stat-lbl">Endpoints</div>
+        </div>
+      </div>
+
+      <div class="rbac-card">
+        <div class="rbac-row"><span class="rbac-tag rbac-read">READ</span><span>ADMIN, CISO, EXEC_MGMT, GRC_ANALYST</span></div>
+        <div class="rbac-row"><span class="rbac-tag rbac-write">WRITE</span><span>ADMIN, CISO, EXEC_MGMT</span></div>
+      </div>
+
+      <h3 class="section-heading">Screen-to-API Cheat Sheet</h3>
+      <table class="data-table">
+        <thead><tr><th>UI Screen / Button / Modal</th><th style="width:19%">Method</th><th style="width:31%">Endpoint</th></tr></thead>
+        <tbody><tr><td><strong>Top 6 KPIs + 5x5 Heatmap (Inherent/Residual) + Trajectory + AI Board Advisor</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/c-level/overview</code></td></tr><tr><td><strong>Modal: Business Services in Risk Quadrant (Heatmap Cell Click)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/c-level/heatmap/quadrant</code></td></tr><tr><td><strong>Button: AI Board Briefing</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/c-level/ai-briefing</code></td></tr><tr><td><strong>Button: Export Board Pack (CSV)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/c-level/export</code></td></tr><tr><td><strong>Tab 1: Business Service Financial Exposure (FAIR / ALE)</strong></td><td><span class='method-mini'>GET / POST</span></td><td><code>/api/c-level/services</code></td></tr><tr><td><strong>Modal: Business Service Risk Detail (Inspect)</strong></td><td><span class='method-mini'>GET / PUT / DELETE</span></td><td><code>/api/c-level/services/{id}</code></td></tr><tr><td><strong>Button: Authorize Risk Mitigation (Service Modal)</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/c-level/services/{id}/authorize-mitigation</code></td></tr><tr><td><strong>Button: Download Executive Brief (.md)</strong></td><td><span class='method-mini'>GET</span></td><td><code>/api/c-level/services/{id}/brief</code></td></tr><tr><td><strong>Tab 2: Framework &amp; Regulatory Posture (Implement Once, Comply Many)</strong></td><td><span class='method-mini'>GET / POST / PUT / DELETE</span></td><td><code>/api/c-level/regulatory-posture</code></td></tr><tr><td><strong>Tab 3: PenTest &lt;-&gt; SOC &lt;-&gt; GRC Convergence</strong></td><td><span class='method-mini'>GET / POST / PUT / DELETE</span></td><td><code>/api/c-level/convergence</code></td></tr><tr><td><strong>Tab 4: Board Decisions &amp; Approvals Queue</strong></td><td><span class='method-mini'>GET / POST / DELETE</span></td><td><code>/api/c-level/approvals</code></td></tr><tr><td><strong>Button: Approve &amp; Sign Off / Request Review</strong></td><td><span class='method-mini'>POST</span></td><td><code>/api/c-level/approvals/{id}/approve | request-review</code></td></tr></tbody>
+      </table>
+
+      <h3 class="section-heading">A. C-Level Overview, Heatmap Drilldown, AI Briefing &amp; Board Pack</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/overview</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Loads the 6 board KPIs, Inherent &amp; Residual 5x5 heatmaps, exposure trajectory series, and TRUVIA AI Board Advisor ROI cards.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>period</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Q4_2026 (default) | 6M | 12M</td></tr><tr><td><code>businessUnit</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Filter by business unit or ALL</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;period&quot;</span>: <span class="js">&quot;Q4_2026&quot;</span>,
+  <span class="jk">&quot;enterpriseCyberPostureScore&quot;</span>: <span class="jn">84</span>,
+  <span class="jk">&quot;totalResidualAleUsd&quot;</span>: <span class="jn">1430000</span>,
+  <span class="jk">&quot;totalInherentAleUsd&quot;</span>: <span class="jn">4800000</span>,
+  <span class="jk">&quot;aleReductionPct&quot;</span>: <span class="jn">70</span>,
+  <span class="jk">&quot;servicesAboveAppetiteCount&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;totalServicesCount&quot;</span>: <span class="jn">8</span>,
+  <span class="jk">&quot;unifiedComplianceReadinessPct&quot;</span>: <span class="jn">79</span>,
+  <span class="jk">&quot;mttrDays&quot;</span>: <span class="jn">4.2</span>,
+  <span class="jk">&quot;governanceAuditReadinessPct&quot;</span>: <span class="jn">91</span>,
+  <span class="jk">&quot;pendingSignOffCount&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;aiBoardAdvisor&quot;</span>: [
+    {
+      <span class="jk">&quot;rank&quot;</span>: <span class="jn">1</span>,
+      <span class="jk">&quot;priority&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+      <span class="jk">&quot;title&quot;</span>: &quot;1. Online Checkout &amp; Payment Hardening&quot;,
+      <span class="jk">&quot;estimatedInvestmentUsd&quot;</span>: <span class="jn">25000</span>,
+      <span class="jk">&quot;estimatedAleReductionUsd&quot;</span>: <span class="jn">312000</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/heatmap/quadrant</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Modal: Business Services in Risk Quadrant — lists all business services inside the clicked 5x5 heatmap cell (L x I).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><span class='in-tag'>query</span></td><td><code>HeatmapMode</code></td><td><span class="opt">Optional</span></td><td>RESIDUAL (default) | INHERENT</td></tr><tr><td><code>likelihood</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="req">Required</span></td><td>1..5</td></tr><tr><td><code>impact</code></td><td><span class='in-tag'>query</span></td><td><code>int</code></td><td><span class="req">Required</span></td><td>1..5</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 400</div><pre><code>{
+  <span class="jk">&quot;mode&quot;</span>: <span class="js">&quot;RESIDUAL&quot;</span>,
+  <span class="jk">&quot;likelihood&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;impact&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;count&quot;</span>: <span class="jn">2</span>,
+  <span class="jk">&quot;services&quot;</span>: [
+    {
+      <span class="jk">&quot;id&quot;</span>: <span class="jn">5</span>,
+      <span class="jk">&quot;serviceCode&quot;</span>: <span class="js">&quot;SRV-05&quot;</span>,
+      <span class="jk">&quot;serviceName&quot;</span>: <span class="js">&quot;Partner Settlement API&quot;</span>,
+      <span class="jk">&quot;aleUsd&quot;</span>: <span class="jn">75000</span>,
+      <span class="jk">&quot;executiveAssessment&quot;</span>: <span class="js">&quot;Mutual TLS 1.3 keeps partner settlement within appetite.&quot;</span>
+    }
+  ]
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/c-level/ai-briefing</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">AI Board Briefing button — generates a board-ready executive summary and top ROI investment priorities.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>businessUnit</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Optional business unit filter</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>{
+  <span class="jk">&quot;executiveSummary&quot;</span>: <span class="js">&quot;Enterprise Cyber Posture stands at 84/100...&quot;</span>,
+  <span class="jk">&quot;cyberPostureScore&quot;</span>: <span class="jn">84</span>,
+  <span class="jk">&quot;totalResidualAleUsd&quot;</span>: <span class="jn">1430000</span>,
+  <span class="jk">&quot;servicesAboveAppetite&quot;</span>: <span class="jn">2</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/export</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Export Board Pack (CSV) button — downloads board KPIs and FAIR/ALE service exposure table.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>businessUnit</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Optional business unit filter</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK (text/csv)</div><pre><code>Section,Metric,Value\nKPI,Enterprise Cyber Posture Score,84/100\n...</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">B. Tab 1 — Business Service Financial Exposure (FAIR / ALE) &amp; Risk Detail Modal</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/services</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Lists all business services ordered by Residual ALE descending (supports ?businessUnit= filter).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>businessUnit</code></td><td><span class='in-tag'>query</span></td><td><code>string</code></td><td><span class="opt">Optional</span></td><td>Filter by business unit</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;serviceCode&quot;</span>: <span class="js">&quot;SRV-01&quot;</span>,
+    <span class="jk">&quot;serviceName&quot;</span>: &quot;Online Checkout &amp; Payment&quot;,
+    <span class="jk">&quot;criticalityTier&quot;</span>: <span class="js">&quot;TIER_0_MISSION_CRITICAL&quot;</span>,
+    <span class="jk">&quot;inherentAleUsd&quot;</span>: <span class="jn">1450000</span>,
+    <span class="jk">&quot;residualAleUsd&quot;</span>: <span class="jn">480000</span>,
+    <span class="jk">&quot;controlRiskReductionPct&quot;</span>: <span class="jn">67</span>,
+    <span class="jk">&quot;appetiteStatus&quot;</span>: <span class="js">&quot;EXCEEDS_APPETITE&quot;</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/c-level/services</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Creates a Business Service FAIR/ALE exposure entry (GET/PUT/DELETE also at /api/c-level/services/{id}).</div>
+      
+      <div class="code-grid two-col"><div class="code-box"><div class="code-bar"><span class="dot dot-req"></span>Request Body · application/json</div><pre><code>{
+  <span class="jk">&quot;serviceCode&quot;</span>: <span class="js">&quot;SRV-01&quot;</span>,
+  <span class="jk">&quot;serviceName&quot;</span>: &quot;Online Checkout &amp; Payment&quot;,
+  <span class="jk">&quot;businessUnit&quot;</span>: <span class="js">&quot;Digital Payments&quot;</span>,
+  <span class="jk">&quot;executiveOwner&quot;</span>: <span class="js">&quot;VP Digital Payments&quot;</span>,
+  <span class="jk">&quot;criticalityTier&quot;</span>: <span class="js">&quot;TIER_0_MISSION_CRITICAL&quot;</span>,
+  <span class="jk">&quot;inherentLikelihood&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;inherentImpact&quot;</span>: <span class="jn">5</span>,
+  <span class="jk">&quot;residualLikelihood&quot;</span>: <span class="jn">3</span>,
+  <span class="jk">&quot;residualImpact&quot;</span>: <span class="jn">4</span>,
+  <span class="jk">&quot;inherentAleUsd&quot;</span>: <span class="jn">1450000</span>,
+  <span class="jk">&quot;residualAleUsd&quot;</span>: <span class="jn">480000</span>,
+  <span class="jk">&quot;appetiteLimitUsd&quot;</span>: <span class="jn">250000</span>,
+  <span class="jk">&quot;pentestSignal&quot;</span>: <span class="js">&quot;PT-2026-09 (Auth Bypass / SQLi)&quot;</span>,
+  <span class="jk">&quot;socSignal&quot;</span>: <span class="js">&quot;SOC-8841 (Anomalous Token Replay)&quot;</span>,
+  <span class="jk">&quot;mappedControls&quot;</span>: <span class="js">&quot;PCI-Req-6.2, ISO-A.8.28&quot;</span>,
+  <span class="jk">&quot;linkedCapCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>
+}</code></pre></div><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 201 Created | 409</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;serviceCode&quot;</span>: <span class="js">&quot;SRV-01&quot;</span>,
+  <span class="jk">&quot;appetiteStatus&quot;</span>: <span class="js">&quot;EXCEEDS_APPETITE&quot;</span>,
+  <span class="jk">&quot;controlRiskReductionPct&quot;</span>: <span class="jn">67</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/c-level/services/{id}/authorize-mitigation</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Authorize Risk Mitigation button in the Service Risk Detail modal — records board authorization and logs activity.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Service Exposure ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;serviceCode&quot;</span>: <span class="js">&quot;SRV-01&quot;</span>,
+  <span class="jk">&quot;mitigationAuthorized&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;authorizedBy&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/services/{id}/brief</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Download Executive Brief (.md) button — returns a formatted Markdown board brief for the service.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Service Exposure ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK (text/markdown)</div><pre><code># Executive Risk Brief: SRV-01 — Online Checkout &amp; Payment...</code></pre></div></div>
+    </article>
+    <h3 class="section-heading">C. Tabs 2, 3 &amp; 4 — Regulatory Posture, PenTest/SOC/GRC Convergence &amp; Board Approvals</h3>
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/regulatory-posture</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 2 — Board Regulatory &amp; Compliance Posture (Implement Once, Comply Many). Supports POST, PUT/{id}, DELETE/{id}.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;frameworkName&quot;</span>: <span class="js">&quot;ISO/IEC 27001:<span class="jn">2022</span> (ISMS)&quot;</span>,
+    <span class="jk">&quot;currentReadinessPct&quot;</span>: <span class="jn">82</span>,
+    <span class="jk">&quot;boardTargetPct&quot;</span>: <span class="jn">95</span>,
+    <span class="jk">&quot;nextAuditWindow&quot;</span>: <span class="js">&quot;42 Days (Stage 2 Surveillance)&quot;</span>,
+    <span class="jk">&quot;regulatoryExposure&quot;</span>: <span class="js">&quot;$420k Contractual Penalty&quot;</span>,
+    <span class="jk">&quot;sharedControlsPct&quot;</span>: <span class="jn">68</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/convergence</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 3 — Offensive PenTest &lt;-&gt; Defensive SOC &lt;-&gt; GRC Convergence Intelligence. Supports POST, PUT/{id}, DELETE/{id}.</div>
+      
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;pentestFinding&quot;</span>: &quot;PT-2026-09: Payment API Auth Bypass &amp; SQLi&quot;,
+    <span class="jk">&quot;socTelemetry&quot;</span>: <span class="js">&quot;SOC-8841: Anomalous Token Replay (142 bursts)&quot;</span>,
+    <span class="jk">&quot;cveExploitIntel&quot;</span>: <span class="js">&quot;CVE-2024-3888 (CVSS 9.8 · KEV)&quot;</span>,
+    <span class="jk">&quot;businessRiskScore&quot;</span>: <span class="jn">92</span>,
+    <span class="jk">&quot;riskSeverity&quot;</span>: <span class="js">&quot;CRITICAL&quot;</span>,
+    <span class="jk">&quot;mappedControls&quot;</span>: [
+      &quot;PCI-Req-6.2&quot;,
+      &quot;ISO-A.8.28&quot;
+    ],
+    <span class="jk">&quot;remediationCap&quot;</span>: <span class="js">&quot;CAP-014 (In Verification)&quot;</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #14b8a6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#0f766e;background:#ccfbf1;">GET</span> <code class="ep-path">/api/c-level/approvals</code></div>
+        <span class="pill pill-read">READ</span>
+      </div>
+      <div class="ep-desc">Tab 4 — Executive Approval Queue &amp; Risk Appetite Sign-Off (optional ?status= filter). Supports POST &amp; DELETE/{id}.</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>status</code></td><td><span class='in-tag'>query</span></td><td><code>ApprovalStatus</code></td><td><span class="opt">Optional</span></td><td>PENDING_SIGN_OFF | REVIEW_REQUESTED | APPROVED | REJECTED</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK</div><pre><code>[
+  {
+    <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+    <span class="jk">&quot;decisionCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+    <span class="jk">&quot;title&quot;</span>: &quot;Approve $45k Emergency WAF &amp; SQLi Hotfix&quot;,
+    <span class="jk">&quot;governanceType&quot;</span>: <span class="js">&quot;CAPITAL_REMEDIATION&quot;</span>,
+    <span class="jk">&quot;financialImpact&quot;</span>: <span class="js">&quot;Reduces Checkout ALE by $620k&quot;</span>,
+    <span class="jk">&quot;sponsor&quot;</span>: <span class="js">&quot;VP Digital Payments&quot;</span>,
+    <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;PENDING_SIGN_OFF&quot;</span>
+  }
+]</code></pre></div></div>
+    </article>
+    
+    <article class="ep-card" style="border-left: 3.5px solid #3b82f6;">
+      <div class="ep-top">
+        <div class="ep-route"><span class="method" style="color:#1d4ed8;background:#dbeafe;">POST</span> <code class="ep-path">/api/c-level/approvals/{id}/approve</code></div>
+        <span class="pill pill-write">WRITE</span>
+      </div>
+      <div class="ep-desc">Approve &amp; Sign Off button — marks decision APPROVED with signedBy &amp; signedAt. (/request-review marks REVIEW_REQUESTED).</div>
+      <table class="data-table"><thead><tr><th style="width:24%">Parameter</th><th style="width:9%">In</th><th style="width:17%">Type</th><th style="width:11%">Status</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class='in-tag'>path</span></td><td><code>long</code></td><td><span class="req">Required</span></td><td>Approval ID</td></tr></tbody></table>
+      <div class="code-grid"><div class="code-box"><div class="code-bar"><span class="dot dot-res"></span>Response · 200 OK | 404</div><pre><code>{
+  <span class="jk">&quot;id&quot;</span>: <span class="jn">1</span>,
+  <span class="jk">&quot;decisionCode&quot;</span>: <span class="js">&quot;CAP-014&quot;</span>,
+  <span class="jk">&quot;status&quot;</span>: <span class="js">&quot;APPROVED&quot;</span>,
+  <span class="jk">&quot;signedBy&quot;</span>: <span class="js">&quot;Mohamed Shosha&quot;</span>,
+  <span class="jk">&quot;signedAt&quot;</span>: <span class="js">&quot;2026-12-30T16:<span class="jn">10</span>:<span class="jn">00</span>Z&quot;</span>
+}</code></pre></div></div>
+    </article>
+    
+
+      <h3 class="section-heading">Dropdown &amp; Enum Reference</h3>
+      <div class="enum-grid"><div class="enum-card"><div class="enum-name">CriticalityTier</div><div class="enum-vals"><span class=chip>TIER_0_MISSION_CRITICAL</span><span class=chip>TIER_1_HIGH</span><span class=chip>TIER_2_MEDIUM</span><span class=chip>TIER_3_LOW</span></div></div><div class="enum-card"><div class="enum-name">AppetiteStatus (Computed)</div><div class="enum-vals"><span class=chip>EXCEEDS_APPETITE</span><span class=chip>NEAR_LIMIT</span><span class=chip>WITHIN_APPETITE</span></div></div><div class="enum-card"><div class="enum-name">HeatmapMode</div><div class="enum-vals"><span class=chip>INHERENT</span><span class=chip>RESIDUAL</span></div></div><div class="enum-card"><div class="enum-name">RiskSeverity</div><div class="enum-vals"><span class=chip>CRITICAL</span><span class=chip>HIGH</span><span class=chip>MEDIUM</span><span class=chip>LOW</span></div></div><div class="enum-card"><div class="enum-name">GovernanceType</div><div class="enum-vals"><span class=chip>RISK_APPETITE_WAIVER</span><span class=chip>CAPITAL_REMEDIATION</span><span class=chip>GOVERNANCE_POLICY</span><span class=chip>BOARD_RISK_APPETITE</span></div></div><div class="enum-card"><div class="enum-name">ApprovalStatus</div><div class="enum-vals"><span class=chip>PENDING_SIGN_OFF</span><span class=chip>REVIEW_REQUESTED</span><span class=chip>APPROVED</span><span class=chip>REJECTED</span></div></div></div>
     </section>
     
 
