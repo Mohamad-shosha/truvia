@@ -39,9 +39,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -107,9 +109,7 @@ public class AssetService {
     public AssetDetailResponse getAsset(long id) {
         Asset asset = findAsset(id);
         Instant cutoff = Instant.now().minus(REVIEW_WINDOW);
-        List<DependencyResponse> deps = dependencies.findByAssetIdOrderByIdAsc(id).stream()
-                .map(DependencyResponse::from)
-                .toList();
+        List<DependencyResponse> deps = listDependencies(null, id, null);
         return new AssetDetailResponse(AssetResponse.from(asset, isReviewCurrent(asset, cutoff)), deps);
     }
 
@@ -182,9 +182,7 @@ public class AssetService {
         List<AssetResponse> supporting = assets.findByBusinessServiceIdOrderByIdAsc(id).stream()
                 .map(a -> AssetResponse.from(a, isReviewCurrent(a, cutoff)))
                 .toList();
-        List<DependencyResponse> deps = dependencies.findByBusinessServiceIdOrderByIdAsc(id).stream()
-                .map(DependencyResponse::from)
-                .toList();
+        List<DependencyResponse> deps = listDependencies(id, null, null);
         return new BusinessServiceDetailResponse(
                 BusinessServiceResponse.from(bs, supporting.size()), supporting, deps);
     }
@@ -237,12 +235,42 @@ public class AssetService {
         } else {
             list = dependencies.findAllByOrderByIdAsc();
         }
-        return list.stream()
-                .filter(d -> businessServiceId == null || businessServiceId.equals(d.getBusinessService().getId()))
-                .filter(d -> assetId == null || assetId.equals(d.getAsset().getId()))
-                .filter(d -> criticality == null || d.getCriticality() == criticality)
-                .map(DependencyResponse::from)
-                .toList();
+        List<DependencyResponse> result = new ArrayList<>();
+        Set<String> formalPairs = new HashSet<>();
+        for (ServiceAssetDependency d : list) {
+            formalPairs.add(d.getBusinessService().getId() + ":" + d.getAsset().getId());
+            if ((businessServiceId == null || businessServiceId.equals(d.getBusinessService().getId()))
+                    && (assetId == null || assetId.equals(d.getAsset().getId()))
+                    && (criticality == null || d.getCriticality() == criticality)) {
+                result.add(DependencyResponse.from(d));
+            }
+        }
+
+        // Also include assets linked via "Mapped Business Service" (assets.business_service_id)
+        // when no explicit formal dependency record exists yet for that (service, asset) pair.
+        List<Asset> mappedAssets;
+        if (assetId != null) {
+            mappedAssets = assets.findById(assetId).map(List::of).orElseGet(List::of);
+        } else if (businessServiceId != null) {
+            mappedAssets = assets.findByBusinessServiceIdOrderByIdAsc(businessServiceId);
+        } else {
+            mappedAssets = assets.findAllByOrderByIdAsc();
+        }
+        for (Asset a : mappedAssets) {
+            BusinessService bs = a.getBusinessService();
+            if (bs == null) {
+                continue;
+            }
+            if (formalPairs.contains(bs.getId() + ":" + a.getId())) {
+                continue;
+            }
+            if ((businessServiceId == null || businessServiceId.equals(bs.getId()))
+                    && (assetId == null || assetId.equals(a.getId()))
+                    && (criticality == null || a.getCriticality() == criticality)) {
+                result.add(DependencyResponse.fromMappedAsset(a));
+            }
+        }
+        return result;
     }
 
     @Transactional

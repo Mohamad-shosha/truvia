@@ -172,6 +172,20 @@ public final class AssetDtos {
                     d.getRelationship(), d.getCriticality(), d.getCriticality().label(),
                     d.isValidated(), d.getNotes(), d.getCreatedAt());
         }
+
+        public static DependencyResponse fromMappedAsset(Asset a) {
+            BusinessService bs = a.getBusinessService();
+            String relationship = (a.getCategory() != null && !a.getCategory().isBlank())
+                    ? a.getCategory() + " supporting " + bs.getName()
+                    : "Supports " + bs.getName();
+            return new DependencyResponse(
+                    -a.getId(),
+                    bs.getId(), bs.getCode(), bs.getName(),
+                    a.getId(), a.getCode(), a.getName(),
+                    a.getAssetType(), a.getEnvironment(), a.isInternetFacing(),
+                    relationship, a.getCriticality(), a.getCriticality().label(),
+                    false, "Auto-mapped from asset business service", a.getCreatedAt());
+        }
     }
 
     // ---- Overview / Analytics / Exposure / Governance ----

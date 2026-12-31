@@ -104,6 +104,15 @@ class AssetAndBusinessServiceIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.reviewCurrent").value(true))
                 .andExpect(jsonPath("$.lastReviewedAt").isNotEmpty());
 
+        // 3b. Mapped business service appears automatically in GET /api/assets/dependencies
+        mvc.perform(get("/api/assets/dependencies")
+                        .header("Authorization", bearer(token)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].businessServiceId").value(serviceId))
+                .andExpect(jsonPath("$[0].assetId").value(asset1Id))
+                .andExpect(jsonPath("$[0].validated").value(false));
+
         // 4. Create dependency & check 409 on duplicate
         String depBody = json.writeValueAsString(Map.of(
                 "businessServiceId", serviceId,
@@ -120,6 +129,14 @@ class AssetAndBusinessServiceIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.validated").value(true))
                 .andReturn();
         long depId = json.readTree(depRes.getResponse().getContentAsString()).get("id").asLong();
+
+        // Formal dependency replaces the auto-mapped entry without duplication
+        mvc.perform(get("/api/assets/dependencies")
+                        .header("Authorization", bearer(token)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(depId))
+                .andExpect(jsonPath("$[0].validated").value(true));
 
         mvc.perform(post("/api/assets/dependencies")
                         .header("Authorization", bearer(token))
