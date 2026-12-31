@@ -1,8 +1,8 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.8.0",
-  "lastUpdated": "2026-12-30",
+  "version": "1.9.0",
+  "lastUpdated": "2026-12-31",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
   "errorFormat": {
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-31",
+      "branch": "feature/grc-policy-lifecycle",
+      "module": "Policy Lifecycle & Governance",
+      "summary": "21 endpoints covering Policy Master Register, 6 KPIs + 5-Stage Lifecycle Pipeline + Department Attestation + Governance Action Queue, 4-Stage Approval Workflows (Approve & Advance / Request Revisions), Employee Attestation Campaigns & Reminders, Interactive Stage Bar & Version Publisher (Minor/Major), Markdown Policy Briefs, AI Policy Gap Check with one-click Draft Revision, Cross-Framework Traceability, and CSV Export."
+    },
     {
       "version": "1.8.0",
       "date": "2026-12-30",
@@ -2119,6 +2126,131 @@
               "requestBody": null,
               "responseStatus": "200 OK",
               "responseBody": { "matrix": [{ "findingCode": "FND-001", "auditCode": "AUD-2026-02", "controlRef": "PCI-Req-3.4", "linkedRiskCode": "RSK-005", "linkedCapCode": "CAP-009", "linkedEvidenceCode": "EVD-014" }], "governanceLog": [] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "policy-lifecycle",
+      "name": "Module 10: Policy Lifecycle & Governance",
+      "branch": "feature/grc-policy-lifecycle",
+      "migration": "V18__policy_lifecycle.sql",
+      "description": "End-to-end enterprise policy authoring, 4-stage approval workflows (Author -> GRC Analyst -> IT Director -> CISO Publish), version control (Minor/Major), employee attestation campaigns, AI Policy Gap Check (ISO 27001:2022 & PCI-DSS v4.0), Markdown briefs, and CSV export.",
+      "rbac": {
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, IT_MANAGER, EXEC_MGMT",
+        "write": "ADMIN, CISO, GRC_ANALYST"
+      },
+      "uiMap": [
+        { "ui": "Top 6 KPIs + Lifecycle Pipeline + Department Attestation + Action Queue", "method": "GET", "path": "/api/policies/overview" },
+        { "ui": "Button: Export Policy Register (CSV)", "method": "GET", "path": "/api/policies/export" },
+        { "ui": "Tab 1: Policy Master Register (Search / Category / Framework / Stage)", "method": "GET", "path": "/api/policies" },
+        { "ui": "Modal: + Draft New Enterprise Policy (Auto POL-XXX, v1.0 Draft)", "method": "POST", "path": "/api/policies" },
+        { "ui": "Modal: Policy Details (Inspect / Edit / Delete)", "method": "GET / PUT / DELETE", "path": "/api/policies/{id}" },
+        { "ui": "Modal: Interactive 5-Step Lifecycle Stage Bar (Click to Update)", "method": "PATCH", "path": "/api/policies/{id}/stage" },
+        { "ui": "Modal: Version Control Publisher (Minor +0.1 / Major +1.0)", "method": "POST", "path": "/api/policies/{id}/versions" },
+        { "ui": "Modal Footer: Approve & Publish / Download Brief (.md) / Reminder", "method": "POST / GET", "path": "/api/policies/{id}/approve-publish | /brief | /remind" },
+        { "ui": "Tab 2: Approval & Review Workflows (Approve & Advance / Request Revisions)", "method": "GET / POST", "path": "/api/policies/workflows | /{id}/workflow/advance | /request-revisions" },
+        { "ui": "Tab 3: Employee Attestation Campaigns (+ Launch Campaign / Send Reminder)", "method": "GET / POST", "path": "/api/policies/campaigns | /{id}/remind" },
+        { "ui": "Tab 4: Version History & Cross-Framework Mapping Table", "method": "GET", "path": "/api/policies/traceability" },
+        { "ui": "Modal: AI Policy Gap Check + Create Draft Revision", "method": "GET / POST", "path": "/api/policies/ai-gap-check | /{gapId}/draft-revision" }
+      ],
+      "enums": {
+        "PolicyCategory": ["GOVERNANCE", "IDENTITY_ACCESS", "TECHNICAL_OPERATIONS", "DATA_CRYPTO", "RESILIENCE_PHYSICAL"],
+        "LifecycleStage": ["DRAFT", "UNDER_REVIEW", "AWAITING_APPROVAL", "PUBLISHED", "REVIEW_DUE", "RETIRED"],
+        "ReviewCadence": ["QUARTERLY", "SEMI_ANNUAL", "ANNUAL", "BIENNIAL"],
+        "VersionBumpType": ["INITIAL", "MINOR", "MAJOR"],
+        "CampaignStatus": ["ACTIVE", "ACTION_NEEDED", "COMPLETED"],
+        "AiGapStatus": ["OPEN", "DRAFT_CREATED", "RESOLVED"]
+      },
+      "groups": [
+        {
+          "title": "A. Overview, Policy Master Register & Policy Details Modal (Tab 1 + Modals)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/policies/overview",
+              "summary": "Loads the 6 top KPIs, 5-stage Policy Lifecycle Pipeline, Employee Attestation by Department (5 departments), and Governance Action Queue & AI Alerts.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "totalPolicies": 12, "domainCount": 5, "publishedAndActive": 8, "pendingApproval": 2, "reviewOverdueOrExpiring": 1, "attestationRate": 89, "controlCoverage": 100, "lifecyclePipeline": [{ "key": "PUBLISHED", "label": "Published", "count": 8, "percentage": 67 }] }
+            },
+            {
+              "method": "GET",
+              "path": "/api/policies",
+              "summary": "Tab 1 — Paginated Policy Master Register with search, category, framework (ISO 27001 / PCI-DSS), and lifecycle stage filters.",
+              "access": "READ",
+              "params": [{ "name": "search / category / framework / stage / page / size", "in": "query", "type": "optional", "required": false, "desc": "Filter & paginate policy register" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "content": [{ "id": 1, "policyCode": "POL-001", "version": "v3.2", "title": "Information Security Policy (ISP)", "category": "GOVERNANCE", "lifecycleStage": "PUBLISHED", "owner": "CISO", "approver": "Executive Board", "attestationRate": 98, "nextReviewDate": "2027-01-15" }], "totalElements": 12 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/policies",
+              "summary": "Modal: + Draft New Enterprise Policy (creates v1.0 Draft, auto-assigns POL-XXX, splits ISO/PCI controls, and logs initial revision).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": { "title": "Cloud Security & Container Governance Policy", "category": "TECHNICAL_OPERATIONS", "reviewCadence": "ANNUAL", "owner": "Cloud Security Lead", "approver": "CISO", "mappedControls": "ISO-A.5.23, PCI-Req-12.8", "executiveSummary": "Defines cloud security guardrails." },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 13, "policyCode": "POL-013", "version": "v1.0", "lifecycleStage": "DRAFT", "isoControls": ["ISO-A.5.23"], "pciRequirements": ["PCI-Req-12.8"] }
+            },
+            {
+              "method": "POST",
+              "path": "/api/policies/{id}/versions",
+              "summary": "Policy Details Modal — Publish a Minor (+0.1) or Major (+1.0) version with changelog note. Also PATCH /{id}/stage, POST /{id}/approve-publish, GET /{id}/brief (.md), POST /{id}/remind.",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Policy ID" }],
+              "requestBody": { "bumpType": "MINOR", "changelogNote": "Added PCI-DSS v4.0 Req 3.5.1 key rotation clause" },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 1, "policyCode": "POL-001", "version": "v3.3", "revisions": [{ "version": "v3.3", "changelogNote": "Added PCI-DSS v4.0 Req 3.5.1 key rotation clause" }] }
+            }
+          ]
+        },
+        {
+          "title": "B. Approval Workflows, Attestation Campaigns, Traceability & AI Gap Check (Tabs 2, 3, 4 + Modals)",
+          "endpoints": [
+            {
+              "method": "POST",
+              "path": "/api/policies/{id}/workflow/advance",
+              "summary": "Tab 2 — Approve & Advance button on workflow cards (GET /api/policies/workflows; also POST /{id}/workflow/request-revisions).",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Policy ID" }],
+              "requestBody": { "note": "GRC Analyst approved CISA KEV 48-hour SLA update." },
+              "responseStatus": "200 OK",
+              "responseBody": { "policyId": 4, "policyCode": "POL-004", "lifecycleStage": "PUBLISHED", "currentStep": 4 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/policies/campaigns",
+              "summary": "Tab 3 — Launch Employee Attestation Campaign (auto-assigns CMP-XX). GET /api/policies/campaigns and POST /api/policies/campaigns/{id}/remind.",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": { "title": "Q1 2027 Acceptable Use & Data Handling Sign-Off", "targetAudience": "All Employees (320)", "dueDate": "2027-01-31", "policyId": 1 },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 5, "campaignCode": "CMP-05", "policyCode": "POL-001", "audienceTotal": 320, "completedCount": 0, "status": "ACTIVE" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/policies/traceability",
+              "summary": "Tab 4 — Version History & Cross-Framework Mapping traceability table (ISO 27001, PCI-DSS v4.0, Linked Risks & Exceptions, Latest Version, Last Audit Sign-Off).",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "policyId": 1, "policyCode": "POL-001", "title": "Information Security Policy (ISP)", "isoControls": ["ISO-A.5.1"], "pciRequirements": ["PCI-Req-12.1"], "linkedRisks": ["RSK-002"], "latestVersion": "v3.2", "lastAuditSignoffDate": "2026-10-15" }]
+            },
+            {
+              "method": "POST",
+              "path": "/api/policies/ai-gap-check/{gapId}/draft-revision",
+              "summary": "AI Policy Gap Check Modal — Create Draft Revision from an alignment gap (GET /api/policies/ai-gap-check lists all detected gaps). CSV export at GET /api/policies/export.",
+              "access": "WRITE",
+              "params": [{ "name": "gapId", "in": "path", "type": "long", "required": true, "desc": "AI Gap ID" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "gap": { "id": 1, "gapCode": "GAP-001", "status": "DRAFT_CREATED" }, "policy": { "id": 9, "policyCode": "POL-009", "version": "v1.10", "lifecycleStage": "DRAFT" } }
             }
           ]
         }
