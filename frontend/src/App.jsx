@@ -8,6 +8,8 @@ import DashboardPage from './pages/DashboardPage';
 import RisksPage from './pages/RisksPage';
 import AssetsPage from './pages/AssetsPage';
 import { ASSET_READ_ROLES } from './services/assetApi';
+import CLevelPage from './pages/CLevelPage';
+import { CLEVEL_READ_ROLES } from './services/cLevelApi';
 import SupportPage from './support/SupportPage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminDashboard from './admin/pages/AdminDashboard';
@@ -41,6 +43,9 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/profile" element={<Navigate to="/settings" replace />} />
           <Route path="/support" element={<SupportPage />} />
+          <Route element={<ProtectedRoute roles={CLEVEL_READ_ROLES} />}>
+            <Route path="/c-level" element={<CLevelPage />} />
+          </Route>
           <Route element={<ProtectedRoute roles={RISK_READ_ROLES} />}>
             <Route path="/risks" element={<RisksPage />} />
           </Route>
