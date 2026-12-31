@@ -1,7 +1,7 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "lastUpdated": "2026-12-31",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.11.0",
+      "date": "2026-12-31",
+      "branch": "feature/grc-risk-exceptions",
+      "module": "Risk Exceptions & Control Waivers",
+      "summary": "21 endpoints covering Exception Register, 6 KPIs + 6-Stage Lifecycle Pipeline + Framework & Severity Breakdown + Expiry Watchlist, 4-Stage Executive Approval & Renewal Queue (Approve / Renew +30d with Renewal Cap / Reject & Open CAP), Compensating Controls & Risk Acceptance Matrix (Verify / Flag Gap), Cross-Module GRC Traceability & Audit Trail, AI Risk & Expiry Governance Check (Send Reminders / Auto-Create CAP), Markdown Waiver Briefs, and CSV Export."
+    },
     {
       "version": "1.10.0",
       "date": "2026-12-31",
@@ -2362,6 +2369,108 @@
               "requestBody": null,
               "responseStatus": "200 OK",
               "responseBody": { "bottleneckOwner": "NetSec Engineering", "bottleneckActiveCount": 2, "topPrioritized": [{ "rank": 1, "capCode": "CAP-014", "aiScore": 97, "slaBreached": true }] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk-exceptions",
+      "name": "Module 12: Risk Exceptions & Control Waivers",
+      "branch": "feature/grc-risk-exceptions",
+      "migration": "V20__risk_exceptions.sql",
+      "description": "Formal governance for temporary policy deviations, control waivers, compensating controls verification, 4-stage executive sign-offs, renewal-cap enforcement, expiry tracking, CAP escalation, AI Governance Check, Markdown briefs, and CSV export.",
+      "rbac": {
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, IT_MANAGER, EXEC_MGMT",
+        "write": "ADMIN, CISO, GRC_ANALYST, IT_MANAGER"
+      },
+      "uiMap": [
+        { "ui": "Top 6 KPIs + Lifecycle Pipeline + Framework & Severity Breakdown + Watchlist", "method": "GET", "path": "/api/risk-exceptions/overview" },
+        { "ui": "Button: Export Register (CSV)", "method": "GET", "path": "/api/risk-exceptions/export" },
+        { "ui": "Tab 1: Exception Register (Search / Status / Framework / Severity)", "method": "GET", "path": "/api/risk-exceptions" },
+        { "ui": "Modal: + Request Exception (Auto EXC-XXX)", "method": "POST", "path": "/api/risk-exceptions" },
+        { "ui": "Modal: Exception Details (Inspect / Update / Delete)", "method": "GET / PUT / DELETE", "path": "/api/risk-exceptions/{id}" },
+        { "ui": "Modal: Interactive 5-Step Lifecycle Stage Bar", "method": "PATCH", "path": "/api/risk-exceptions/{id}/stage" },
+        { "ui": "Modal Footer: Approve / Renew (+30d) / Escalate CAP / Revoke / Brief (.md)", "method": "POST / GET", "path": "/api/risk-exceptions/{id}/approve | /renew | /escalate-cap | /revoke | /brief" },
+        { "ui": "Tab 2: Approval & Renewal Queue (Approve / Extend / Reject & Open CAP)", "method": "GET / POST", "path": "/api/risk-exceptions/approval-queue | /{id}/reject-open-cap" },
+        { "ui": "Tab 3: Compensating Controls Matrix (Verify Control / Flag Gap)", "method": "GET / PATCH", "path": "/api/risk-exceptions/compensating-controls | /{id}/compensating-control" },
+        { "ui": "Tab 4: Cross-Module GRC Traceability Matrix & Audit Trail", "method": "GET", "path": "/api/risk-exceptions/traceability" },
+        { "ui": "Modal: AI Risk & Expiry Check (Send Reminders / Auto-Create CAP)", "method": "GET / POST", "path": "/api/risk-exceptions/ai-check | /send-reminders | /auto-create-cap" }
+      ],
+      "enums": {
+        "ExceptionFramework": ["ISO_27001", "PCI_DSS_V4", "INTERNAL_POLICY", "THIRD_PARTY_SLA"],
+        "ExceptionSeverity": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        "ExceptionStatus": ["REQUESTED", "GRC_REVIEW", "PENDING_APPROVAL", "ACTIVE", "EXPIRING_SOON", "EXPIRED", "REVOKED_CLOSED"],
+        "CompensatingStatus": ["VERIFIED", "PARTIAL", "MISSING"]
+      },
+      "groups": [
+        {
+          "title": "A. Overview, Exception Register & Exception Details Modal (Tab 1 + Modals)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/risk-exceptions/overview",
+              "summary": "Loads the 6 top KPIs, 6-stage Exception Lifecycle Pipeline, Framework & Severity breakdown, and Expiry Watchlist & AI Alerts.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "activeExceptions": 4, "expiringSoon": 2, "pendingApproval": 2, "highCriticalExposure": 4, "compensatingControlsVerifiedPct": 83, "escalatedToCapOrOverdue": 5 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/risk-exceptions",
+              "summary": "Modal: + Request Exception (auto-assigns EXC-XXX). Also GET list, GET/PUT/DELETE /{id}, PATCH /{id}/stage, GET /{id}/brief (.md).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": { "title": "Temporary SSH Key Rotation Deferral on Legacy Billing Host", "framework": "ISO_27001", "linkedControlOrPolicy": "ISO-A.8.8 / POL-004", "affectedAsset": "AST-001 API-Payment-Srv", "linkedRiskId": "RSK-004", "severity": "HIGH", "requestedDurationDays": 60, "owner": "DevOps Lead", "businessJustification": "Legacy billing host retiring in Q1.", "compensatingControl": "Bastion IP allowlist + SIEM SSH logging" },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 13, "exceptionCode": "EXC-013", "linkedControl": "ISO-A.8.8", "linkedPolicy": "POL-004", "status": "PENDING_APPROVAL", "renewalsUsed": 0, "maxRenewals": 2 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/risk-exceptions/{id}/renew",
+              "summary": "Renew (+30 days) — enforces maxRenewals cap (returns 409 Conflict if renewal cap reached). Also POST /{id}/approve, /{id}/escalate-cap, /{id}/revoke.",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Exception ID" }],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "id": 1, "exceptionCode": "EXC-001", "renewalsUsed": 2, "maxRenewals": 2, "daysRemaining": 37, "status": "ACTIVE" }
+            }
+          ]
+        },
+        {
+          "title": "B. Approval Queue, Compensating Controls, Traceability & AI Check (Tabs 2, 3, 4 + Modal)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/risk-exceptions/approval-queue",
+              "summary": "Tab 2 — Approval & Renewal Queue with 4-stage sign-off chain (Requester -> GRC Analyst -> Risk Owner -> CISO/CRO). Reject & open CAP via POST /{id}/reject-open-cap.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "id": 1, "exceptionCode": "EXC-001", "status": "EXPIRING_SOON", "renewalsUsed": 1, "maxRenewals": 2, "currentApprovalStep": 1 }]
+            },
+            {
+              "method": "PATCH",
+              "path": "/api/risk-exceptions/{id}/compensating-control",
+              "summary": "Tab 3 & Modal — Verify Control / Flag Gap toggle (GET /compensating-controls lists the full matrix).",
+              "access": "WRITE",
+              "params": [{ "name": "id", "in": "path", "type": "long", "required": true, "desc": "Exception ID" }],
+              "requestBody": { "status": "VERIFIED" },
+              "responseStatus": "200 OK",
+              "responseBody": { "id": 4, "exceptionCode": "EXC-004", "compensatingStatus": "VERIFIED" }
+            },
+            {
+              "method": "GET",
+              "path": "/api/risk-exceptions/ai-check",
+              "summary": "AI Risk & Expiry Governance Check Modal (Renewal Fatigue, Expiring Soon, Compensating Control Gap). Batch actions: POST /ai-check/send-reminders, POST /ai-check/auto-create-cap. Tab 4 traceability at GET /traceability and CSV export at GET /export.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "scanTitle": "AI Risk & Expiry Governance Check", "findings": [{ "category": "Renewal Fatigue", "severity": "CRITICAL", "title": "[Renewal Fatigue] EXC-002 (DB-CardVault Patch Deferral)" }] }
             }
           ]
         }
