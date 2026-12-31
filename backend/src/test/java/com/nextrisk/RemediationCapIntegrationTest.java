@@ -77,19 +77,19 @@ class RemediationCapIntegrationTest extends AbstractIntegrationTest {
     void fullCapCrudMilestonesEvidenceVerifyRejectEscalateAndAiPrioritizerFlow() throws Exception {
         String token = loginAs("ciso.cap@truvia.io", Role.CISO);
 
-        Map<String, Object> createBody = Map.of(
-                "title", "Deploy WAF Rate Limiting on Auth API",
-                "triggerSource", "VULNERABILITY_CVE",
-                "linkedTriggerId", "CVE-2025-1102",
-                "linkedRiskCode", "RSK-015",
-                "affectedAsset", "API-Auth-Srv",
-                "businessService", "Identity & IAM",
-                "owner", "DevOps Lead",
-                "priority", "HIGH",
-                "dueDate", "2026-12-22",
-                "mappedControls", "ISO-A.8.8, PCI-6.3.3",
-                "rootCauseNotes", "Missing per-IP rate limiting on /api/auth/login.",
-                "milestones", List.of("Configure WAF rate limit rule", "Verify 429 load test"));
+        Map<String, Object> createBody = Map.ofEntries(
+                Map.entry("title", "Deploy WAF Rate Limiting on Auth API"),
+                Map.entry("triggerSource", "VULNERABILITY_CVE"),
+                Map.entry("linkedTriggerId", "CVE-2025-1102"),
+                Map.entry("linkedRiskCode", "RSK-015"),
+                Map.entry("affectedAsset", "API-Auth-Srv"),
+                Map.entry("businessService", "Identity & IAM"),
+                Map.entry("owner", "DevOps Lead"),
+                Map.entry("priority", "HIGH"),
+                Map.entry("dueDate", "2026-12-22"),
+                Map.entry("mappedControls", "ISO-A.8.8, PCI-6.3.3"),
+                Map.entry("rootCauseNotes", "Missing per-IP rate limiting on /api/auth/login."),
+                Map.entry("milestones", List.of("Configure WAF rate limit rule", "Verify 429 load test")));
 
         MvcResult created = mvc.perform(post("/api/remediation-caps")
                         .header("Authorization", "Bearer " + token)
