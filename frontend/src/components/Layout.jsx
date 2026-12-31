@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Logo from './Logo';
 import { http } from '../services/apiClient';
 import { RISK_READ_ROLES } from '../services/riskService';
+import { CLEVEL_READ_ROLES } from '../services/cLevelApi';
 import {
   AddUserIcon,
   BarsIcon,
@@ -46,7 +47,7 @@ const ADMIN_NAV = [
  */
 const WORKSPACE_NAV = [
   { to: '/dashboard', id: 'nav-dashboard', label: 'Dashboard', icon: DashboardIcon, end: true },
-  { id: 'nav-c-level', label: 'C-Level Dashboard', icon: BarsIcon, soon: '' },
+  { to: '/c-level', id: 'nav-c-level', label: 'C-Level Dashboard', icon: BarsIcon, roles: CLEVEL_READ_ROLES },
   { to: '/risks', id: 'nav-risks', label: 'Risk Register', icon: WarningIcon, roles: RISK_READ_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
   { to: '/assets', id: 'nav-assets', label: 'Assets & Business Services', icon: ServerIcon, modules: ['assets-business-services'] },
   { id: 'nav-vulnerabilities', label: 'Vulnerability & CVE Intel', icon: PulseIcon, soon: '', modules: ['vulnerability-cve-intel'] },
