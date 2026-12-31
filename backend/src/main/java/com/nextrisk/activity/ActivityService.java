@@ -41,6 +41,10 @@ public class ActivityService {
     public static final String EVIDENCE_REPO_UPDATED = "EVIDENCE_REPO_UPDATED";
     public static final String INTERNAL_AUDIT_UPDATED = "INTERNAL_AUDIT_UPDATED";
     public static final String AUDIT_FINDING_UPDATED = "AUDIT_FINDING_UPDATED";
+    public static final String POLICY_LIFECYCLE_UPDATED = "POLICY_LIFECYCLE_UPDATED";
+    public static final String POLICY_CAMPAIGN_UPDATED = "POLICY_CAMPAIGN_UPDATED";
+    public static final String REMEDIATION_CAP_UPDATED = "REMEDIATION_CAP_UPDATED";
+    public static final String RISK_EXCEPTION_UPDATED = "RISK_EXCEPTION_UPDATED";
 
     private final ActivityEventRepository repository;
 
