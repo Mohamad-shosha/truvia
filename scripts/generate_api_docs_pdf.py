@@ -258,11 +258,12 @@ def build_html(spec: dict) -> str:
 
   /* ---------- Cover Page ---------- */
   .cover-page {{
-    min-height: 297mm;
+    height: 297mm;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20mm 18mm 18mm 18mm;
+    padding: 16mm 15mm 14mm 15mm;
     background:
       radial-gradient(600px 420px at 95% 8%, rgba(20, 184, 166, 0.22), transparent 65%),
       radial-gradient(500px 400px at 5% 92%, rgba(16, 185, 129, 0.14), transparent 65%),
@@ -282,63 +283,78 @@ def build_html(spec: dict) -> str:
     background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
   }}
 
-  .cover-main {{ margin: 24px 0 18px; }}
+  .cover-main {{ margin: 14px 0 10px; }}
   .cover-kicker {{
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; font-weight: 600; color: #5eead4; letter-spacing: 1.5px;
-    text-transform: uppercase; margin-bottom: 10px;
+    font-size: 9.5px; font-weight: 600; color: #5eead4; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 8px;
   }}
   .cover-main h1 {{
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px;
-    margin: 0 0 12px;
+    font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -0.6px;
+    margin: 0 0 8px;
   }}
   .cover-main p {{
-    font-size: 13px; color: #cbd5e1; max-width: 500px; margin: 0 0 24px; line-height: 1.6;
+    font-size: 12px; color: #cbd5e1; max-width: 540px; margin: 0 0 16px; line-height: 1.55;
   }}
 
   .cover-stats {{
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
   }}
   .cstat {{
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-radius: 10px;
+    padding: 10px 12px;
   }}
   .cstat-val {{
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 2px;
+    font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 2px;
   }}
-  .cstat-lbl {{ font-size: 9.5px; color: #99f6e4; text-transform: uppercase; letter-spacing: 0.6px; }}
+  .cstat-lbl {{ font-size: 9px; color: #99f6e4; text-transform: uppercase; letter-spacing: 0.6px; }}
 
   .toc-box {{
     background: rgba(15, 23, 42, 0.45);
     border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 14px;
-    padding: 16px 18px;
+    border-radius: 12px;
+    padding: 12px 14px;
   }}
   .toc-head {{
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-    color: #5eead4; margin-bottom: 12px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    color: #5eead4; margin-bottom: 9px;
+  }}
+  .toc-grid {{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
   }}
   .toc-item {{
-    display: flex; align-items: center; gap: 12px;
-    padding: 9px 10px; border-radius: 9px;
-    background: rgba(255,255,255,0.05); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 9px; border-radius: 8px;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.07);
+    min-width: 0;
   }}
-  .toc-item:last-child {{ margin-bottom: 0; }}
   .toc-num {{
-    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px;
-    color: #042f2e; background: #5eead4; padding: 4px 8px; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 9.5px;
+    color: #042f2e; background: #5eead4; padding: 3px 6px; border-radius: 5px;
+    flex-shrink: 0;
   }}
-  .toc-body {{ flex: 1; }}
-  .toc-title {{ font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 12px; color: #ffffff; }}
-  .toc-sub {{ font-size: 9.5px; color: #cbd5e1; }}
+  .toc-body {{ flex: 1; min-width: 0; }}
+  .toc-title {{
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px;
+    color: #ffffff; line-height: 1.25; margin-bottom: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }}
+  .toc-sub {{
+    font-size: 8px; color: #cbd5e1; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }}
   .toc-count {{
-    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
-    color: #99f6e4; background: rgba(20,184,166,0.18); padding: 3px 9px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600;
+    color: #99f6e4; background: rgba(20,184,166,0.18); padding: 2px 7px; border-radius: 999px;
+    flex-shrink: 0; white-space: nowrap;
   }}
 
   .cover-footer {{
@@ -517,7 +533,9 @@ def build_html(spec: dict) -> str:
 
       <div class="toc-box">
         <div class="toc-head">Included GRC Modules</div>
-        {toc_items}
+        <div class="toc-grid">
+          {toc_items}
+        </div>
       </div>
     </div>
 
