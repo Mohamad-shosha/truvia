@@ -1,7 +1,7 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "lastUpdated": "2026-12-31",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.13.0",
+      "date": "2026-12-31",
+      "branch": "feature/grc-vulnerability-intel",
+      "module": "Vulnerability & CVE Intelligence",
+      "summary": "17 endpoints covering Vulnerability & CVE Register (CVSS, EPSS, CISA KEV, SLA countdown), 6 KPIs + 5-Stage Lifecycle Pipeline + Severity & Exploitability Matrix + SLA Alignment, Asset & Business Service Exposure View, Enriched Threat Intelligence Feed with one-click AI Risk Correlator, Cross-Module GRC Integration (CVE -> Risk -> CAP -> Exception), Scan Ingestion, Markdown Briefs, and CSV Export."
+    },
     {
       "version": "1.12.0",
       "date": "2026-12-31",
@@ -2582,6 +2589,94 @@
               "requestBody": null,
               "responseStatus": "200 OK",
               "responseBody": { "fourthPartyConcentration": [{ "subProcessor": "AWS eu-central-1", "riskLevel": "High Concentration", "vendorCount": 6, "sharePercentage": 50 }], "matrix": [], "auditTrail": [] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vulnerability-intel",
+      "name": "Module 14: Vulnerability & CVE Intelligence",
+      "branch": "feature/grc-vulnerability-intel",
+      "migration": "V22__vulnerability_intel.sql",
+      "description": "End-to-end vulnerability lifecycle management, NVD/CISA KEV/EPSS threat intelligence enrichment, asset & business service exposure correlation, one-click Risk Register & CAP escalation, Markdown briefs, and CSV export.",
+      "rbac": {
+        "read": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER, EXEC_MGMT",
+        "write": "ADMIN, CISO, GRC_ANALYST, SOC_ANALYST, PENTESTER, IT_MANAGER"
+      },
+      "uiMap": [
+        { "ui": "Top 6 KPIs + 5-Stage Pipeline + Severity Matrix + SLA Compliance", "method": "GET", "path": "/api/vulnerabilities/overview" },
+        { "ui": "Button: Export Intel Report (CSV)", "method": "GET", "path": "/api/vulnerabilities/export" },
+        { "ui": "Tab 1: Vulnerability & CVE Register (Search / Severity / Framework / Stage / KEV)", "method": "GET", "path": "/api/vulnerabilities" },
+        { "ui": "Modal: + Ingest Scan / CVE Finding", "method": "POST", "path": "/api/vulnerabilities" },
+        { "ui": "Modal: Vulnerability Details & Lifecycle (Inspect / Update / Delete / Stage)", "method": "GET / PUT / DELETE / PATCH", "path": "/api/vulnerabilities/{id} | /{id}/stage" },
+        { "ui": "Modal Actions: Escalate Risk / Create CAP / Request Exception / Verify & Close / Brief (.md)", "method": "POST / GET", "path": "/api/vulnerabilities/{id}/escalate-risk | /create-cap | /request-exception | /verify-close | /brief" },
+        { "ui": "Tab 2: Asset & Business Service Exposure View", "method": "GET", "path": "/api/vulnerabilities/asset-exposure" },
+        { "ui": "Tab 3: Enriched CVE Threat Intelligence Feed + Auto-Correlate All", "method": "GET / POST", "path": "/api/vulnerabilities/threat-feed | /auto-correlate" },
+        { "ui": "Tab 4: Cross-Module GRC Integration (Vulnerabilities -> Risk -> CAP)", "method": "GET", "path": "/api/vulnerabilities/grc-integration" }
+      ],
+      "enums": {
+        "VulnerabilitySeverity": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        "VulnerabilityStage": ["DISCOVERED_TRIAGED", "ASSET_CORRELATED", "RISK_ASSESSED", "IN_REMEDIATION", "VERIFIED_CLOSED"]
+      },
+      "groups": [
+        {
+          "title": "A. Overview, Vulnerability & CVE Register & Details Modal (Tab 1 + Modals)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/vulnerabilities/overview",
+              "summary": "Loads the 6 top KPIs, 5-stage Vulnerability Lifecycle Pipeline, Severity & Exploitability Matrix, and SLA Compliance & GRC Alignment.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "totalActiveVulnerabilities": 8, "criticalOpen": 5, "highOpen": 2, "cisaKevCount": 7, "slaBreachedCount": 3, "linkedToRiskRegister": 10 }
+            },
+            {
+              "method": "POST",
+              "path": "/api/vulnerabilities",
+              "summary": "Modal: + Ingest Scan / CVE Finding (auto-computes severity from CVSS). Also GET list, GET/PUT/DELETE /{id}, PATCH /{id}/stage, POST /{id}/escalate-risk, /{id}/create-cap, /{id}/request-exception, /{id}/verify-close, GET /{id}/brief (.md).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": { "cveId": "CVE-2025-9901", "title": "OpenSSL TLS Handshake Buffer Overflow", "affectedAsset": "AST-002 • Auth-Gateway-01", "businessService": "Identity & IAM", "internetFacing": true, "cvssScore": 9.1, "epssScore": 86.5, "cisaKev": true, "scannerSource": "Qualys VMDR", "isoControl": "ISO-A.8.8", "pciRequirement": "PCI-6.3.3" },
+              "responseStatus": "201 Created",
+              "responseBody": { "id": 11, "cveId": "CVE-2025-9901", "severity": "CRITICAL", "lifecycleStage": "DISCOVERED_TRIAGED" }
+            }
+          ]
+        },
+        {
+          "title": "B. Asset Exposure, Threat Feed & GRC Integration (Tabs 2, 3 & 4)",
+          "endpoints": [
+            {
+              "method": "GET",
+              "path": "/api/vulnerabilities/asset-exposure",
+              "summary": "Tab 2 — Asset & Business Service Exposure cards grouped by Business Service with active CVE counts and CVSS badges.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "businessService": "Online Checkout & Payment", "activeCveCount": 2, "cves": [{ "cveId": "CVE-2024-3888", "cvssScore": 9.8, "severity": "CRITICAL" }] }]
+            },
+            {
+              "method": "POST",
+              "path": "/api/vulnerabilities/threat-feed/auto-correlate",
+              "summary": "Header & Tab 3 — Run AI Risk Correlator / Auto-Correlate All Advisories (GET /threat-feed lists enriched NVD/KEV/EPSS advisories).",
+              "access": "WRITE",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": { "correlatedCount": 1, "correlatedCves": ["CVE-2025-9901"] }
+            },
+            {
+              "method": "GET",
+              "path": "/api/vulnerabilities/grc-integration",
+              "summary": "Tab 4 — Cross-Module GRC Integration matrix linking CVEs to Business Services, Assets, Risk Register IDs, CAPs, and ISO/PCI controls. CSV export at GET /export.",
+              "access": "READ",
+              "params": [],
+              "requestBody": null,
+              "responseStatus": "200 OK",
+              "responseBody": [{ "cveId": "CVE-2024-3888", "businessService": "Online Checkout & Payment", "linkedRiskCode": "RSK-001", "linkedCapCode": "CAP-014", "isoControl": "ISO-A.8.28", "pciRequirement": "PCI-6.2.4" }]
             }
           ]
         }
