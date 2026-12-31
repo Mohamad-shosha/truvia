@@ -5,6 +5,11 @@ import Logo from './Logo';
 import { http } from '../services/apiClient';
 import { RISK_READ_ROLES } from '../services/riskService';
 import { CLEVEL_READ_ROLES } from '../services/cLevelApi';
+import { COMPLIANCE_READ_ROLES } from '../services/complianceApi';
+import { CROSS_READ_ROLES } from '../services/crossFrameworkApi';
+import { CONTROL_READ_ROLES } from '../services/controlLibraryApi';
+import { EVIDENCE_READ_ROLES } from '../services/evidenceApi';
+import { AUDIT_READ_ROLES } from '../services/internalAuditApi';
 import {
   AddUserIcon,
   BarsIcon,
@@ -51,15 +56,15 @@ const WORKSPACE_NAV = [
   { to: '/risks', id: 'nav-risks', label: 'Risk Register', icon: WarningIcon, roles: RISK_READ_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
   { to: '/assets', id: 'nav-assets', label: 'Assets & Business Services', icon: ServerIcon, modules: ['assets-business-services'] },
   { id: 'nav-vulnerabilities', label: 'Vulnerability & CVE Intel', icon: PulseIcon, soon: '', modules: ['vulnerability-cve-intel'] },
-  { id: 'nav-compliance', label: 'Compliance (ISO/PCI)', icon: ChecklistIcon, soon: '', modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
-  { id: 'nav-cross-framework', label: 'Cross Framework Mapping', icon: CodeIcon, soon: '' },
-  { id: 'nav-controls', label: 'Control Library (Annex A)', icon: ShieldIcon, soon: '', modules: ['control-library-annex-a'] },
-  { id: 'nav-evidence', label: 'Evidence Repository', icon: LaptopIcon, soon: '' },
+  { to: '/compliance', id: 'nav-compliance', label: 'Compliance (ISO/PCI)', icon: ChecklistIcon, roles: COMPLIANCE_READ_ROLES, modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
+  { to: '/cross-framework', id: 'nav-cross-framework', label: 'Cross Framework Mapping', icon: CodeIcon, roles: CROSS_READ_ROLES },
+  { to: '/control-library', id: 'nav-controls', label: 'Control Library (Annex A)', icon: ShieldIcon, roles: CONTROL_READ_ROLES, modules: ['control-library-annex-a'] },
+  { to: '/evidence-repository', id: 'nav-evidence', label: 'Evidence Repository', icon: LaptopIcon, roles: EVIDENCE_READ_ROLES },
   { id: 'nav-policy', label: 'Policy Lifecycle', icon: ClockIcon, soon: '' },
   { id: 'nav-exceptions', label: 'Risk Exceptions', icon: WarningIcon, soon: '' },
   { id: 'nav-remediation', label: 'Remediation & CAP', icon: TrendBoxIcon, soon: '' },
   { id: 'nav-vendors', label: 'Third-Party Vendors', icon: BuildingIcon, soon: '' },
-  { id: 'nav-audits', label: 'Internal Audits', icon: CheckCircleIcon, soon: '' },
+  { to: '/internal-audits', id: 'nav-audits', label: 'Internal Audits', icon: CheckCircleIcon, roles: AUDIT_READ_ROLES },
 ];
 
 /** The one application layout: design sidebar, AI card and top bar, with navigation chosen by role. */

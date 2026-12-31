@@ -1,0 +1,20 @@
+import { http } from './apiClient';
+export const EVIDENCE_READ_ROLES=['ROLE_ADMIN','ROLE_CISO','ROLE_GRC_ANALYST','ROLE_SOC_ANALYST','ROLE_IT_MANAGER','ROLE_EXEC_MGMT'];
+export const EVIDENCE_WRITE_ROLES=['ROLE_ADMIN','ROLE_CISO','ROLE_GRC_ANALYST'];
+const clean=(p)=>Object.fromEntries(Object.entries(p).filter(([,v])=>v!==''&&v!=null&&v!=='ALL'));
+export const getEvidenceOverview=async()=>(await http.get('/api/evidence-repository/overview')).data;
+export const listArtifacts=async(p={})=>(await http.get('/api/evidence-repository/artifacts',{params:clean(p)})).data;
+export const getArtifact=async(id)=>(await http.get(`/api/evidence-repository/artifacts/${id}`)).data;
+export const createArtifact=async(b)=>(await http.post('/api/evidence-repository/artifacts',b)).data;
+export const updateArtifact=async(id,b)=>(await http.put(`/api/evidence-repository/artifacts/${id}`,b)).data;
+export const verifyWithAi=async(id)=>(await http.post(`/api/evidence-repository/artifacts/${id}/verify-ai`)).data;
+export const approveOverride=async(id)=>(await http.post(`/api/evidence-repository/artifacts/${id}/approve`)).data;
+export const requestResubmission=async(id)=>(await http.post(`/api/evidence-repository/artifacts/${id}/request-resubmission`)).data;
+export const linkCap=async(id)=>(await http.post(`/api/evidence-repository/artifacts/${id}/cap`)).data;
+export const listAiQueue=async()=>(await http.get('/api/evidence-repository/ai-queue')).data;
+export const runAiVerifier=async()=>(await http.post('/api/evidence-repository/ai-verifier/run')).data;
+export const listSchedules=async()=>(await http.get('/api/evidence-repository/schedules')).data;
+export const triggerCollection=async(id)=>(await http.post(`/api/evidence-repository/schedules/${id}/trigger`)).data;
+export const getPackages=async()=>(await http.get('/api/evidence-repository/packages')).data;
+async function download(path,fallback){const r=await http.get(path,{responseType:'blob'});const m=/filename="([^"]+)"/.exec(r.headers?.['content-disposition']||'');const u=URL.createObjectURL(r.data);const a=document.createElement('a');a.href=u;a.download=m?m[1]:fallback;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);}
+export const downloadEvidencePack=(bundle='ALL')=>download(`/api/evidence-repository/export?bundle=${bundle}`,'truvia-evidence-pack.csv');

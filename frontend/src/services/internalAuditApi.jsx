@@ -1,0 +1,24 @@
+import { http } from './apiClient';
+export const AUDIT_READ_ROLES=['ROLE_ADMIN','ROLE_CISO','ROLE_GRC_ANALYST','ROLE_SOC_ANALYST','ROLE_IT_MANAGER','ROLE_EXEC_MGMT'];
+export const AUDIT_WRITE_ROLES=['ROLE_ADMIN','ROLE_CISO','ROLE_GRC_ANALYST'];
+const clean=(p)=>Object.fromEntries(Object.entries(p).filter(([,v])=>v!==''&&v!=null&&v!=='ALL'));
+export const getAuditOverview=async()=>(await http.get('/api/internal-audits/overview')).data;
+export const getAiReadiness=async()=>(await http.get('/api/internal-audits/ai-readiness')).data;
+export const listAudits=async(p={})=>(await http.get('/api/internal-audits/audits',{params:clean(p)})).data;
+export const getAuditDetail=async(id)=>(await http.get(`/api/internal-audits/audits/${id}`)).data;
+export const createAudit=async(b)=>(await http.post('/api/internal-audits/audits',b)).data;
+export const updateAudit=async(id,b)=>(await http.put(`/api/internal-audits/audits/${id}`,b)).data;
+export const advanceStage=async(id)=>(await http.post(`/api/internal-audits/audits/${id}/advance-stage`)).data;
+export const listFindings=async(p={})=>(await http.get('/api/internal-audits/findings',{params:clean(p)})).data;
+export const getFinding=async(id)=>(await http.get(`/api/internal-audits/findings/${id}`)).data;
+export const createFinding=async(b)=>(await http.post('/api/internal-audits/findings',b)).data;
+export const updateFinding=async(id,b)=>(await http.put(`/api/internal-audits/findings/${id}`,b)).data;
+export const openCapFinding=async(id)=>(await http.post(`/api/internal-audits/findings/${id}/cap`)).data;
+export const verifyCloseFinding=async(id)=>(await http.post(`/api/internal-audits/findings/${id}/verify-close`)).data;
+export const listWorkpapers=async(auditId)=>(await http.get('/api/internal-audits/workpapers',{params:clean({auditId})})).data;
+export const recordWorkpaperResult=async(id,b)=>(await http.post(`/api/internal-audits/workpapers/${id}/result`,b)).data;
+export const getTraceability=async()=>(await http.get('/api/internal-audits/traceability')).data;
+async function download(path,fallback){const r=await http.get(path,{responseType:'blob'});const m=/filename="([^"]+)"/.exec(r.headers?.['content-disposition']||'');const u=URL.createObjectURL(r.data);const a=document.createElement('a');a.href=u;a.download=m?m[1]:fallback;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);}
+export const downloadAuditReport=()=>download('/api/internal-audits/export','truvia-internal-audit-report.csv');
+export const downloadAuditBrief=(id)=>download(`/api/internal-audits/audits/${id}/brief`,`audit-brief-${id}.md`);
+export const downloadFindingBrief=(id)=>download(`/api/internal-audits/findings/${id}/brief`,`ncr-brief-${id}.md`);

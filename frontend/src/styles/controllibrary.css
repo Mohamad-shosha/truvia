@@ -1,0 +1,90 @@
+/* Control Library extras on top of compliance.css */
+.ctl-themes{margin-top:16px;padding:18px 20px}
+.ctl-themes h2{margin:0 0 14px;font-size:12.5px;letter-spacing:.05em}
+.ctl-themegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ctl-theme{text-align:left;background:var(--cmp-input);border:1px solid var(--cmp-border);border-radius:12px;padding:16px;color:var(--cmp-text);cursor:pointer;display:grid;gap:9px;font:inherit}
+.ctl-theme__top{display:flex;justify-content:space-between;align-items:center}
+.ctl-theme__top strong{font-size:19px}
+.ctl-theme__name{font-weight:600;font-size:13.5px}
+.ctl-theme__meta{display:flex;justify-content:space-between;color:var(--cmp-muted);font-size:11.5px}
+.ctl-table{min-width:1180px}
+.ctl-grey{background:transparent;color:var(--cmp-muted);border-color:var(--cmp-border)}
+.ctl-inspect{height:32px;padding:0 14px}
+.ctl-pills{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.ctl-pills>button{background:var(--cmp-input);border:1px solid var(--cmp-border);color:var(--cmp-text);border-radius:99px;padding:7px 15px;font-size:12.5px;font-weight:600;cursor:pointer}
+.ctl-pills>button.active{background:#0f7b69;border-color:#0f7b69;color:#fff}
+.ctl-soasearch{margin-left:auto;min-width:280px}
+.ctl-switch{width:44px;height:24px;border-radius:99px;border:1px solid var(--cmp-border);background:var(--cmp-input);cursor:pointer;padding:2px}
+.ctl-switch span{display:block;width:18px;height:18px;border-radius:50%;background:var(--cmp-muted);transition:all .15s}
+.ctl-switch.on{background:#16a34a;border-color:#16a34a}
+.ctl-switch.on span{margin-left:20px;background:#fff}
+.ctl-callout{margin:16px 0;border:1px solid #16a34a;background:rgba(22,163,74,.12);border-radius:10px;padding:14px 16px;display:grid;gap:3px}
+.ctl-callout span{color:var(--cmp-muted);font-size:12px}
+@media (max-width:1100px){.ctl-themegrid{grid-template-columns:repeat(2,1fr)}}
+/* Annex A themes panel — exact Figma */
+.ctl-themes h2{font-size:13px;font-weight:600;letter-spacing:0}
+.ctl-theme{gap:12px;padding:18px;border-radius:12px}
+.ctl-theme__code{border:1px solid #3b82c4;color:#7db8e8;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:600}
+.ctl-theme__count{color:var(--cmp-muted);font-size:12.5px}
+.ctl-theme__name{font-size:14px}
+.ctl-theme__meta{font-size:12px}
+.ctl-theme__meta b{color:var(--cmp-text)}
+.ctl-theme .cmp-bar{height:7px;border-radius:99px}
+.ctl-theme__bar{background:#2ee66b;border-radius:99px}
+.ctl-tabs button.active{color:#22e2be}
+/* SoA tab — exact Figma */
+.ctl-soarow{justify-content:space-between}
+.ctl-soasearch{margin-left:0;flex:0 1 460px}
+.ctl-soapills{display:flex;gap:18px;align-items:center;margin-left:auto}
+.ctl-soapills>button{background:none;border:0;color:var(--cmp-muted);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 2px}
+.ctl-soapills>button.active{background:#0f7b69;border-radius:99px;color:#fff;padding:6px 14px}
+.ctl-soatable td{padding-top:16px;padding-bottom:16px;vertical-align:middle}
+.ctl-switch.on{background:#0f7b69;border-color:#0f7b69}
+/* Attributes Matrix — exact Figma */
+.ctl-attrfilters{margin-bottom:0;flex-wrap:nowrap}
+.ctl-attrtable td{padding-top:15px;padding-bottom:15px}
+.ctl-infosec{color:#22e2be}
+/* Control Library modals — exact Figma */
+.ctl-modal{width:min(640px,94vw);border-radius:12px;padding:25px}
+.ctl-modal__divider{height:1px;background:var(--cmp-border);margin:16px -25px 18px}
+.ctl-detailhead__badges{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.ctl-detailhead__theme{background:var(--cmp-input);border:1px solid var(--cmp-border);border-radius:6px;padding:3px 10px;font-size:12px;color:var(--cmp-muted)}
+.ctl-detail{display:grid;gap:16px}
+.ctl-detail__card{border:1px solid var(--cmp-border);border-radius:12px;padding:18px;display:grid;gap:13px;background:var(--cmp-input)}
+.ctl-detail__card h4{margin:0;font-size:13.5px}
+.ctl-detail__card p{margin:0;color:var(--cmp-muted);font-size:13px;line-height:1.55}
+.ctl-detail__card label{display:grid;gap:7px;font-size:12.5px;font-weight:600}
+.ctl-detail__card select,.ctl-detail__card textarea,.ctl-attach input,.ctl-attach select{background:var(--cmp-card,#0a1b31);border:1px solid var(--cmp-border);border-radius:8px;color:var(--cmp-text);padding:10px 12px;font:inherit;font-size:13px}
+.ctl-detail__label{display:block;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.ctl-evrow{display:flex;align-items:center;gap:12px;border:1px solid var(--cmp-border);border-radius:10px;padding:12px 14px}
+.ctl-evrow__icon{color:#f08a8a}
+.ctl-evrow__main{flex:1;display:grid;gap:2px;font-size:13px}
+.ctl-attach{display:flex;gap:10px}
+.ctl-attach input{flex:1;min-width:0}
+.ctl-detail__btns{justify-content:space-between}
+.ctl-soatiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.ctl-soatile{border:1px solid var(--cmp-border);border-radius:12px;padding:18px 12px;text-align:center;display:grid;gap:10px;background:var(--cmp-input)}
+.ctl-soatile span{font-size:12.5px;font-weight:600}
+.ctl-soatile strong{font-size:26px}
+.ctl-breakdown{gap:0}
+.ctl-breakdown__row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--cmp-border);font-size:13px}
+.ctl-breakdown__row:last-child{border-bottom:0}
+.ctl-excluded{color:#22e2be}
+.ctl-callout{display:flex;gap:10px;align-items:flex-start;margin:16px 0}
+/* Catalog pager — exact Figma spacing */
+.ctl-tablefoot{padding:18px 20px;font-size:13px}
+.ctl-tablefoot .cmp-pager{display:flex;gap:8px;align-items:center}
+.ctl-tablefoot .cmp-pager button{height:36px;min-width:36px;padding:0 14px;border:1px solid var(--cmp-border);border-radius:8px;background:transparent;color:var(--cmp-text);font-size:13px;cursor:pointer}
+.ctl-tablefoot .cmp-pager button.active{background:#0f7b69;border-color:#0f7b69;color:#fff;font-weight:700}
+.ctl-tablefoot .cmp-pager button:disabled{opacity:.55;cursor:default}
+.ctl-tablefoot{display:flex;justify-content:space-between;align-items:center;color:var(--cmp-muted)}
+.ctl-themes{padding:20px}
+.ctl-themes h2{margin:0 0 18px}
+.ctl-themegrid{gap:16px}
+/* Header KPIs + themes — exact Figma, no panel around themes */
+.ctl-themes{margin-top:22px;padding:0;background:none;border:0}
+.ctl-themes h2{margin:0 0 16px}
+.ctl-theme{padding:18px;gap:14px;background:var(--cmp-card)}
+.ctl-kpis .cmp-kpi__label{font-size:13px;color:var(--cmp-text);font-weight:600;text-transform:none;letter-spacing:0}
+.ctl-kpis .cmp-kpi strong{font-size:30px}
+.ctl-kpis .cmp-kpi__caption{font-size:12px}

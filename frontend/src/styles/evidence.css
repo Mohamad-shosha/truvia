@@ -1,0 +1,67 @@
+/* Evidence Repository extras */
+.evd-alert{text-align:left;font:inherit;cursor:pointer;width:100%}
+.evd-queue{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.evd-card{border:1px solid var(--cmp-border);border-radius:12px;padding:17px;background:var(--cmp-input);display:grid;gap:10px;align-content:start}
+.evd-card h3{margin:0;font-size:15px}
+.evd-card p{margin:0;font-size:12.5px;line-height:1.55}
+.evd-card__btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.evd-bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.evd-bundle{border:1px solid var(--cmp-border);border-radius:12px;padding:18px;background:var(--cmp-input);display:grid;gap:8px}
+.evd-bundle__top{display:flex;justify-content:space-between;align-items:center}
+.evd-bundle__top strong{font-size:22px}
+.evd-bundle h3{margin:0;font-size:14.5px}
+.evd-bundle p{margin:0;font-size:12.5px}
+.evd-hash{word-break:break-all;font-family:'JetBrains Mono',monospace;font-size:11.5px}
+@media (max-width:1100px){.evd-queue,.evd-bundles{grid-template-columns:1fr}}
+/* Top panels — exact Figma */
+.evd-kpis .cmp-kpi__label{font-size:13px;color:var(--cmp-text);font-weight:600}
+.evd-kpis .cmp-kpi strong{font-size:30px}
+.evd-kpis .cmp-kpi__caption{font-size:12px}
+.evd-panels{gap:16px;margin-top:18px;align-items:stretch}
+.evd-panels .cmp-panel{padding:20px}
+.evd-panels .cmp-panel h2{font-size:15px;margin:0 0 18px}
+.evd-meter{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:9px 0;font-size:13px}
+.evd-meter .cmp-bar{grid-column:1/-1;height:6px}
+.evd-meter .cmp-bar__fill.is-green{background:#2ee66b}
+.evd-meter b{font-weight:600}
+.evd-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.evd-tile{position:relative;border:1px solid;border-radius:10px;padding:18px 16px;min-height:104px;display:grid;align-content:center;gap:6px}
+.evd-tile::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.evd-tile strong{font-size:28px;line-height:1}
+.evd-tile span{font-size:12.5px}
+.evd-tile.is-green{color:#2ee66b;background:rgba(46,230,107,.12);border-color:rgba(46,230,107,.45)}
+.evd-tile.is-amber{color:#ffc85a;background:rgba(255,200,90,.10);border-color:rgba(255,200,90,.45)}
+.evd-tile.is-red{color:#ff8e98;background:rgba(255,142,152,.10);border-color:rgba(255,142,152,.45)}
+.evd-tile.is-blue{color:#8db2ff;background:rgba(141,178,255,.10);border-color:rgba(141,178,255,.45)}
+.evd-legend{margin:16px 0 0;font-size:12px;color:var(--cmp-muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.evd-legend .is-green{color:#2ee66b}.evd-legend .is-amber{color:#ffc85a}.evd-legend .is-red{color:#ff8e98}.evd-legend .is-blue{color:#8db2ff}
+.evd-panels .cmp-alerts{margin-top:0;gap:12px}
+.evd-panels .cmp-alert{padding:14px 16px;border-radius:10px;gap:5px}
+.evd-panels .cmp-alert strong{font-size:13px;line-height:1.45}
+.evd-panels .cmp-alert span{font-size:12.5px;color:var(--cmp-text);opacity:.85;line-height:1.5}
+.evd-panels .cmp-alert.is-red strong{color:#ffb3ba}
+.evd-panels .cmp-alert.is-amber strong{color:#ffc85a}
+.evd-panels .cmp-alert.is-blue strong{color:#8db2ff}
+.evd-tabs button.active{color:#22e2be}
+/* AI Verification Queue — exact Figma */
+.evd-queue{gap:16px}
+.evd-card{padding:18px;gap:12px;border-radius:12px}
+.evd-card__top{display:flex;justify-content:space-between;align-items:center}
+.evd-code{color:#22e2be;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600}
+.evd-card h3{font-size:14.5px;line-height:1.4}
+.evd-finding{border:1px solid rgba(34,226,190,.55);border-radius:10px;padding:13px 15px;display:grid;gap:7px}
+.evd-finding__head{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+.evd-finding__head strong{color:#22e2be}
+.evd-finding__head span{color:var(--cmp-muted)}
+.evd-finding p{margin:0;font-size:12.5px;line-height:1.55;color:var(--cmp-text);opacity:.88}
+.evd-card__btns{gap:10px}
+.evd-card__btns .cmp-btn{padding:8px 14px}
+/* Freshness tiles — saturated Figma tints, dividers */
+.evd-panels .cmp-panel h2{padding-bottom:14px;border-bottom:1px solid var(--cmp-border);margin-bottom:16px}
+.evd-tile{min-height:118px;padding:20px 18px;align-content:center}
+.evd-tile strong{font-size:30px}
+.evd-tile.is-green{color:#3ce882;background:#0b3524;border-color:#2fbf71}
+.evd-tile.is-amber{color:#ffc24d;background:#3d2c07;border-color:#d9a441}
+.evd-tile.is-red{color:#ff8e98;background:#3d1016;border-color:#e0526b}
+.evd-tile.is-blue{color:#8db2ff;background:#14264a;border-color:#5b83d6}
+.evd-legend{border-top:1px solid var(--cmp-border);padding-top:14px;margin-top:16px;justify-content:space-between}
