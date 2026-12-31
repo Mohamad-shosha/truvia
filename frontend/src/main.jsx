@@ -14,6 +14,7 @@ import '@fontsource/space-grotesk/600.css';
 import '@fontsource/space-grotesk/700.css';
 import './styles/index.css';
 import './styles/risk.css';
+import './styles/assets.css';
 import './styles/admin.css';
 import './styles/design.css';
 import './styles/auth.css';

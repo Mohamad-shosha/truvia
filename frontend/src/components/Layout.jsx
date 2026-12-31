@@ -48,7 +48,7 @@ const WORKSPACE_NAV = [
   { to: '/dashboard', id: 'nav-dashboard', label: 'Dashboard', icon: DashboardIcon, end: true },
   { id: 'nav-c-level', label: 'C-Level Dashboard', icon: BarsIcon, soon: '' },
   { to: '/risks', id: 'nav-risks', label: 'Risk Register', icon: WarningIcon, roles: RISK_READ_ROLES, modules: ['risk-register', 'executive-risk-overview'] },
-  { id: 'nav-assets', label: 'Assets & Business Services', icon: ServerIcon, soon: '', modules: ['assets-business-services'] },
+  { to: '/assets', id: 'nav-assets', label: 'Assets & Business Services', icon: ServerIcon, modules: ['assets-business-services'] },
   { id: 'nav-vulnerabilities', label: 'Vulnerability & CVE Intel', icon: PulseIcon, soon: '', modules: ['vulnerability-cve-intel'] },
   { id: 'nav-compliance', label: 'Compliance (ISO/PCI)', icon: ChecklistIcon, soon: '', modules: ['compliance-iso-pci', 'compliance-overview', 'compliance-status'] },
   { id: 'nav-cross-framework', label: 'Cross Framework Mapping', icon: CodeIcon, soon: '' },
