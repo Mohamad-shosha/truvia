@@ -99,7 +99,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody PolicyCreateRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(service.createPolicy(AuthService.userId(jwt), request));
+                .body(service.createPolicy(AuthService.userIdFrom(jwt.getSubject()), request));
     }
 
     @PutMapping("/{id}")
@@ -109,7 +109,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @Valid @RequestBody PolicyUpdateRequest request) {
-        return service.updatePolicy(AuthService.userId(jwt), id, request);
+        return service.updatePolicy(AuthService.userIdFrom(jwt.getSubject()), id, request);
     }
 
     @DeleteMapping("/{id}")
@@ -118,7 +118,7 @@ public class PolicyLifecycleController {
     public ResponseEntity<Void> deletePolicy(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id) {
-        service.deletePolicy(AuthService.userId(jwt), id);
+        service.deletePolicy(AuthService.userIdFrom(jwt.getSubject()), id);
         return ResponseEntity.noContent().build();
     }
 
@@ -129,7 +129,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @Valid @RequestBody StageUpdateRequest request) {
-        return service.updateStage(AuthService.userId(jwt), id, request);
+        return service.updateStage(AuthService.userIdFrom(jwt.getSubject()), id, request);
     }
 
     @PostMapping("/{id}/versions")
@@ -140,7 +140,7 @@ public class PolicyLifecycleController {
             @PathVariable Long id,
             @Valid @RequestBody PublishVersionRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(service.publishVersion(AuthService.userId(jwt), id, request));
+                .body(service.publishVersion(AuthService.userIdFrom(jwt.getSubject()), id, request));
     }
 
     @PostMapping("/{id}/approve-publish")
@@ -149,7 +149,7 @@ public class PolicyLifecycleController {
     public PolicyDetailResponse approveAndPublish(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id) {
-        return service.approveAndPublish(AuthService.userId(jwt), id);
+        return service.approveAndPublish(AuthService.userIdFrom(jwt.getSubject()), id);
     }
 
     @GetMapping(value = "/{id}/brief", produces = "text/markdown")
@@ -171,7 +171,7 @@ public class PolicyLifecycleController {
     public ReminderResponse triggerPolicyReminder(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id) {
-        return service.triggerPolicyAttestationReminder(AuthService.userId(jwt), id);
+        return service.triggerPolicyAttestationReminder(AuthService.userIdFrom(jwt.getSubject()), id);
     }
 
     @GetMapping("/workflows")
@@ -188,7 +188,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @RequestBody(required = false) WorkflowActionRequest request) {
-        return service.advanceWorkflow(AuthService.userId(jwt), id, request);
+        return service.advanceWorkflow(AuthService.userIdFrom(jwt.getSubject()), id, request);
     }
 
     @PostMapping("/{id}/workflow/request-revisions")
@@ -198,7 +198,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @RequestBody(required = false) WorkflowActionRequest request) {
-        return service.requestRevisions(AuthService.userId(jwt), id, request);
+        return service.requestRevisions(AuthService.userIdFrom(jwt.getSubject()), id, request);
     }
 
     @GetMapping("/campaigns")
@@ -215,7 +215,7 @@ public class PolicyLifecycleController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CampaignCreateRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(service.createCampaign(AuthService.userId(jwt), request));
+                .body(service.createCampaign(AuthService.userIdFrom(jwt.getSubject()), request));
     }
 
     @PostMapping("/campaigns/{id}/remind")
@@ -224,7 +224,7 @@ public class PolicyLifecycleController {
     public ReminderResponse sendCampaignReminder(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id) {
-        return service.sendCampaignReminder(AuthService.userId(jwt), id);
+        return service.sendCampaignReminder(AuthService.userIdFrom(jwt.getSubject()), id);
     }
 
     @GetMapping("/traceability")
@@ -247,7 +247,7 @@ public class PolicyLifecycleController {
     public DraftRevisionResultResponse createDraftRevisionFromGap(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long gapId) {
-        return service.createDraftRevisionFromGap(AuthService.userId(jwt), gapId);
+        return service.createDraftRevisionFromGap(AuthService.userIdFrom(jwt.getSubject()), gapId);
     }
 
     @GetMapping(value = "/export", produces = "text/csv")
