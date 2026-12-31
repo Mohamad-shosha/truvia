@@ -152,7 +152,7 @@ describe('dashboard: role-specific sections', () => {
     renderAs(member);
     await screen.findByRole('heading', { name: 'Security Dashboard' });
     expect(screen.queryByRole('link', { name: /users & access/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: /^dashboard$/i })).toHaveAttribute('aria-current', 'page');
   });
 });
 
