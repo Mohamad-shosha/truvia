@@ -45,6 +45,8 @@ public class ActivityService {
     public static final String POLICY_CAMPAIGN_UPDATED = "POLICY_CAMPAIGN_UPDATED";
     public static final String REMEDIATION_CAP_UPDATED = "REMEDIATION_CAP_UPDATED";
     public static final String RISK_EXCEPTION_UPDATED = "RISK_EXCEPTION_UPDATED";
+    public static final String VENDOR_TPRM_UPDATED = "VENDOR_TPRM_UPDATED";
+    public static final String VULNERABILITY_UPDATED = "VULNERABILITY_UPDATED";
 
     private final ActivityEventRepository repository;
 
