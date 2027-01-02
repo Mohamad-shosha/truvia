@@ -6,6 +6,7 @@ import com.nextrisk.risk.RiskEnums.Level;
 import com.nextrisk.risk.RiskEnums.Status;
 import com.nextrisk.risk.RiskEnums.Treatment;
 import com.nextrisk.risk.dto.RiskDtos.AiCorrelationResponse;
+import com.nextrisk.risk.dto.RiskDtos.ApplyGuidanceResponse;
 import com.nextrisk.risk.dto.RiskDtos.AssignRiskRequest;
 import com.nextrisk.risk.dto.RiskDtos.RiskCommentRequest;
 import com.nextrisk.risk.dto.RiskDtos.RiskCommentResponse;
@@ -82,9 +83,16 @@ public class RiskController {
 
     @GetMapping("/api/risks/ai-correlation")
     @PreAuthorize(READ)
-    @Operation(summary = "AI Automated Correlation — lateral movement attack paths and suggested fixes")
+    @Operation(summary = "AI Automated Correlation — Attack Path Visualization nodes & AI Remediation Steps playbooks")
     public AiCorrelationResponse aiCorrelation() {
         return risks.aiCorrelation();
+    }
+
+    @PostMapping("/api/risks/ai-correlation/{id}/apply-guidance")
+    @PreAuthorize(WRITE)
+    @Operation(summary = "Modal: AI Remediation Steps — Apply Guidance button (appends hardening playbook to risk & moves to In Progress)")
+    public ApplyGuidanceResponse applyAiGuidance(@AuthenticationPrincipal Jwt jwt, @PathVariable long id) {
+        return risks.applyAiGuidance(jwt.getSubject(), id);
     }
 
     @GetMapping("/api/risks/{id}")

@@ -136,19 +136,35 @@ public final class RiskDtos {
             List<RiskCommentResponse> comments) {
     }
 
+    public record AttackVectorNode(
+            int step,
+            String tag,
+            String label,
+            String role) {
+    }
+
     public record AttackPathItem(
             Long riskId,
             String riskCode,
             String riskTitle,
             String affectedAsset,
             String vectorSummary,
-            String recommendedFix) {
+            String recommendedFix,
+            String playbookTitle,
+            List<AttackVectorNode> vectorNodes,
+            List<String> remediationSteps) {
     }
 
     public record AiCorrelationResponse(
             int identifiedVectors,
             String headline,
             List<AttackPathItem> attackPaths) {
+    }
+
+    public record ApplyGuidanceResponse(
+            RiskResponse risk,
+            List<String> appliedSteps,
+            String message) {
     }
 
     public record TrendPoint(LocalDate date, BigDecimal riskScore, int activeRisks) {

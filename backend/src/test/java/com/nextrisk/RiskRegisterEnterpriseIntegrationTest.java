@@ -73,12 +73,22 @@ class RiskRegisterEnterpriseIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.totalElements").value(1))
                 .andExpect(jsonPath("$.content[0].affectedAsset").value("LLM Agent API & Customer Support Gateway"));
 
-        // AI Automated Correlation
+        // AI Automated Correlation (Attack Path Visualization nodes + AI Remediation Steps playbook)
         mvc.perform(get("/api/risks/ai-correlation")
                         .header("Authorization", bearer(token)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.identifiedVectors").value(1))
-                .andExpect(jsonPath("$.attackPaths[0].affectedAsset").value("LLM Agent API & Customer Support Gateway"));
+                .andExpect(jsonPath("$.attackPaths[0].affectedAsset").value("LLM Agent API & Customer Support Gateway"))
+                .andExpect(jsonPath("$.attackPaths[0].vectorNodes.length()").value(3))
+                .andExpect(jsonPath("$.attackPaths[0].vectorNodes[2].role").value("TARGET"))
+                .andExpect(jsonPath("$.attackPaths[0].remediationSteps.length()").value(3));
+
+        // Apply Guidance button in AI Remediation Steps Modal
+        mvc.perform(post("/api/risks/ai-correlation/" + riskId + "/apply-guidance")
+                        .header("Authorization", bearer(token)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.risk.id").value(riskId))
+                .andExpect(jsonPath("$.appliedSteps.length()").value(3));
 
         // Add comment & view full detail
         mvc.perform(post("/api/risks/" + riskId + "/comments")
@@ -93,7 +103,7 @@ class RiskRegisterEnterpriseIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.risk.id").value(riskId))
                 .andExpect(jsonPath("$.aiRecommendations").isNotEmpty())
-                .andExpect(jsonPath("$.comments.length()").value(1));
+                .andExpect(jsonPath("$.comments.length()").value(2));
 
         // Assign to Team & Mark as Resolved
         mvc.perform(patch("/api/risks/" + riskId + "/assign")

@@ -1,8 +1,8 @@
 {
   "title": "TRUVIA GRC — Frontend API Integration Guide",
   "subtitle": "Simple, Screen-by-Screen REST API Reference for Frontend Developers",
-  "version": "1.13.0",
-  "lastUpdated": "2026-12-31",
+  "version": "1.13.1",
+  "lastUpdated": "2027-01-02",
   "baseUrl": "http://localhost:8080",
   "authHeader": "Authorization: Bearer <accessToken>",
   "errorFormat": {
@@ -13,6 +13,13 @@
     ]
   },
   "changelog": [
+    {
+      "version": "1.13.1",
+      "date": "2027-01-02",
+      "branch": "feature/grc-risk-register-ai-modals",
+      "module": "Risk Register (Attack Path & AI Remediation Modals)",
+      "summary": "Enriched GET /api/risks/ai-correlation with 3-node Attack Path Visualization chains (vectorNodes) and structured AI Remediation Steps playbooks (remediationSteps + playbookTitle), plus new POST /api/risks/ai-correlation/{id}/apply-guidance endpoint for the Apply Guidance modal button."
+    },
     {
       "version": "1.13.0",
       "date": "2026-12-31",
@@ -1173,6 +1180,7 @@
         { "ui": "Button: Assign to Team", "method": "PATCH", "path": "/api/risks/{id}/assign" },
         { "ui": "Button: Add Comment / List Comments", "method": "POST / GET", "path": "/api/risks/{id}/comments" },
         { "ui": "Banner: AI Automated Correlation (View Attack Path / Generate Fix)", "method": "GET", "path": "/api/risks/ai-correlation" },
+        { "ui": "Modal: AI Remediation Steps — Apply Guidance Button", "method": "POST", "path": "/api/risks/ai-correlation/{id}/apply-guidance" },
         { "ui": "Button: Export (CSV)", "method": "GET", "path": "/api/risks/export" }
       ],
       "enums": {
@@ -1245,16 +1253,32 @@
             {
               "method": "GET",
               "path": "/api/risks/ai-correlation",
-              "summary": "AI Automated Correlation banner — identifies lateral movement vectors linking high/critical risks to affected assets with recommended fixes.",
+              "summary": "AI Automated Correlation banner + Attack Path Visualization modal (3-node vectorNodes chain) + AI Remediation Steps modal (playbookTitle & 3 remediationSteps). Apply playbook via POST /api/risks/ai-correlation/{id}/apply-guidance.",
               "access": "READ",
               "params": [],
               "requestBody": null,
               "responseStatus": "200 OK",
               "responseBody": {
                 "identifiedVectors": 3,
-                "headline": "AI Truvia identified 3 lateral movement vector(s) linking RSK-001 to prod-db-01.",
+                "headline": "AI Truvia identified 3 lateral movement vector(s) linking RSK-002 to prod-backup-01.",
                 "attackPaths": [
-                  { "riskId": 1, "riskCode": "RSK-001", "riskTitle": "Adversarial AI & Prompt Injection", "affectedAsset": "prod-db-01", "vectorSummary": "RSK-001 (CRITICAL) exposes prod-db-01 via Threat & AI Security", "recommendedFix": "Deploy NeMo Guardrails on inference ingress." }
+                  {
+                    "riskId": 2,
+                    "riskCode": "RSK-002",
+                    "riskTitle": "Ransomware Lateral Spread via AD",
+                    "affectedAsset": "prod-backup-01",
+                    "playbookTitle": "Hardening playbook for RSK-002 -> prod-backup-01",
+                    "vectorNodes": [
+                      { "step": 1, "tag": "VECTOR 1", "label": "Standard Endpoint", "role": "ENTRY" },
+                      { "step": 2, "tag": "VECTOR 2 (RSK-002)", "label": "AD Kerberos Delegation", "role": "PIVOT" },
+                      { "step": 3, "tag": "VECTOR 3 TARGET", "label": "prod-backup-01", "role": "TARGET" }
+                    ],
+                    "remediationSteps": [
+                      "Disable unconstrained Kerberos delegation on all non-Domain Controller accounts.",
+                      "Rotate KRBTGT twice and enforce Tier-0 administrative isolation.",
+                      "Apply immutable object-lock policies and separate IAM credentials for prod-backup-01 snapshots."
+                    ]
+                  }
                 ]
               }
             },

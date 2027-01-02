@@ -11,8 +11,10 @@ import com.nextrisk.risk.RiskEnums.Level;
 import com.nextrisk.risk.RiskEnums.Status;
 import com.nextrisk.risk.RiskEnums.Treatment;
 import com.nextrisk.risk.dto.RiskDtos.AiCorrelationResponse;
+import com.nextrisk.risk.dto.RiskDtos.ApplyGuidanceResponse;
 import com.nextrisk.risk.dto.RiskDtos.AssignRiskRequest;
 import com.nextrisk.risk.dto.RiskDtos.AttackPathItem;
+import com.nextrisk.risk.dto.RiskDtos.AttackVectorNode;
 import com.nextrisk.risk.dto.RiskDtos.RiskCommentRequest;
 import com.nextrisk.risk.dto.RiskDtos.RiskCommentResponse;
 import com.nextrisk.risk.dto.RiskDtos.RiskDetailResponse;
@@ -190,16 +192,91 @@ public class RiskService {
             String fix = r.getMitigationSummary() != null && !r.getMitigationSummary().isBlank()
                     ? r.getMitigationSummary()
                     : "Enforce least-privilege controls, validate inputs, and schedule remediation verification for " + asset + ".";
+            String entryLabel = (r.getThreatSource() != null && !r.getThreatSource().isBlank())
+                    ? r.getThreatSource()
+                    : "Standard Endpoint";
+            String pivotLabel = r.getCategory() != null && !r.getCategory().isBlank()
+                    ? r.getCategory()
+                    : r.getTitle();
+            List<AttackVectorNode> nodes = List.of(
+                    new AttackVectorNode(1, "VECTOR 1", entryLabel, "ENTRY"),
+                    new AttackVectorNode(2, "VECTOR 2 (" + r.getCode() + ")", pivotLabel, "PIVOT"),
+                    new AttackVectorNode(3, "VECTOR 3 TARGET", asset, "TARGET"));
+            List<String> steps = buildAiRemediationSteps(r, asset);
+            String playbookTitle = "Hardening playbook for " + r.getCode() + " -> " + asset;
             return new AttackPathItem(
                     r.getId(), r.getCode(), r.getTitle(), asset,
                     r.getCode() + " (" + r.inherentLevel() + ") exposes " + asset + " via " + r.getCategory(),
-                    fix);
+                    fix,
+                    playbookTitle,
+                    nodes,
+                    steps);
         }).toList();
         String headline = paths.isEmpty()
                 ? "AI Truvia detected 0 active high-priority lateral movement vectors."
                 : "AI Truvia identified " + paths.size() + " lateral movement vector(s) linking "
                         + paths.get(0).riskCode() + " to " + paths.get(0).affectedAsset() + ".";
         return new AiCorrelationResponse(paths.size(), headline, paths);
+    }
+
+    @Transactional
+    public ApplyGuidanceResponse applyAiGuidance(String actorSubject, long riskId) {
+        User actor = actor(actorSubject);
+        Risk risk = find(riskId);
+        String asset = risk.getAffectedAsset() != null && !risk.getAffectedAsset().isBlank()
+                ? risk.getAffectedAsset()
+                : risk.getBusinessService();
+        List<String> steps = buildAiRemediationSteps(risk, asset);
+        Instant now = Instant.now();
+
+        String playbookBlock = "AI Hardening Playbook: " + String.join(" | ", steps);
+        String existing = risk.getMitigationSummary() == null ? "" : risk.getMitigationSummary().trim();
+        if (!existing.contains("AI Hardening Playbook:")) {
+            String combined = existing.isEmpty() ? playbookBlock : existing + "\n" + playbookBlock;
+            risk.setMitigationSummary(combined.length() > 2000 ? combined.substring(0, 2000) : combined);
+        }
+        if (risk.getStatus() == Status.OPEN) {
+            risk.changeStatus(Status.IN_PROGRESS, now);
+        }
+        risk.setUpdatedAt(now);
+
+        RiskComment comment = new RiskComment();
+        comment.setRiskId(risk.getId());
+        comment.setAuthorId(actor.getId());
+        comment.setAuthorName(actor.getFullName());
+        comment.setBody("Applied AI Remediation Steps for " + risk.getCode() + " -> " + asset + ".");
+        comment.setCreatedAt(now);
+        comments.save(comment);
+
+        activity.record(actor, ActivityService.RISK_UPDATED,
+                "Applied AI remediation guidance on " + risk.getCode(),
+                "Hardening playbook applied for " + asset);
+        snapshotService.recordToday();
+
+        return new ApplyGuidanceResponse(
+                RiskResponse.from(risk),
+                steps,
+                "Applied " + steps.size() + " AI hardening playbook steps to " + risk.getCode() + ".");
+    }
+
+    private List<String> buildAiRemediationSteps(Risk risk, String asset) {
+        String lower = (risk.getTitle() + " " + risk.getCategory()).toLowerCase(Locale.ROOT);
+        if (lower.contains("ransomware") || lower.contains("kerberos") || lower.contains("lateral") || lower.contains("ad")) {
+            return List.of(
+                    "Disable unconstrained Kerberos delegation on all non-Domain Controller accounts.",
+                    "Rotate KRBTGT twice and enforce Tier-0 administrative isolation.",
+                    "Apply immutable object-lock policies and separate IAM credentials for " + asset + " snapshots.");
+        }
+        if (lower.contains("sql") || lower.contains("injection") || lower.contains("prompt") || lower.contains("ai")) {
+            return List.of(
+                    "Enforce parameterized queries and strict input validation guardrails on " + asset + ".",
+                    "Deploy WAF blocking signatures and least-privilege execution sandboxing.",
+                    "Run automated SAST/DAST regression verification and monitor anomaly telemetry.");
+        }
+        return List.of(
+                "Restrict lateral movement paths and enforce least-privilege access on " + asset + ".",
+                "Deploy MFA / hardware-backed authentication and rotate privileged credentials.",
+                "Apply immutable backup verification and continuous monitoring rules for " + asset + ".");
     }
 
     @Transactional
