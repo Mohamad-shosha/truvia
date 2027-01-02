@@ -1,0 +1,92 @@
+/* Internal Audits extras */
+.aud-ncr p{margin:0 0 8px}
+.aud-progress{display:block;width:110px;margin-top:5px}
+.aud-actions{display:inline-flex;gap:7px;flex-wrap:wrap}
+.aud-pass{border-color:#1fa971;color:#1fa971}
+.aud-fail{border-color:#d64545;color:#d64545}
+.aud-stepper{display:flex;gap:8px;flex-wrap:wrap}
+.aud-step{font:inherit;font-size:12.5px;padding:8px 13px;border-radius:999px;border:1px solid var(--cmp-border);background:var(--cmp-input);color:var(--cmp-text);cursor:pointer}
+.aud-step.active{background:#0e7c61;border-color:#0e7c61;color:#fff;font-weight:600}
+.aud-step:disabled{opacity:.6;cursor:default}
+.aud-readiness{grid-template-columns:1fr 1fr}
+.aud-readiness__label{font-size:15px}
+/* Header/KPIs/panels — exact Figma */
+.aud-kpis .cmp-kpi__label{font-size:13px;color:var(--cmp-text);font-weight:600}
+.aud-kpis .cmp-kpi strong{font-size:30px}
+.aud-kpis .cmp-kpi__caption{font-size:12px}
+.aud-panels{gap:16px;margin-top:18px;align-items:stretch}
+.aud-panels .cmp-panel{padding:20px}
+.aud-panels .cmp-panel h2{font-size:15px;padding-bottom:14px;border-bottom:1px solid var(--cmp-border);margin:0 0 16px}
+.aud-meter{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:9px 0;font-size:13px}
+.aud-meter .cmp-bar{grid-column:1/-1;height:6px}
+.aud-meter .cmp-bar__fill.is-green{background:#2ee66b}
+.aud-meter b{font-weight:600}
+.aud-ncr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.aud-ncr__tile{border:1px solid var(--cmp-border);border-radius:10px;padding:16px;background:var(--cmp-input);display:grid;gap:6px}
+.aud-ncr__tile strong{font-size:20px}
+.aud-ncr__tile span{font-size:12.5px;color:var(--cmp-text)}
+.aud-panels .cmp-alerts{margin-top:0;gap:12px}
+.aud-panels .cmp-alert{padding:14px 16px;gap:5px}
+.aud-panels .cmp-alert strong{font-size:13px;line-height:1.45}
+.aud-panels .cmp-alert span{font-size:12.5px;color:var(--cmp-text);opacity:.88;line-height:1.5}
+.aud-panels .cmp-alert.is-red strong{color:#ffb3ba}
+.aud-panels .cmp-alert.is-amber strong{color:#ffc85a}
+.aud-panels .cmp-alert.is-blue strong{color:#8db2ff}
+.aud-tabs button.active{color:#22e2be}
+/* Findings + Control Testing headers — exact Figma */
+.aud-cardhead{align-items:flex-start;gap:24px;padding:22px 24px 18px}
+.aud-cardhead .cmp-cardhead h2{font-size:16px;margin:0 0 6px}
+.aud-cardhead .cmp-cardhead p{font-size:13px;line-height:1.55;max-width:520px}
+.aud-filters{margin:0;flex-wrap:nowrap;align-items:center}
+.aud-filters .cmp-search{min-width:290px}
+.aud-findings .cmp-table th:last-child,.aud-findings .cmp-table td:last-child{text-align:right}
+.aud-testing .cmp-table th:first-child,.aud-testing .cmp-table td:first-child{padding-left:48px}
+.aud-testing .aud-cardhead select{min-width:220px}
+/* Traceability + Governance Log — exact Figma */
+.aud-teal{color:#22e2be}
+.aud-target{background:var(--cmp-input);color:var(--cmp-text);border-color:var(--cmp-border)}
+.aud-open{color:#ffc85a}.aud-closed{color:#2ee66b}
+.aud-logcard{padding:24px}
+.aud-logcard .cmp-cardhead{padding:0 0 18px}
+.aud-logcard .cmp-cardhead h2{font-size:16px;margin:0 0 6px}
+.aud-logcard .cmp-cardhead p{font-size:13px}
+.aud-log{display:flex;justify-content:space-between;gap:24px;align-items:center;border:1px solid #0f7b69;border-left:4px solid #0f9b82;border-radius:8px;background:var(--cmp-input);padding:15px 18px;margin:0 28px 10px;font-size:13.5px}
+.aud-log .cmp-muted{white-space:nowrap;font-size:13px}
+/* Modals — exact Figma */
+.aud-modalhead{margin-bottom:12px;align-items:center}
+.aud-code{font-weight:700;font-size:14px}
+.aud-detail h4{margin:0 0 12px;font-size:14px}
+.aud-section{border:1px solid var(--cmp-border);border-radius:12px;padding:16px;margin-top:14px}
+.aud-stepper{border:1px solid var(--cmp-border);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.aud-step{display:grid;justify-items:center;gap:7px;background:none;border:0;border-radius:10px;padding:10px 4px;color:var(--cmp-muted);font-size:12px}
+.aud-step__num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cmp-input);border:1px solid var(--cmp-border);color:var(--cmp-text);font-weight:700}
+.aud-step.active{background:rgba(46,230,107,.12);color:#2ee66b}
+.aud-step.active .aud-step__num{background:#2ee66b;border-color:#2ee66b;color:#06281a}
+.aud-progressbar{display:block;height:7px;margin-top:8px}
+.aud-progressbar .cmp-bar__fill.is-green{background:#2ee66b}
+.aud-findingrow{background:var(--cmp-input);border-radius:10px;padding:12px 14px;margin-top:10px}
+.aud-findingrow p{margin:8px 0 0}
+.aud-footer{justify-content:space-between!important}
+.aud-scorecard{display:flex;justify-content:space-between;gap:20px;background:var(--cmp-input);border:1px solid var(--cmp-border);border-radius:12px;padding:18px}
+.aud-scorecard span{display:block;color:var(--cmp-muted);font-size:13px}
+.aud-scorecard strong{display:block;font-size:34px;margin-top:6px}
+.aud-scorecard__next{text-align:right}
+.aud-scorecard__next b{color:#22e2be}
+.aud-scorecard__next small{display:block;color:var(--cmp-muted);margin-top:6px}
+.aud-blocker{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #0f7b69;border-radius:10px;padding:13px 15px;margin-top:10px;background:var(--cmp-input)}
+.aud-pillbtn{border-radius:999px;white-space:nowrap}
+/* Control Testing rows — exact Figma */
+.aud-wptitle{margin-top:7px;max-width:230px;line-height:1.45}
+.aud-passbtn{background:#0e7c61;border-color:#0e7c61;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600}
+.aud-failbtn{background:#c92a3a;border-color:#c92a3a;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600}
+.aud-testing .cmp-table td{vertical-align:middle;padding-top:14px;padding-bottom:14px}
+/* AI Readiness modal — exact Figma */
+.aud-blocker{border-left:4px solid #0f9b82;padding:16px}
+.aud-pillbtn{border-radius:9px;padding:8px 14px}
+.aud-scorecard{padding:20px}
+/* Audit/Finding Details — exact Figma 660px */
+.cmp-modal--wide{width:660px}
+.aud-stepper{border:0;padding:0}
+.aud-step.active{border:1px solid #0f9b82}
+.aud-section{background:rgba(255,255,255,.01)}
+.aud-footer{border-top:1px solid var(--cmp-border);padding-top:16px;margin-top:18px}

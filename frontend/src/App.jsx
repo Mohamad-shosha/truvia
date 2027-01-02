@@ -10,6 +10,16 @@ import AssetsPage from './pages/AssetsPage';
 import { ASSET_READ_ROLES } from './services/assetApi';
 import CLevelPage from './pages/CLevelPage';
 import { CLEVEL_READ_ROLES } from './services/cLevelApi';
+import CompliancePage from './pages/CompliancePage';
+import { COMPLIANCE_READ_ROLES } from './services/complianceApi';
+import CrossFrameworkPage from './pages/CrossFrameworkPage';
+import { CROSS_READ_ROLES } from './services/crossFrameworkApi';
+import ControlLibraryPage from './pages/ControlLibraryPage';
+import { CONTROL_READ_ROLES } from './services/controlLibraryApi';
+import EvidencePage from './pages/EvidencePage';
+import { EVIDENCE_READ_ROLES } from './services/evidenceApi';
+import InternalAuditsPage from './pages/InternalAuditsPage';
+import { AUDIT_READ_ROLES } from './services/internalAuditApi';
 import SupportPage from './support/SupportPage';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminDashboard from './admin/pages/AdminDashboard';
@@ -51,6 +61,21 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute roles={ASSET_READ_ROLES} />}>
             <Route path="/assets" element={<AssetsPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={COMPLIANCE_READ_ROLES} />}>
+            <Route path="/compliance" element={<CompliancePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={CROSS_READ_ROLES} />}>
+            <Route path="/cross-framework" element={<CrossFrameworkPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={CONTROL_READ_ROLES} />}>
+            <Route path="/control-library" element={<ControlLibraryPage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={EVIDENCE_READ_ROLES} />}>
+            <Route path="/evidence-repository" element={<EvidencePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={AUDIT_READ_ROLES} />}>
+            <Route path="/internal-audits" element={<InternalAuditsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['ROLE_ADMIN']} />}>
             <Route path="/admin" element={<Navigate to="/admin/users" replace />} />
